@@ -165,8 +165,8 @@ def call_openai_api(user_msg, context=None, model="gpt-5.1", temperature=None, t
         The response from the API.
     """
 
-    api_key = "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"
-    
+    api_key = ""
+  
     if not api_key:
         raise ValueError("API key not found. Please set 'OPENAI_TOKEN' in the userdata.")
 
