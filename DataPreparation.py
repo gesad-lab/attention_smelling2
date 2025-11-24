@@ -1,8 +1,8 @@
-from UtilitaryFunctions import COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY
+from UtilitaryFunctions import COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY, load_csv_from_google_drive
 
 import pandas as pd
 
-def prepare_data(csv_path):
+def prepare_data():
     """
     Carrega o dataset mestre e prepara os DataFrames de Ground Truth.
 
@@ -25,7 +25,7 @@ def prepare_data(csv_path):
 
     try:
         # Usando o caminho passado como argumento
-        master_df = pd.read_csv(csv_path)
+        master_df = load_csv_from_google_drive()
         print(f"Dataset mestre carregado de '{csv_path}'. Forma: {master_df.shape}")
     except FileNotFoundError:
         print(f"ERRO: O arquivo '{csv_path}' não foi encontrado.")
