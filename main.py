@@ -12,13 +12,11 @@ from Experiments import run_exp1, run_exp2, run_exp3, run_exp4, check_nan_values
 
 
 def main():
-    dataset_path = "C:\\Users\\eduar\\Downloads\\dacos_small_subset.csv"
 
-    print(f"Iniciando execução principal com dataset em: {dataset_path}")
 
     # Preparação dos Dados
     print("\n>>> STEP 1: CARREGAMENTO E PREPARAÇÃO DE DADOS")
-    prepared_data = prepare_data(dataset_path)
+    prepared_data = prepare_data()
 
     if prepared_data is None:
         print("ERRO: Não foi possível carregar os dados. Verifique o caminho do arquivo.")
