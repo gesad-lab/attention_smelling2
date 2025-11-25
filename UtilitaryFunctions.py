@@ -3,6 +3,8 @@ import time
 import os
 import requests
 from functools import lru_cache, wraps
+from typing import Any, Dict, List, Optional, Union
+
 
 # Some utility keys and functions
 COMPLEX_METHOD_KEY = 'complex_method'
@@ -150,73 +152,149 @@ def run_if_condition(run_func, test_func, *args, **kwargs):
         return None
 
 @lru_cache(maxsize=250)
-def call_openai_api(user_msg, context=None, model="gpt-5.1", temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, response_as_json=True,):
+def call_openai_api(
+    user_msg: str,
+    context: Optional[str] = None,
+    model: str = "gpt-5-mini",
+    temperature: Optional[float] = None,
+    top_p: Optional[float] = None,
+    frequency_penalty: Optional[float] = None,
+    presence_penalty: Optional[float] = None,
+    response_as_json: bool = True,
+    timeout: int = 180,
+    max_output_tokens: Optional[int] = None,
+    max_output_tokens_cap: int = 4096,
+) -> Union[Dict[str, Any], requests.Response]:
     """
-    Calls the OpenAI API with the given prompt.
+    Call the OpenAI Responses API using the newest pattern.
 
     Args:
-        user_msg: The prompt to send to the API.
-        context: The context to send to the API.
-        model: The model to use for the API call.
-        temperature: The temperature to use for the API call.
+        user_msg:
+            The user prompt to send to the model.
+        context:
+            Optional high-level instructions / system context.
+        model:
+            Model name (e.g., "gpt-5-mini").
+        temperature:
+            Sampling temperature.
+        top_p:
+            Nucleus sampling parameter.
+        frequency_penalty:
+            Frequency penalty for repeated tokens.
+        presence_penalty:
+            Presence penalty to encourage new topics.
+        response_as_json:
+            If True, return response.json(); otherwise return the
+            raw `requests.Response`.
+        timeout:
+            HTTP request timeout in seconds.
+        max_output_tokens:
+            Desired max_output_tokens. If None, it is estimated from
+            the input messages and capped by `max_output_tokens_cap`.
+        max_output_tokens_cap:
+            Upper safety cap for max_output_tokens.
 
     Returns:
-        The response from the API.
+        Parsed JSON dict (default) or the raw `requests.Response`.
+
+    Raises:
+        ValueError:
+            If the API key is missing.
+        requests.exceptions.HTTPError:
+            If the HTTP request fails (via `raise_for_status()`).
     """
 
-    api_key = ""
-  
-    if not api_key:
-        raise ValueError("API key not found. Please set 'OPENAI_TOKEN' in the userdata.")
+    responses_url = "https://api.openai.com/v1/responses"
 
-    api_url = "https://api.openai.com/v1/chat/completions"
-
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
-
-    # Define the messages to send to the model
-    _messages = []
-
-    if context is not None:
-        _messages.append({
-            "role": "system",
-            "content": context,
-        })
+    def _get_openai_api_key() -> str:
+        """Return the OpenAI API key from AS_OPENAI_API_TOKEN."""
+        api_key = os.environ.get("AS_OPENAI_API_TOKEN", "")
+        if not api_key:
+            raise ValueError(
+                "API key not found. Please set the 'AS_OPENAI_API_TOKEN' "
+                "environment variable."
+            )
+        return api_key
 
 
-    # Adding the user message
-    _messages.append(
-        {
-            "role": "user",
-            "content": user_msg,
+    def _build_headers(api_key: str) -> Dict[str, str]:
+        """Build HTTP headers for OpenAI requests."""
+        headers: Dict[str, str] = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
         }
+        headers.setdefault("User-Agent", "attention-smelling/1.0")
+        return headers
+
+
+    def _build_input_messages(
+        user_msg: str,
+        context: Optional[str] = None,
+    ) -> List[Dict[str, str]]:
+        """
+        Build the `input` messages list for the Responses API.
+
+        Uses a system message for context (if provided) and a user message
+        for the actual prompt.
+        """
+        messages: List[Dict[str, str]] = []
+        if context is not None:
+            messages.append({"role": "system", "content": context})
+        messages.append({"role": "user", "content": user_msg})
+        return messages
+
+
+    def _compute_max_output_tokens(
+        messages: List[Dict[str, str]],
+        max_output_tokens: Optional[int],
+        max_cap: int,
+    ) -> int:
+        """
+        Compute max_output_tokens with a safety cap.
+
+        If max_output_tokens is provided, it is capped by max_cap.
+        Otherwise, estimate from the input messages and cap by max_cap.
+
+        Assumes an `estimate_number_of_tokens(messages)` helper exists in
+        the same module or import path.
+        """
+        if max_output_tokens is not None:
+            return min(max_output_tokens, max_cap)
+
+        estimated = estimate_number_of_tokens(messages)  # type: ignore[name-defined]
+        return min(estimated, max_cap)
+
+
+    api_key = _get_openai_api_key()
+    headers = _build_headers(api_key)
+
+    input_messages = _build_input_messages(user_msg=user_msg, context=context)
+    effective_max_output_tokens = _compute_max_output_tokens(
+        messages=input_messages,
+        max_output_tokens=max_output_tokens,
+        max_cap=max_output_tokens_cap,
     )
 
-    data = {
+    payload: Dict[str, Any] = {
         "model": model,
-        "messages": _messages,
-        "max_tokens": estimate_number_of_tokens(_messages),
+        "input": input_messages,
+        "max_output_tokens": effective_max_output_tokens,
     }
 
-    if temperature is not None:
-        data["temperature"] = temperature
+    optional_params = {
+        "temperature": temperature,
+        "top_p": top_p,
+        "frequency_penalty": frequency_penalty,
+        "presence_penalty": presence_penalty,
+    }
+    payload.update({k: v for k, v in optional_params.items() if v is not None})
 
-    if top_p is not None:
-        data["top_p"] = top_p
-
-    if frequency_penalty is not None:
-        data["frequency_penalty"] = frequency_penalty
-
-    if presence_penalty is not None:
-        data["presence_penalty"] = presence_penalty
-
-    if response_as_json:
-        data["response_format"] = {"type": "json_object"}
-
-    response = requests.post(api_url, headers=headers, json=data, timeout=180)
+    response = requests.post(
+        responses_url,
+        headers=headers,
+        json=payload,
+        timeout=timeout,
+    )
     response.raise_for_status()
 
-    return response.json()
-
+    return response.json() if response_as_json else response
