@@ -116,30 +116,37 @@ def run_exp3(experiments_data_map, results_data_map, targets_map):
     exp_results("EXP3", experiments_data_map, results_data_map, targets_map)
 
 
-def run_exp4(experiments_data_map, results_data_map, targets_map):
+def run_exp4(experiments_data_map, results_data_map, targets_map, config):
     """
     Experiment 4 (EXP4): Impact of Hyperparameter Tuning.
     Objective: Assess the effect of fine-tuning GPT-4o’s hyperparameters.
-    Values: temperature=0.3, top-p=0.9, frequency penalty=0.5, presence penalty=0.2.
+    Values: Loads from config file (temperature, top_p, penalties).
     """
     print("\n" + "=" * 40)
     print("EXECUTANDO EXPERIMENTO 4 (EXP4)")
     print("=" * 40 + "\n")
 
-    # Custom hyperparameters
-    TEMPERATURE = 0.3
-    TOP_P = 0.9
-    FREQUENCY_PENALTY = 0.5
-    PRESENCE_PENALTY = 0.2
+    # Extraindo hiperparâmetros do arquivo de configuração
+    params = config.get('hyperparameters', {})
+    TEMPERATURE = params.get('temperature', 0.3) # default fallback
+    TOP_P = params.get('top_p', 0.9)
+    FREQUENCY_PENALTY = params.get('frequency_penalty', 0.5)
+    PRESENCE_PENALTY = params.get('presence_penalty', 0.2)
+    
+    print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
 
     exp4_map = experiments_data_map["EXP4"]
 
     @load_and_save_on_disk("exp4_data", exp4_map)
     def execute_exp4_pipeline():
-        # Process LLM Data with custom params
+        # Process LLM Data with custom params loaded from config
         process_llm_classification(
             "EXP4",
-            exp4_map
+            exp4_map,
+            temperature=TEMPERATURE,
+            top_p=TOP_P,
+            frequency_penalty=FREQUENCY_PENALTY,
+            presence_penalty=PRESENCE_PENALTY
         )
 
     execute_exp4_pipeline()
