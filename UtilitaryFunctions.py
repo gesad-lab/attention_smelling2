@@ -15,15 +15,34 @@ LONG_LIST_KEY = 'long_list'
 def load_csv_from_google_drive(csv_path) -> pd.DataFrame:
   """
   Loads a CSV file from Google Drive into a pandas DataFrame using the csv_path.
+  It automatically converts 'view' links to 'direct download' links.
+  
   Args:
-      csv_path: The link of a Google Drive document.
+      csv_path: The link of a Google Drive document or local path.
   Returns:
       A pandas DataFrame containing the CSV data.
   """
+  
+  # Verifica se é uma URL do Google Drive
+  if "drive.google.com" in csv_path:
+      # Tenta extrair o ID do arquivo usando Expressão Regular (Regex)
+      # Procura por padrões como /d/ID_DO_ARQUIVO/
+      file_id_match = re.search(r'/d/([a-zA-Z0-9_-]+)', csv_path)
+      
+      if file_id_match:
+          file_id = file_id_match.group(1)
+          # Constrói a URL de download direto
+          download_url = f'https://drive.google.com/uc?id={file_id}&export=download'
+          print(f"Downloading CSV from Google Drive (Direct URL): {download_url}")
+          return pd.read_csv(download_url)
+      else:
+          print("Aviso: URL do Google Drive detectada, mas não foi possível extrair o ID. Tentando ler diretamente.")
+  
+  # Se não for Google Drive ou falhar a extração, tenta ler normal (pode ser arquivo local)
+  print(f"Loading CSV from: {csv_path}")
+  return pd.read_csv(csv_path)
 
-  print(f"Downloading CSV from Google Drive: {csv_path}")
-  df = pd.read_csv(csv_path)
-  return df
+
 
 def save_dfs_map_as_csv(df_map, output_dir):
   """Saves all DataFrames in a dictionary to CSV files.
