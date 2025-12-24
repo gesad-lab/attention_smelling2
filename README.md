@@ -19,7 +19,6 @@ A pesquisa avalia a detecção de três *smells* principais: *Complex Method*, *
 * `DataPreparation.py`: Tratamento e normalização do dataset (Ground Truth).
 * `ExperimentsUtil.py`: Definições de prompts, métricas e avaliação.
 
----
 
 ## 🚀 Passo a Passo (Quick Start)
 
@@ -33,46 +32,50 @@ Siga os comandos abaixo para configurar o ambiente e reproduzir os experimentos.
 
 Clone o repositório e crie um ambiente virtual para isolar as dependências:
 
+#### Clone o repositório (exemplo)
 ```bash
-# Clone o repositório (exemplo)
 git clone [https://github.com/seu-usuario/seu-repo.git](https://github.com/seu-usuario/seu-repo.git)
 cd seu-repo
+```
 
-# Crie o ambiente virtual (.venv)
+#### Crie o ambiente virtual (.venv)
+```bash
 python -m venv .venv
+```
 
-# Ative o ambiente virtual
-# No Linux/Mac:
+#### Ative o ambiente virtual
+##### No Linux/Mac:
+```bash
 source .venv/bin/activate
-# No Windows:
+```
+##### No Windows:
+```bash
 .venv\Scripts\activate
+```
 
-3. Instalação de Dependências
+### 3. Instalação de Dependências
 Instale as bibliotecas necessárias listadas no requirements.txt:
-
-Bash
-
+```bash
 pip install -r requirements.txt
-4. Configuração da API Key
+```
+1. Configuração da API Key
 O projeto requer uma variável de ambiente chamada AS_OPENAI_API_TOKEN.
 
 Linux/Mac:
-
-Bash
-
+```bash
 export AS_OPENAI_API_TOKEN="sua-chave-api-aqui"
+```
 Windows (PowerShell):
-
-PowerShell
-
+```powershell
 $env:AS_OPENAI_API_TOKEN="sua-chave-api-aqui"
-5. Execução dos Experimentos
+```
+
+### 4. Execução dos Experimentos
 Para rodar todo o fluxo (download dos dados, execução dos EXP1-EXP4 e geração dos gráficos):
-
-Bash
-
+```bash
 python main.py
 Os resultados (tabelas CSV e gráficos) serão salvos na pasta raiz ou em subdiretórios gerados automaticamente.
+```
 
 🔬 Reprodutibilidade
 Para garantir a transparência e reprodutibilidade deste estudo, detalhamos abaixo as configurações utilizadas:
@@ -108,10 +111,9 @@ Causa: Dependências não instaladas.
 
 Solução: Certifique-se de que o ambiente virtual (.venv) está ativo e rode pip install -r requirements.txt novamente.
 
-
 ---
 
-### Arquivo Adicional Necessário: `requirements.txt`
+## Arquivo Adicional Necessário: `requirements.txt`
 
 Como o passo a passo menciona o `requirements.txt` (e o seu código usa bibliotecas externas), você deve criar este arquivo na mesma pasta com o seguinte conteúdo, baseado nas importações que identifiquei em `UtilitaryFunctions.py` e `ExperimentsUtil.py`:
 
