@@ -44,11 +44,11 @@ python -m venv .venv
 ```
 
 #### Ative o ambiente virtual
-##### No Linux/Mac:
+**No Linux/Mac:**
 ```bash
 source .venv/bin/activate
 ```
-##### No Windows:
+**No Windows:**
 ```bash
 .venv\Scripts\activate
 ```
@@ -58,14 +58,13 @@ Instale as bibliotecas necessárias listadas no requirements.txt:
 ```bash
 pip install -r requirements.txt
 ```
-1. Configuração da API Key
-O projeto requer uma variável de ambiente chamada AS_OPENAI_API_TOKEN.
+O projeto requer uma variável de ambiente chamada AS_OPENAI_API_TOKEN. Faça:
 
-Linux/Mac:
+**Linux/Mac:**
 ```bash
 export AS_OPENAI_API_TOKEN="sua-chave-api-aqui"
 ```
-Windows (PowerShell):
+**Windows (PowerShell):**
 ```powershell
 $env:AS_OPENAI_API_TOKEN="sua-chave-api-aqui"
 ```
@@ -77,39 +76,45 @@ python main.py
 Os resultados (tabelas CSV e gráficos) serão salvos na pasta raiz ou em subdiretórios gerados automaticamente.
 ```
 
-🔬 Reprodutibilidade
+## 🔬 Reprodutibilidade
 Para garantir a transparência e reprodutibilidade deste estudo, detalhamos abaixo as configurações utilizadas:
 
-Dataset: O download é feito automaticamente pelo script (main.py) a partir de um repositório público no Google Drive.
+### Dataset: 
+O download é feito automaticamente pelo script (main.py) a partir de um repositório público no Google Drive.
 
-Seeds: O código utiliza sementes aleatórias padrão do Python. Recomenda-se configurar random.seed(42) e numpy.random.seed(42) caso deseje determinismo estrito (veja Issues do projeto).
+### Seeds: 
+O código utiliza sementes aleatórias padrão do Python. Recomenda-se configurar random.seed(42) e numpy.random.seed(42) caso deseje determinismo estrito (veja Issues do projeto).
 
-Ambiente de Execução:
-
+### Ambiente de Execução:
 Python: 3.10+
 
-Dependências principais: pandas, scikit-learn, matplotlib, requests.
+### Dependências principais: 
+pandas, scikit-learn, matplotlib, requests.
 
-Hardware: Como o processamento pesado ocorre via API externa, não é necessário GPU local. Uma CPU padrão é suficiente para o cálculo das métricas de avaliação.
+### Hardware: 
+Como o processamento pesado ocorre via API externa, não é necessário GPU local. Uma CPU padrão é suficiente para o cálculo das métricas de avaliação.
 
-🛠 Solução de Problemas (Troubleshooting)
-Erro: ValueError: API key not found
+## 🛠 Solução de Problemas (Troubleshooting)
+### Erro: ValueError: API key not found
 
-Causa: A variável de ambiente AS_OPENAI_API_TOKEN não foi definida.
+- Causa: A variável de ambiente AS_OPENAI_API_TOKEN não foi definida.
 
-Solução: Volte ao passo 4 e certifique-se de exportar a variável no mesmo terminal onde executará o script.
+- Solução: Volte ao passo 4 e certifique-se de exportar a variável no mesmo terminal onde executará o script.
 
-Erro: Falha no download dos dados (FileNotFoundError ou CSV vazio)
+### Erro: Falha no download dos dados (FileNotFoundError ou CSV vazio)
 
-Causa: Link do Google Drive expirado ou bloqueio de rede.
+- Causa: Link do Google Drive expirado ou bloqueio de rede.
 
-Solução: Verifique se o link em main.py ("download_url") está acessível via navegador. Se necessário, baixe o CSV manualmente e coloque na raiz do projeto.
+- Solução: Verifique se o link em main.py ("download_url") está acessível via navegador. Se necessário, baixe o CSV manualmente e coloque na raiz do projeto.
 
-Erro: ModuleNotFoundError
+### Erro: ModuleNotFoundError
 
-Causa: Dependências não instaladas.
+- Causa: Dependências não instaladas.
 
-Solução: Certifique-se de que o ambiente virtual (.venv) está ativo e rode pip install -r requirements.txt novamente.
+- Solução: Certifique-se de que o ambiente virtual (.venv) está ativo e rode:
+```bash
+pip install-r requirements.txt novamente.
+```
 
 ---
 
@@ -122,3 +127,4 @@ pandas
 matplotlib
 scikit-learn
 requests
+```
