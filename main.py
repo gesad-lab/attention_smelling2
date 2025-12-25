@@ -2,6 +2,9 @@ import argparse
 import yaml
 import os
 import random
+import logging
+import json
+import time
 # import numpy as np # Descomente se usar numpy explicitamente
 from DataPreparation import prepare_data
 from ExperimentsUtil import (
@@ -37,16 +40,42 @@ def save_config_snapshot(config, output_dir="results"):
         yaml.dump(config, file)
     print(f"Configuração salva em: {output_path}")
 
+def setup_logging(output_dir):
+    os.makedirs(output_dir, exist_ok=True)
+
+    log_path = os.path.join(output_dir, "train.log")
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(message)s",
+        handlers=[
+            logging.FileHandler(log_path),
+            logging.StreamHandler()  # continua mostrando no terminal
+        ]
+    )
+
+    logging.info("Logging inicializado")
+
+def save_metrics(metrics, output_dir):
+    path = os.path.join(output_dir, "metrics.json")
+    with open(path, "w") as f:
+        json.dump(metrics, f, indent=4)
+
 def main():
+    start_time = time.time()
     # 1. Parse de Argumentos via Linha de Comando
     parser = argparse.ArgumentParser(description="Executar experimentos de detecção de Code Smells.")
     parser.add_argument('--config', type=str, default='configs/config.yaml', help='Caminho para o arquivo de configuração YAML.')
     parser.add_argument('--seed', type=int, help='Sobrescrever o seed aleatório definido no config.')
+    parser.add_argument('--run_id', type=str, required=False, help='Identificador único da execução')
     args = parser.parse_args()
+
+    output_dir = "results/" + (args.run_id if args.run_id else "default_run")
+    setup_logging(output_dir)
 
     # 2. Carregar Configurações
     if not os.path.exists(args.config):
-        print(f"ERRO: Arquivo de configuração não encontrado em {args.config}")
+        logging.info(f"ERRO: Arquivo de configuração não encontrado em {args.config}")
         return
 
     config = load_config(args.config)
@@ -57,22 +86,22 @@ def main():
 
     # 3. Setup Inicial
     set_seeds(config['seed'])
-    save_config_snapshot(config)
+    save_config_snapshot(config, output_dir)
 
     download_url = config['data']['download_url']
 
     # 4. Preparação dos Dados
-    print("\n>>> STEP 1: CARREGAMENTO E PREPARAÇÃO DE DADOS")
+    logging.info("\n>>> STEP 1: CARREGAMENTO E PREPARAÇÃO DE DADOS")
     prepared_data = prepare_data(download_url)
 
     if prepared_data is None:
-        print("ERRO: Não foi possível carregar os dados. Verifique o caminho/url.")
+        logging.info("ERRO: Não foi possível carregar os dados. Verifique o caminho/url.")
         return
 
     ground_truth_data = prepared_data["ground_truth_data"]
     targets_map = prepared_data["targets"]
 
-    print("\n>>> STEP 2: INICIALIZAÇÃO DAS ESTRUTURAS")
+    logging.info("\n>>> STEP 2: INICIALIZAÇÃO DAS ESTRUTURAS")
     experiments_data_map, results_data_map = initialize_experiments_maps(ground_truth_data)
 
     # 5. Execução dos Experimentos
@@ -86,13 +115,16 @@ def main():
 
     check_nan_values(experiments_data_map)
 
-    # 6. Relatórios
-    print("\n>>> STEP 3: GERAÇÃO DE RELATÓRIOS FINAIS")
-    summary_table = transform_results_to_table(results_data_map)
-    print("\n--- Tabela Resumo ---")
-    print(summary_table)
+    total_time = time.time() - start_time
 
-    summary_table.to_csv("summary_table.csv")
+    # 6. Relatórios
+    logging.info("\n>>> STEP 3: GERAÇÃO DE RELATÓRIOS FINAIS")
+    summary_table = transform_results_to_table(results_data_map)
+    logging.info("\n--- Tabela Resumo ---")
+    logging.info(summary_table)
+
+    summary_csv_path = os.path.join(output_dir, "summary_table.csv")
+    summary_table.to_csv(summary_csv_path)
     
     # Gráficos
     cm_fmt = COMPLEX_METHOD_KEY.replace("_", " ").title()
@@ -106,8 +138,17 @@ def main():
     plot_metrics_for_code_smell(summary_table, ma_fmt)
 
     best_results_df = find_best_results(summary_table)
-    print("\n--- Melhores Resultados por Métrica ---")
-    print(best_results_df)
+    logging.info("\n--- Melhores Resultados por Métrica ---")
+    logging.info(best_results_df)
+
+    metrics = {
+    "seed": config["seed"],
+    "total_time_seconds": round(total_time, 2),
+    "num_experiments": len(results_data_map),
+    "best_results": best_results_df.to_dict()
+    }
+
+    save_metrics(metrics, output_dir)
 
 if __name__ == "__main__":
     main()

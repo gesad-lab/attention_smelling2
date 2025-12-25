@@ -44,7 +44,7 @@ echo "    (Aguarde... logs estão sendo salvos em ${RESULTS_DIR}/execution.log)"
 start_time=$(date +%s)
 
 # Executa o python, exibindo na tela E salvando no log ao mesmo tempo (tee)
-python main.py --config "$CONFIG_PATH" --seed "$SEED" 2>&1 | tee "${RESULTS_DIR}/execution.log"
+python main.py --config "$CONFIG_PATH" --seed "$SEED" --run_id "$TIMESTAMP" 2>&1 | tee "${RESULTS_DIR}/execution.log"
 
 end_time=$(date +%s)
 duration=$((end_time - start_time))
@@ -52,15 +52,6 @@ duration=$((end_time - start_time))
 # 5. Organização dos Artefatos
 echo ">>> [3/3] Organizando resultados..."
 
-# Move a tabela resumo gerada na raiz para a pasta do experimento
-if [ -f "summary_table.csv" ]; then
-    mv summary_table.csv "${RESULTS_DIR}/"
-fi
-
-# Opcional: Se o main.py gerou um run_config.yaml na pasta results raiz, movemos também
-if [ -f "results/run_config.yaml" ]; then
-    mv "results/run_config.yaml" "${RESULTS_DIR}/run_config_debug.yaml"
-fi
 
 echo "========================================================"
 echo ">>> SUCESSO! Experimento concluído em ${duration}s."
