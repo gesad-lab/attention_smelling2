@@ -2,6 +2,7 @@ import pandas as pd
 import time
 import os
 import requests
+import re
 from functools import lru_cache, wraps
 from typing import Any, Dict, List, Optional, Union
 
@@ -222,6 +223,23 @@ def call_openai_api(
         requests.exceptions.HTTPError:
             If the HTTP request fails (via `raise_for_status()`).
     """
+
+    if os.environ.get("MOCK_OPENAI", "false").lower() == "true":
+        return {
+            "choices": [
+                {
+                    "message": {
+                        # coloque um label válido do seu experimento
+                        "content": "NO_SMELL"
+                    }
+                }
+            ],
+            "model": model,
+            "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+            }
+    }
 
     responses_url = "https://api.openai.com/v1/responses"
 

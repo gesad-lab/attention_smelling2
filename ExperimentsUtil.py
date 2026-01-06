@@ -408,7 +408,13 @@ def process_llm_classification(exp_name: str, exp_data_map: dict, include_metric
                 metrics_excerpt += "\n*** METRICS: END ***\n"
                 code_excerpt += metrics_excerpt
 
-            print(f"Processing row {index}:\n{code_excerpt[:100]}")
+            safe_excerpt = (
+            code_excerpt[:100]
+            .encode("utf-8", errors="ignore")
+            .decode("utf-8")
+            )
+
+            ##print(f"Processing row {index}:\n{safe_excerpt}")
             try:
                 llm_classification = exp_request_llm_classification(context, code_excerpt,
                                                                     temperature, top_p, frequency_penalty,
