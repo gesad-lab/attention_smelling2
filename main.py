@@ -49,7 +49,7 @@ def setup_logging(output_dir):
         level=logging.INFO,
         format="%(asctime)s | %(levelname)s | %(message)s",
         handlers=[
-            logging.FileHandler(log_path),
+            logging.FileHandler(log_path, encoding='utf-8'),
             logging.StreamHandler()  # continua mostrando no terminal
         ]
     )
