@@ -18,6 +18,9 @@ from ExperimentsUtil import (
 )
 from Experiments import run_exp1, run_exp2, run_exp3, run_exp4, check_nan_values
 
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+
 def load_config(config_path):
     """Carrega o arquivo YAML de configuração."""
     with open(config_path, 'r') as file:
@@ -63,19 +66,37 @@ def save_metrics(metrics, output_dir):
 
 def main():
     start_time = time.time()
+
     # 1. Parse de Argumentos via Linha de Comando
-    parser = argparse.ArgumentParser(description="Executar experimentos de detecção de Code Smells.")
-    parser.add_argument('--config', type=str, default='configs/config.yaml', help='Caminho para o arquivo de configuração YAML.')
-    parser.add_argument('--seed', type=int, help='Sobrescrever o seed aleatório definido no config.')
-    parser.add_argument('--run_id', type=str, required=False, help='Identificador único da execução')
+    parser = argparse.ArgumentParser(
+        description="Executar experimentos de detecção de Code Smells."
+    )
+    parser.add_argument(
+        '--config',
+        type=str,
+        default='configs/config.yaml',
+        help='Caminho para o arquivo de configuração YAML.'
+    )
+    parser.add_argument(
+        '--seed',
+        type=int,
+        help='Sobrescrever o seed aleatório definido no config.'
+    )
+    parser.add_argument(
+        '--run_id',
+        type=str,
+        required=False,
+        help='Identificador único da execução'
+    )
     args = parser.parse_args()
 
-    output_dir = "results/" + (args.run_id if args.run_id else "default_run")
+    # 2. Diretório de saída e logging
+    output_dir = os.path.join("results", args.run_id if args.run_id else "default_run")
     setup_logging(output_dir)
 
-    # 2. Carregar Configurações
+    # 3. Carregar Configurações
     if not os.path.exists(args.config):
-        logging.info(f"ERRO: Arquivo de configuração não encontrado em {args.config}")
+        logging.error(f"Arquivo de configuracao nao encontrado em {args.config}")
         return
 
     config = load_config(args.config)
@@ -84,84 +105,97 @@ def main():
     if args.seed is not None:
         config['seed'] = args.seed
 
-    # 3. Setup Inicial
+    # 4. Setup Inicial
     set_seeds(config['seed'])
     save_config_snapshot(config, output_dir)
 
+    # 5. Detectar modo smoke
     download_url = config['data']['download_url']
-    is_smoke = (
-    download_url == "MOCK"
-    or os.getenv("MOCK_OPENAI") == "true"
+    is_mock = (
+    config.get("smoke", False)
+    or os.getenv("MOCK_OPENAI", "false").lower() == "true"
     )
-    # 4. Preparação dos Dados
-    logging.info("\n>>> STEP 1: CARREGAMENTO E PREPARAÇÃO DE DADOS")
-    if download_url == "MOCK" or os.getenv("MOCK_OPENAI") == "true":
-        logging.info(">>> SMOKE TEST / MOCK MODE ATIVADO")
 
-        prepared_data = {
-            "ground_truth_data": {},
-            "targets": {}
-    }
-    else:
-        prepared_data = prepare_data(download_url)
+    logging.info("Run ID: %s", args.run_id)
+    logging.info("Seed utilizada: %s", config["seed"])
+    logging.info("Arquivo de configuracao: %s", args.config)
+    logging.info("Modo smoke: %s", is_mock)
+
+    # 6. Preparação dos Dados
+    logging.info("\n>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS")
+    prepared_data = prepare_data(download_url, is_mock)
 
     if prepared_data is None:
-        logging.info("ERRO: Não foi possível carregar os dados. Verifique o caminho/url.")
+        logging.error("Não foi possível carregar os dados.")
         return
 
     ground_truth_data = prepared_data["ground_truth_data"]
     targets_map = prepared_data["targets"]
 
-    logging.info("\n>>> STEP 2: INICIALIZAÇÃO DAS ESTRUTURAS")
-    experiments_data_map, results_data_map = initialize_experiments_maps(ground_truth_data)
+    # 7. Inicialização das estruturas
+    logging.info("\n>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS")
+    experiments_data_map, results_data_map = initialize_experiments_maps(
+        ground_truth_data
+    )
 
     metrics = {
         "seed": config["seed"],
-        "num_experiments": len(results_data_map)
+        "num_experiments": len(results_data_map),
+        "is_mock": is_mock
     }
 
-    if not is_smoke:
-        check_nan_values(experiments_data_map)
+    check_nan_values(experiments_data_map)
 
-        # 5. Execução dos Experimentos
-        # EXP1 a EXP3 rodam padrão (sem hiperparâmetros customizados além do prompt)
+    # 8. Execução dos Experimentos
+    logging.info("\n>>> STEP 3: EXECUCAO DOS EXPERIMENTOS")
+    if not is_mock:
         run_exp1(experiments_data_map, results_data_map, targets_map)
         run_exp2(experiments_data_map, results_data_map, targets_map)
         run_exp3(experiments_data_map, results_data_map, targets_map)
-        # EXP4 agora recebe o dicionário de config para extrair os hiperparâmetros
         run_exp4(experiments_data_map, results_data_map, targets_map, config)
+    else:
+        run_exp1(experiments_data_map, results_data_map, targets_map, use_mock=True)
+        run_exp2(experiments_data_map, results_data_map, targets_map, use_mock=True)
+        run_exp3(experiments_data_map, results_data_map, targets_map, use_mock=True)
+        run_exp4(
+            experiments_data_map,
+            results_data_map,
+            targets_map,
+            config,
+            use_mock=True
+        )
 
-        # 6. Relatórios
-        logging.info("\n>>> STEP 3: GERAÇÃO DE RELATÓRIOS FINAIS")
+    # 9. Geração de Relatórios Finais
+    if not is_mock:
+        logging.info("\n>>> STEP 4: GERACAO DE RELATORIOS FINAIS")
+
         summary_table = transform_results_to_table(results_data_map)
         logging.info("\n--- Tabela Resumo ---")
         logging.info(summary_table)
 
         summary_csv_path = os.path.join(output_dir, "summary_table.csv")
         summary_table.to_csv(summary_csv_path)
-        
+
         # Gráficos
         cm_fmt = COMPLEX_METHOD_KEY.replace("_", " ").title()
         ll_fmt = LONG_LIST_KEY.replace("_", " ").title()
         ma_fmt = MULTI_ABSTRACTION_KEY.replace("_", " ").title()
 
-        # (Opcional) Passar output_dir para as funções de plotagem no futuro
         plot_metrics_for_code_smell(summary_table, 'All')
         plot_metrics_for_code_smell(summary_table, cm_fmt)
         plot_metrics_for_code_smell(summary_table, ll_fmt)
         plot_metrics_for_code_smell(summary_table, ma_fmt)
 
         best_results_df = find_best_results(summary_table)
-        logging.info("\n--- Melhores Resultados por Métrica ---")
+        logging.info("\n--- Melhores Resultados por Metrica ---")
         logging.info(best_results_df)
 
-    else:
-        logging.info(">>> SMOKE TEST: PULANDO EXECUÇÃO DOS EXPERIMENTOS REAIS")
-
+    # 10. Métricas de execução
     total_time = time.time() - start_time
     metrics["total_time_seconds"] = round(total_time, 2)
-    
+
     save_metrics(metrics, output_dir)
+
 
 if __name__ == "__main__":
     main()

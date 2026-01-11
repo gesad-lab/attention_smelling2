@@ -4,7 +4,7 @@ project_name: CodeSmellDetection_SMOKE
 seed: 123
 
 data:
-  download_url: MOCK
+  download_url: "https://drive.google.com/file/d/1f1uwAEeysZUJS1wgjFsyj07oJ5nMD_fs/view?usp=sharing"
 
 model:
   name: mock-model
@@ -15,3 +15,5 @@ hyperparameters:
   top_p: 1.0
   frequency_penalty: 0.0
   presence_penalty: 0.0
+
+smoke: true

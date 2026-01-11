@@ -1,4 +1,5 @@
 from UtilitaryFunctions import COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY, retry_until_true, call_openai_api
+import os
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -318,27 +319,29 @@ def removing_metric_cols(data_map, exp_name):
             f"Colunas mantidas para {code_smell_name}: {len(cols_to_keep)} (Métricas removidas: {len(metrics_in_this_df)})")
 
 
-def exp_request_llm_classification(context: str, code_excerpt: str, temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, llm_response_as_json: bool = True) -> bool | str:
+def exp_request_llm_classification(context: str, code_excerpt: str, temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, llm_response_as_json: bool = True, use_mock: bool = False) -> bool | str:
     """
     Requests the LLM for classification.
     """
 
-    """
-    llm_full_response = mock_call_openai_api(context=context, user_msg=code_excerpt,
-                                             temperature=temperature,
-                                             top_p=top_p,
-                                             frequency_penalty=frequency_penalty,
-                                             presence_penalty=presence_penalty,
-                                             response_as_json=llm_response_as_json)
-    """
-                                             
-    
-    llm_full_response = call_openai_api(context=context, user_msg=code_excerpt,
-                                        temperature=temperature,
-                                        top_p=top_p,
-                                        frequency_penalty=frequency_penalty,
-                                        presence_penalty=presence_penalty,
-                                        response_as_json=True)
+    # If environment requests mock, enable it regardless of parameter
+    if os.getenv("MOCK_OPENAI", "false").lower() == "true":
+        use_mock = True
+
+    if use_mock:
+        llm_full_response = mock_call_openai_api(user_msg=code_excerpt, context=context,
+                                                 temperature=temperature,
+                                                 top_p=top_p,
+                                                 frequency_penalty=frequency_penalty,
+                                                 presence_penalty=presence_penalty,
+                                                 response_as_json=llm_response_as_json)
+    else:
+        llm_full_response = call_openai_api(context=context, user_msg=code_excerpt,
+                                            temperature=temperature,
+                                            top_p=top_p,
+                                            frequency_penalty=frequency_penalty,
+                                            presence_penalty=presence_penalty,
+                                            response_as_json=True)
 
    
     if 'choices' not in llm_full_response:
@@ -371,7 +374,7 @@ def get_source_code_excerpt(row, exp):
 
 
 @retry_until_true(max_retries=5, delay=1)
-def process_llm_classification(exp_name: str, exp_data_map: dict, include_metrics=False, temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, llm_response_as_json: bool = True) -> bool:
+def process_llm_classification(exp_name: str, exp_data_map: dict, include_metrics=False, temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, llm_response_as_json: bool = True, use_mock: bool = False) -> bool:
     """
     Processes the LLM classification for the given data map.
     """
@@ -419,7 +422,8 @@ def process_llm_classification(exp_name: str, exp_data_map: dict, include_metric
                 llm_classification = exp_request_llm_classification(context, code_excerpt,
                                                                     temperature, top_p, frequency_penalty,
                                                                     presence_penalty,
-                                                                    llm_response_as_json)
+                                                                    llm_response_as_json,
+                                                                    use_mock=use_mock)
                 print(f"LLM classification for row {index}: {llm_classification}")
             except Exception as e:
                 print(f"Error processing row {index}: {e}")
@@ -513,6 +517,7 @@ def evaluate_code_smell(exp_name, code_smell_name: str, df, target_column, resul
     """
     Evaluates the model's performance on a specific code smell.
     """
+
     y_true = df[target_column].apply(lambda x: str(x).upper() == 'TRUE')
     y_pred = df[y_pred_col_name].apply(lambda x: str(x).upper() == 'TRUE')
 
