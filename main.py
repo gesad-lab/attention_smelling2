@@ -64,7 +64,23 @@ def save_metrics(metrics, output_dir):
     with open(path, "w") as f:
         json.dump(metrics, f, indent=4)
 
+def serialize_results_data_map(results_data_map):
+    """
+    Converte results_data_map (dict[str, DataFrame]) para estrutura JSON.
+    """
+    serialized = {}
+
+    for exp_name, df in results_data_map.items():
+        serialized[exp_name] = df.to_dict(orient="index")
+
+    return serialized
+
 def main():
+    os.environ["PYTHONIOENCODING"] = "utf-8"
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
+
     start_time = time.time()
 
     # 1. Parse de Argumentos via Linha de Comando
@@ -191,6 +207,7 @@ def main():
         logging.info(best_results_df)
 
     # 10. Métricas de execução
+    metrics["results"] = serialize_results_data_map(results_data_map)
     total_time = time.time() - start_time
     metrics["total_time_seconds"] = round(total_time, 2)
 
