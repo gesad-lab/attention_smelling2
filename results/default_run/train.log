@@ -1,0 +1,287 @@
+2026-01-15 17:04:48,272 | INFO | Logging inicializado
+2026-01-15 17:04:48,274 | INFO | Run ID: None
+2026-01-15 17:04:48,274 | INFO | Seed utilizada: 42
+2026-01-15 17:04:48,274 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:04:48,274 | INFO | Modo smoke: False
+2026-01-15 17:04:48,275 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:04:50,420 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:04:50,421 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:04:50,421 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:04:50,421 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:04:50,421 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:04:50,428 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:04:50,428 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:04:50,428 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:04:50,430 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:08:33,799 | INFO | Logging inicializado
+2026-01-15 17:08:33,804 | INFO | Run ID: None
+2026-01-15 17:08:33,805 | INFO | Seed utilizada: 42
+2026-01-15 17:08:33,805 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:08:33,805 | INFO | Modo smoke: False
+2026-01-15 17:08:33,805 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:08:35,657 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:08:35,657 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:08:35,657 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:08:35,657 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:08:35,657 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:08:35,663 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:08:35,663 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:08:35,663 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:08:35,664 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:11:15,849 | INFO | Logging inicializado
+2026-01-15 17:11:15,851 | INFO | Run ID: None
+2026-01-15 17:11:15,851 | INFO | Seed utilizada: 42
+2026-01-15 17:11:15,851 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:11:15,851 | INFO | Modo smoke: False
+2026-01-15 17:11:15,851 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:11:18,513 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:11:18,513 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:11:18,513 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:11:18,513 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:11:18,513 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:11:18,520 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:11:18,520 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:11:18,520 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:11:18,521 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:15:55,837 | INFO | Logging inicializado
+2026-01-15 17:15:55,839 | INFO | Run ID: None
+2026-01-15 17:15:55,839 | INFO | Seed utilizada: 42
+2026-01-15 17:15:55,839 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:15:55,839 | INFO | Modo smoke: False
+2026-01-15 17:15:55,839 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:15:58,475 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:15:58,475 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:15:58,476 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:15:58,476 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:15:58,476 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:15:58,483 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:15:58,483 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:15:58,484 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:15:58,485 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:18:50,802 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:18:50,814 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:18:51,081 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:18:51,081 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:18:51,081 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:18:51,082 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:24:39,449 | INFO | Logging inicializado
+2026-01-15 17:24:39,451 | INFO | Run ID: None
+2026-01-15 17:24:39,451 | INFO | Seed utilizada: 42
+2026-01-15 17:24:39,452 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:24:39,452 | INFO | Modo smoke: False
+2026-01-15 17:24:39,452 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:24:41,752 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:24:41,752 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:24:41,752 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:24:41,752 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:24:41,752 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:24:41,759 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:24:41,759 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:24:41,764 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:24:41,766 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:24:41,767 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:24:41,770 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:24:41,949 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:24:41,950 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:24:41,950 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:24:41,951 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:26:41,293 | INFO | Logging inicializado
+2026-01-15 17:26:41,295 | INFO | Run ID: None
+2026-01-15 17:26:41,295 | INFO | Seed utilizada: 42
+2026-01-15 17:26:41,295 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:26:41,295 | INFO | Modo smoke: False
+2026-01-15 17:26:41,295 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:26:48,527 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:26:48,527 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:26:48,528 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:26:48,528 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:26:48,528 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:26:48,534 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:26:48,534 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:26:48,539 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:26:48,541 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:26:48,542 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:26:48,544 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:26:48,768 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:26:48,768 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:26:48,769 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:26:48,770 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:28:18,475 | INFO | Logging inicializado
+2026-01-15 17:28:18,477 | INFO | Run ID: None
+2026-01-15 17:28:18,478 | INFO | Seed utilizada: 42
+2026-01-15 17:28:18,478 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:28:18,478 | INFO | Modo smoke: False
+2026-01-15 17:28:18,478 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:28:20,892 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:28:20,893 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:28:20,893 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:28:20,893 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:28:20,893 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:28:20,900 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:28:20,901 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:28:20,906 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:28:20,908 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:28:20,909 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:28:20,913 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:28:21,150 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:28:21,150 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:28:21,150 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:28:21,152 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:29:36,484 | INFO | Logging inicializado
+2026-01-15 17:29:36,486 | INFO | Run ID: None
+2026-01-15 17:29:36,486 | INFO | Seed utilizada: 42
+2026-01-15 17:29:36,486 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:29:36,486 | INFO | Modo smoke: False
+2026-01-15 17:29:36,486 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:29:43,841 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:29:43,841 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:29:43,846 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:29:43,846 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:29:43,846 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:29:43,854 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:29:43,854 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:29:43,859 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:29:43,861 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:29:43,862 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:29:43,865 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:29:44,087 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:29:44,087 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:29:44,087 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:29:44,088 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:30:39,170 | INFO | Logging inicializado
+2026-01-15 17:30:39,173 | INFO | Run ID: None
+2026-01-15 17:30:39,173 | INFO | Seed utilizada: 42
+2026-01-15 17:30:39,173 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:30:39,173 | INFO | Modo smoke: False
+2026-01-15 17:30:39,173 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:30:42,618 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:30:42,618 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:30:42,618 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:30:42,618 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:30:42,618 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:30:42,625 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:30:42,625 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:30:42,630 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:30:42,631 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:30:42,632 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:30:42,635 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:30:42,854 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:30:42,854 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:30:42,855 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:30:42,856 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:31:26,867 | INFO | [EXP2] Pos-processamento das saidas
+2026-01-15 17:31:26,870 | INFO | [EXP2] Pipeline executado; exibindo infos aleatorias do LLM
+2026-01-15 17:31:26,871 | INFO | [EXP2] Avaliacao dos resultados
+2026-01-15 17:31:27,001 | INFO | [EXP2] Fim do experimento
+2026-01-15 17:31:27,001 | INFO | [EXP3] Inicio do experimento
+2026-01-15 17:31:27,002 | INFO | [EXP3] Preparacao dos dados
+2026-01-15 17:31:27,002 | INFO | [EXP3] Execucao do modelo LLM com metricas
+2026-01-15 17:32:04,534 | INFO | [EXP3] Pos-processamento das saidas
+2026-01-15 17:32:04,537 | INFO | [EXP3] Avaliacao dos resultados
+2026-01-15 17:32:04,660 | INFO | [EXP3] Fim do experimento
+2026-01-15 17:32:04,660 | INFO | [EXP4] Inicio do experimento
+2026-01-15 17:32:04,660 | INFO | [EXP4] Hiperparametros utilizados: Temp=0.3, TopP=0.9, FreqPen=0.5, PresPen=0.2
+2026-01-15 17:32:04,660 | INFO | [EXP4] Preparacao dos dados
+2026-01-15 17:32:04,660 | INFO | [EXP4] Execucao do modelo LLM com hiperparametros customizados
+2026-01-15 17:35:00,456 | INFO | Logging inicializado
+2026-01-15 17:35:00,458 | INFO | Run ID: None
+2026-01-15 17:35:00,458 | INFO | Seed utilizada: 42
+2026-01-15 17:35:00,458 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:35:00,458 | INFO | Modo smoke: False
+2026-01-15 17:35:00,459 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:35:08,712 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:35:08,713 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:35:08,713 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:35:08,713 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:35:08,713 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:35:08,719 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:35:08,719 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:35:08,724 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:35:08,726 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:35:08,727 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:35:08,729 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:35:08,945 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:35:08,946 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:35:08,950 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:35:08,951 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:35:08,952 | INFO | [EXP2] Pos-processamento das saidas
+2026-01-15 17:35:08,955 | INFO | [EXP2] Pipeline executado; exibindo infos aleatorias do LLM
+2026-01-15 17:35:08,955 | INFO | [EXP2] Avaliacao dos resultados
+2026-01-15 17:35:09,083 | INFO | [EXP2] Fim do experimento
+2026-01-15 17:35:09,083 | INFO | [EXP3] Inicio do experimento
+2026-01-15 17:35:09,089 | INFO | [EXP3] Preparacao dos dados
+2026-01-15 17:35:09,089 | INFO | [EXP3] Execucao do modelo LLM com metricas
+2026-01-15 17:35:09,090 | INFO | [EXP3] Pos-processamento das saidas
+2026-01-15 17:35:09,093 | INFO | [EXP3] Avaliacao dos resultados
+2026-01-15 17:35:09,215 | INFO | [EXP3] Fim do experimento
+2026-01-15 17:35:09,215 | INFO | [EXP4] Inicio do experimento
+2026-01-15 17:35:09,215 | INFO | [EXP4] Hiperparametros utilizados: Temp=0.3, TopP=0.9, FreqPen=0.5, PresPen=0.2
+2026-01-15 17:35:09,215 | INFO | [EXP4] Preparacao dos dados
+2026-01-15 17:35:09,215 | INFO | [EXP4] Execucao do modelo LLM com hiperparametros customizados
+2026-01-15 17:35:50,123 | INFO | [EXP4] Pos-processamento das saidas
+2026-01-15 17:35:50,125 | INFO | [EXP4] Pipeline executado; exibindo infos aleatorias do LLM
+2026-01-15 17:35:50,125 | INFO | [EXP4] Avaliacao dos resultados
+2026-01-15 17:35:50,381 | INFO | [EXP4] Fim do experimento
+2026-01-15 17:35:50,381 | INFO | 
+>>> STEP 4: GERACAO DE RELATORIOS FINAIS
+2026-01-15 17:35:50,426 | INFO | 
+--- Tabela Resumo ---
+2026-01-15 17:35:50,426 | INFO | RQ                              EXP1      EXP2      EXP3      EXP4
+Code Smell        Metric                                          
+All               AUC       0.730769  0.442308  0.178571  0.442308
+                  Accuracy  0.533333  0.400000  0.333333  0.400000
+                  F1-Score  0.595853  0.480383  0.466667  0.480383
+Complex Method    AUC       0.833333  0.500000  0.500000  0.500000
+                  Accuracy  0.833333  0.500000  0.500000  0.500000
+                  F1-Score  0.828571  0.333333  0.333333  0.333333
+Long List         AUC       0.500000  0.500000  0.333333  0.500000
+                  Accuracy  0.500000  0.500000  0.333333  0.500000
+                  F1-Score  0.333333  0.485714  0.250000  0.485714
+Multi Abstraction AUC       0.500000  0.500000  0.500000  0.500000
+                  Accuracy  0.000000  0.000000  0.000000  0.000000
+                  F1-Score  0.000000  0.000000  0.000000  0.000000
+2026-01-15 17:35:50,601 | INFO | 
+--- Melhores Resultados por Metrica ---
+2026-01-15 17:35:50,601 | INFO |            Code Smell    Metric Best RQ  Best Value
+0                 All       AUC    EXP1    0.730769
+1                 All  Accuracy    EXP1    0.533333
+2                 All  F1-Score    EXP1    0.595853
+3      Complex Method       AUC    EXP1    0.833333
+4      Complex Method  Accuracy    EXP1    0.833333
+5      Complex Method  F1-Score    EXP1    0.828571
+6           Long List       AUC    EXP1    0.500000
+7           Long List  Accuracy    EXP1    0.500000
+8           Long List  F1-Score    EXP2    0.485714
+9   Multi Abstraction       AUC    EXP1    0.500000
+10  Multi Abstraction  Accuracy    EXP1    0.000000
+11  Multi Abstraction  F1-Score    EXP1    0.000000
