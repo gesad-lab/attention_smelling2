@@ -53,6 +53,9 @@ def run_exp1(experiments_data_map, results_data_map, targets_map, use_mock: bool
         logging.info("[EXP1] Avaliacao dos resultados")
         exp_results("EXP1", experiments_data_map, results_data_map, targets_map)
 
+    print("\n" + "=" * 60)
+    print("✅ EXPERIMENT 1 (EXP1) COMPLETED")
+    print("=" * 60 + "\n")
     logging.info("[EXP1] Fim do experimento")
 
 
@@ -61,9 +64,9 @@ def run_exp2(experiments_data_map, results_data_map, targets_map, use_mock: bool
     Experiment 2 (EXP2): Performance Improvement with Specialized Prompts.
     Objective: Investigate the impact of explicitly describing code smells in prompts.
     """
-    print("\n" + "=" * 40)
-    print("EXECUTANDO EXPERIMENTO 2 (EXP2)")
-    print("=" * 40 + "\n")
+    print("\n" + "=" * 60)
+    print("🧪 EXPERIMENT 2 (EXP2): Specialized Prompts")
+    print("=" * 60 + "\n")
     logging.info("[EXP2] Inicio do experimento")
 
     exp2_map = experiments_data_map["EXP2"]

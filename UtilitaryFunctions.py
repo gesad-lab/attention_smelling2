@@ -183,7 +183,7 @@ def call_openai_api(
     response_as_json: bool = True,
     timeout: int = 180,
     max_output_tokens: Optional[int] = None,
-    max_output_tokens_cap: int = 4096,
+    max_output_tokens_cap: int = 8192,
 ) -> Union[Dict[str, Any], requests.Response]:
     """
     Call the OpenAI Responses API using the newest pattern.

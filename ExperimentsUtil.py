@@ -341,15 +341,54 @@ def exp_request_llm_classification(context: str, code_excerpt: str, temperature=
                                             top_p=top_p,
                                             frequency_penalty=frequency_penalty,
                                             presence_penalty=presence_penalty,
-                                            response_as_json=True)
+                                            response_as_json=True,
+                                            max_output_tokens=4096)
 
    
-    if 'choices' not in llm_full_response:
-        print("\n[ERRO] A API não retornou 'choices'.")
+    # Handle both old Chat Completions format and new Responses API format
+    if 'choices' in llm_full_response:
+        # Traditional Chat Completions API format
+        llm_response_content = llm_full_response['choices'][0]['message']['content']
+    elif 'output' in llm_full_response:
+        # New Responses API format
+        # Check if response is incomplete
+        if llm_full_response.get('status') == 'incomplete':
+            reason = llm_full_response.get('incomplete_details', {}).get('reason', 'unknown')
+            print(f"\n[AVISO] Resposta incompleta da API. Razão: {reason}")
+            print(f"Aumentando max_output_tokens pode resolver o problema.")
+            # Try to extract partial content from reasoning output if available
+            if llm_full_response['output'] and len(llm_full_response['output']) > 0:
+                # The output field contains reasoning type, check if there's text available
+                print(f"[INFO] Tentando processar resposta parcial...")
+            return "UNKNOWN"
+        # Extract content from completed response
+        # The output field contains a list with reasoning and message items
+        output_data = llm_full_response.get('output', [])
+        if isinstance(output_data, list) and len(output_data) > 0:
+            # Look for the 'message' type item which contains the actual response
+            for item in output_data:
+                if isinstance(item, dict) and item.get('type') == 'message':
+                    # Extract text from content array
+                    content = item.get('content', [])
+                    if isinstance(content, list) and len(content) > 0:
+                        for content_item in content:
+                            if isinstance(content_item, dict) and 'text' in content_item:
+                                llm_response_content = content_item['text']
+                                break
+                        if 'llm_response_content' in locals():
+                            break
+            else:
+                print("\n[ERRO] Formato de resposta inesperado na API.")
+                print(f"Conteúdo recebido: {llm_full_response}")
+                return "UNKNOWN"
+        else:
+            print("\n[ERRO] Campo 'output' vazio ou inválido.")
+            print(f"Conteúdo recebido: {llm_full_response}")
+            return "UNKNOWN"
+    else:
+        print("\n[ERRO] A API não retornou 'choices' nem 'output'.")
         print(f"Conteúdo recebido: {llm_full_response}")
-        return "UNKNOWN" 
-
-    llm_response_content = llm_full_response['choices'][0]['message']['content']
+        return "UNKNOWN"
     if llm_response_as_json:
         llm_response_content = json.loads(llm_response_content)
         return llm_response_content['classification']
@@ -378,26 +417,38 @@ def process_llm_classification(exp_name: str, exp_data_map: dict, include_metric
     """
     Processes the LLM classification for the given data map.
     """
-    print(f"*** Processing {exp_name}")
+    print(f"\n{'='*60}")
+    print(f"🔬 PROCESSING {exp_name}")
+    print(f"{'='*60}")
 
     def stop_process_llm_classification_condition(data_map) -> bool:
-        print("Checking stop condition...")
         nan_count = 0
         for code_smell_name, df in data_map.items():
-            print(f" Checking {code_smell_name}")
             nan_count += df['llm_classification'].isna().sum()
-            print(f"  {code_smell_name}: Number of NaN values in 'llm_classification': {nan_count}")
-        print("\n")
         return nan_count == 0
 
     for code_smell_name, df in exp_data_map.items():
-        print(f" ** Processing {code_smell_name}...")
+        total_rows = len(df)
+        processed_count = df['llm_user_msg'].notna().sum()
+        pending_count = total_rows - processed_count
+        
+        print(f"\n📋 Code Smell: {code_smell_name.replace('_', ' ').title()}")
+        print(f"   Total records: {total_rows} | Already processed: {processed_count} | Pending: {pending_count}")
+        
+        if pending_count == 0:
+            print(f"   ✅ All records already processed, skipping...")
+            continue
+            
+        print(f"   {'-'*56}")
         context = gen_context(exp_name, code_smell_name)
 
+        current_processing = 0
         for index, row in df.iterrows():
             if not pd.isna(row['llm_user_msg']):
-                # print(f"* Row {index} already processed.")
                 continue
+            
+            current_processing += 1
+            print(f"   🔄 Processing record {current_processing}/{pending_count} (index: {index})...", end=" ")
 
             code_excerpt = ''
             code_excerpt += get_source_code_excerpt(row, exp_name)
@@ -424,17 +475,17 @@ def process_llm_classification(exp_name: str, exp_data_map: dict, include_metric
                                                                     presence_penalty,
                                                                     llm_response_as_json,
                                                                     use_mock=use_mock)
-                print(f"LLM classification for row {index}: {llm_classification}")
+                result_symbol = "✓" if llm_classification not in ["UNKNOWN", None, ""] else "⚠"
+                print(f"{result_symbol} Result: {llm_classification}")
             except Exception as e:
-                print(f"Error processing row {index}: {e}")
-                print(row)
-                print(f"Context: {context}")
-                print(f"Code Excerpt: {code_excerpt}")
+                print(f"\n   ❌ ERROR processing record {current_processing} (index {index}): {e}")
+                print(f"      Row data: {row.to_dict()}")
+                print(f"      Context length: {len(context)} chars")
+                print(f"      Code excerpt length: {len(code_excerpt)} chars")
                 raise
 
             df.at[index, 'llm_user_msg'] = code_excerpt
             df.at[index, 'llm_classification'] = llm_classification
-            print('-' * 25)
     return stop_process_llm_classification_condition(exp_data_map)
 
 

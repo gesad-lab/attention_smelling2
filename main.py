@@ -138,6 +138,9 @@ def main():
     logging.info("Modo smoke: %s", is_mock)
 
     # 6. Preparação dos Dados
+    print("\n" + "#" * 60)
+    print("📊 STEP 1: DATA LOADING AND PREPARATION")
+    print("#" * 60)
     logging.info("\n>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS")
     prepared_data = prepare_data(download_url, is_mock)
 
@@ -149,6 +152,9 @@ def main():
     targets_map = prepared_data["targets"]
 
     # 7. Inicialização das estruturas
+    print("\n" + "#" * 60)
+    print("🔧 STEP 2: INITIALIZING DATA STRUCTURES")
+    print("#" * 60)
     logging.info("\n>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS")
     experiments_data_map, results_data_map = initialize_experiments_maps(
         ground_truth_data
@@ -163,6 +169,9 @@ def main():
     check_nan_values(experiments_data_map)
 
     # 8. Execução dos Experimentos
+    print("\n" + "#" * 60)
+    print("🚀 STEP 3: RUNNING EXPERIMENTS")
+    print("#" * 60)
     logging.info("\n>>> STEP 3: EXECUCAO DOS EXPERIMENTOS")
     if not is_mock:
         run_exp1(experiments_data_map, results_data_map, targets_map)
@@ -183,6 +192,9 @@ def main():
 
     # 9. Geração de Relatórios Finais
     if not is_mock:
+        print("\n" + "#" * 60)
+        print("📈 STEP 4: GENERATING FINAL REPORTS")
+        print("#" * 60)
         logging.info("\n>>> STEP 4: GERACAO DE RELATORIOS FINAIS")
 
         summary_table = transform_results_to_table(results_data_map)
@@ -212,6 +224,18 @@ def main():
     metrics["total_time_seconds"] = round(total_time, 2)
 
     save_metrics(metrics, output_dir)
+    
+    print("\n" + "#" * 60)
+    print("🎉 ALL EXPERIMENTS COMPLETED SUCCESSFULLY!")
+    print(f"⏱️  Total execution time: {total_time:.2f} seconds ({total_time/60:.2f} minutes)")
+    print(f"💾 Results saved to: {output_dir}")
+    print("#" * 60 + "\n")
+    
+    print("\n" + "#" * 60)
+    print("🎉 ALL EXPERIMENTS COMPLETED SUCCESSFULLY!")
+    print(f"⏱️  Total execution time: {total_time:.2f} seconds ({total_time/60:.2f} minutes)")
+    print(f"💾 Results saved to: {output_dir}")
+    print("#" * 60 + "\n")
 
 
 if __name__ == "__main__":
