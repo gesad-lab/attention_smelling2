@@ -226,15 +226,24 @@ def gen_exp2_context(code_smell_name):
     {code_smell_definition}
 
     **Instructions:**
-    1. **Classification**: Determine if the {code_smell_level} is a case of '{code_smell_name}'. Use `'True'` if it is, otherwise `'False'`.
+    1. **Classification**: Determine if the {code_smell_level} is a case of '{code_smell_name}'. Use `"True"` if it is, otherwise `"False"`.
     2. Classify the {code_smell_level} as '{code_smell_name}' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
     3. The {code_smell_level}'s body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
 
-    **Your response should be in the following JSON format:**
+    **Your response MUST be in valid JSON format with double quotes:**
     ```json
     {{
-      'classification': 'True' or 'False',
+      "classification": "True"
     }}
+    ```
+    or
+    ```json
+    {{
+      "classification": "False"
+    }}
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
     """
 
 
@@ -252,18 +261,27 @@ def gen_exp3_context(code_smell_name):
     {code_smell_definition}
 
     **Instructions:**
-    1. **Classification**: Determine if the {code_smell_level} is a case of '{code_smell_name}'. Use `'True'` if it is, otherwise `'False'`.
+    1. **Classification**: Determine if the {code_smell_level} is a case of '{code_smell_name}'. Use `"True"` if it is, otherwise `"False"`.
     2. Classify the {code_smell_level} as '{code_smell_name}' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
     3. The {code_smell_level}'s body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
     4. Keep in mind the objective metrics provided in your evaluation.
     5. The metrics are delimited by `***METRICS: BEGIN***` and `***METRICS: END***`
 
 
-    **Your response should be in the following JSON format:**
+    **Your response MUST be in valid JSON format with double quotes:**
     ```json
     {{
-      'classification': 'True' or 'False',
+      "classification": "True"
     }}
+    ```
+    or
+    ```json
+    {{
+      "classification": "False"
+    }}
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
   """
     context += "**In your response, consider the following definitions for the metrics:**\n"
     for metric, description in METRICS_DESCR_MAP.items():
@@ -349,20 +367,19 @@ def exp_request_llm_classification(context: str, code_excerpt: str, temperature=
     if 'choices' in llm_full_response:
         # Traditional Chat Completions API format
         llm_response_content = llm_full_response['choices'][0]['message']['content']
+    elif 'output_text' in llm_full_response:
+        # New Responses API format with output_text field (direct access)
+        llm_response_content = llm_full_response['output_text']
     elif 'output' in llm_full_response:
-        # New Responses API format
+        # New Responses API format with output array
         # Check if response is incomplete
         if llm_full_response.get('status') == 'incomplete':
             reason = llm_full_response.get('incomplete_details', {}).get('reason', 'unknown')
-            print(f"\n[AVISO] Resposta incompleta da API. Razão: {reason}")
-            print(f"Aumentando max_output_tokens pode resolver o problema.")
-            # Try to extract partial content from reasoning output if available
-            if llm_full_response['output'] and len(llm_full_response['output']) > 0:
-                # The output field contains reasoning type, check if there's text available
-                print(f"[INFO] Tentando processar resposta parcial...")
-            return "UNKNOWN"
+            print(f"\n[ERRO] Resposta incompleta da API. Razão: {reason}")
+            print(f"Configure reasoning: {{effort: 'low'}} e text: {{verbosity: 'low'}} para economizar tokens.")
+            raise ValueError(f"API response incomplete: {reason}")
+        
         # Extract content from completed response
-        # The output field contains a list with reasoning and message items
         output_data = llm_full_response.get('output', [])
         if isinstance(output_data, list) and len(output_data) > 0:
             # Look for the 'message' type item which contains the actual response
@@ -380,19 +397,31 @@ def exp_request_llm_classification(context: str, code_excerpt: str, temperature=
             else:
                 print("\n[ERRO] Formato de resposta inesperado na API.")
                 print(f"Conteúdo recebido: {llm_full_response}")
-                return "UNKNOWN"
+                raise ValueError("Unexpected API response format - no message content found")
         else:
             print("\n[ERRO] Campo 'output' vazio ou inválido.")
             print(f"Conteúdo recebido: {llm_full_response}")
-            return "UNKNOWN"
+            raise ValueError("Empty or invalid 'output' field in API response")
     else:
-        print("\n[ERRO] A API não retornou 'choices' nem 'output'.")
+        print("\n[ERRO] A API não retornou 'choices', 'output_text' nem 'output'.")
         print(f"Conteúdo recebido: {llm_full_response}")
-        return "UNKNOWN"
+        raise ValueError("Unrecognized API response format")
+    
     if llm_response_as_json:
-        llm_response_content = json.loads(llm_response_content)
-        return llm_response_content['classification']
-    # else:
+        try:
+            parsed_response = json.loads(llm_response_content)
+            if 'classification' not in parsed_response:
+                print(f"\n[ERRO] Campo 'classification' não encontrado na resposta JSON.")
+                print(f"Conteúdo: {llm_response_content}")
+                raise ValueError("Missing 'classification' field in JSON response")
+            return parsed_response['classification']
+        except json.JSONDecodeError as e:
+            print(f"\n[ERRO] JSON inválido recebido da API.")
+            print(f"   Erro: {e}")
+            print(f"   Conteúdo recebido: {llm_response_content}")
+            print(f"   Verifique se o prompt está solicitando JSON válido com aspas duplas.")
+            raise
+    
     return llm_response_content
 
 

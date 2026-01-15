@@ -3,6 +3,7 @@ import time
 import os
 import requests
 import re
+import json
 from functools import lru_cache, wraps
 from typing import Any, Dict, List, Optional, Union
 
@@ -317,15 +318,48 @@ def call_openai_api(
         "model": model,
         "input": input_messages,
         "max_output_tokens": effective_max_output_tokens,
+        # Reduce token usage for reasoning models
+        "reasoning": {"effort": "low"},
     }
+    
+    # Enforce JSON output format with schema when response_as_json is True
+    if response_as_json:
+        # Define strict JSON schema for classification response
+        classification_schema = {
+            "type": "object",
+            "properties": {
+                "classification": {
+                    "type": "string",
+                    "enum": ["True", "False"],
+                    "description": "Whether the code smell is present"
+                }
+            },
+            "required": ["classification"],
+            "additionalProperties": False
+        }
+        # Use text.format for Responses API with correct structure
+        payload["text"] = {
+            "verbosity": "low",
+            "format": {
+                "type": "json_schema",
+                "name": "code_smell_classification",
+                "strict": True,
+                "schema": classification_schema
+            }
+        }
+    else:
+        payload["text"] = {"verbosity": "low"}
 
-    optional_params = {
-        "temperature": temperature,
-        "top_p": top_p,
-        "frequency_penalty": frequency_penalty,
-        "presence_penalty": presence_penalty,
-    }
-    payload.update({k: v for k, v in optional_params.items() if v is not None})
+    # Note: Responses API (gpt-5-mini) doesn't support traditional sampling parameters
+    # like temperature, top_p, frequency_penalty, presence_penalty
+    # These parameters are silently ignored for compatibility
+    # optional_params = {
+    #     "temperature": temperature,
+    #     "top_p": top_p,
+    #     "frequency_penalty": frequency_penalty,
+    #     "presence_penalty": presence_penalty,
+    # }
+    # payload.update({k: v for k, v in optional_params.items() if v is not None})
 
     response = requests.post(
         responses_url,
@@ -333,6 +367,18 @@ def call_openai_api(
         json=payload,
         timeout=timeout,
     )
+    
+    # Capture error details before raising
+    if not response.ok:
+        print(f"\n[ERRO] API retornou erro {response.status_code}")
+        print(f"URL: {responses_url}")
+        print(f"Payload enviado: {json.dumps(payload, indent=2)}")
+        try:
+            error_details = response.json()
+            print(f"Detalhes do erro: {json.dumps(error_details, indent=2)}")
+        except:
+            print(f"Resposta: {response.text}")
+    
     response.raise_for_status()
 
     return response.json() if response_as_json else response

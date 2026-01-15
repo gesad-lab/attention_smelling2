@@ -230,12 +230,6 @@ def main():
     print(f"⏱️  Total execution time: {total_time:.2f} seconds ({total_time/60:.2f} minutes)")
     print(f"💾 Results saved to: {output_dir}")
     print("#" * 60 + "\n")
-    
-    print("\n" + "#" * 60)
-    print("🎉 ALL EXPERIMENTS COMPLETED SUCCESSFULLY!")
-    print(f"⏱️  Total execution time: {total_time:.2f} seconds ({total_time/60:.2f} minutes)")
-    print(f"💾 Results saved to: {output_dir}")
-    print("#" * 60 + "\n")
 
 
 if __name__ == "__main__":
