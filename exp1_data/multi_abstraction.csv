@@ -1,5 +1,5 @@
-class_loc,llm_user_msg,is_multi_abstraction,has_smell,is_class,nc,nof,method_loc,fanout,isim,smells,annotation_id,raw_llm_response,nom,fanin,llm_classification,package_name.1,islp,nopm,project_name,package_name,iscm,method_name,nopf,type_name,wmc,project_name.1,class_source_code,is_classified_as_smell,sample_id
-8.0,"/** 
+method_name,nom,is_class,fanin,nof,nopm,annotation_id,smells,project_name,sample_id,class_loc,islp,has_smell,package_name.1,iscm,project_name.1,nc,isim,nopf,class_source_code,fanout,raw_llm_response,type_name,wmc,method_loc,is_multi_abstraction,is_classified_as_smell,package_name,llm_user_msg,llm_classification
+getInstance,1.0,1,0.0,0.0,1.0,6,3,Blankj_AndroidUtilCode,3,8.0,0,1,com.blankj.main.app,0,Blankj_AndroidUtilCode,0.0,0,0.0,"/** 
  * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/04 desc  : </pre>
  */
 public class ClearCacheDebug extends AbsToolDebug {
@@ -61,8 +61,8 @@ public class ClearCacheDebug extends AbsToolDebug {
 ;
   }
 }
-",True,1,1,0.0,0.0,3.0,1.0,0,3,6,"YES I found bad smells
-the bad smells are: 1. Complex Method, 2. Multifaceted Abstraction",1.0,0.0,False,com.blankj.main.app,0,1.0,Blankj_AndroidUtilCode,com.blankj.mock.subutil,0,getInstance,0.0,MainApp,1.0,Blankj_AndroidUtilCode,"/** 
+",1.0,"YES I found bad smells
+the bad smells are: 1. Complex Method, 2. Multifaceted Abstraction",MainApp,1.0,3.0,True,0,com.blankj.mock.subutil,"/** 
  * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/04 desc  : </pre>
  */
 public class ClearCacheDebug extends AbsToolDebug {
@@ -124,8 +124,8 @@ public class ClearCacheDebug extends AbsToolDebug {
 ;
   }
 }
-",0,3
-10.0,"public static class Solar {
+",False
+setLoadingVisible,2.0,1,1.0,1.0,2.0,9,3,Blankj_AndroidUtilCode,30,10.0,0,1,com.blankj.utilcode.pkg.feature.mvp,0,Blankj_AndroidUtilCode,0.0,0,0.0,"public static class Solar {
   public int solarYear;
   public int solarMonth;
   public int solarDay;
@@ -140,7 +140,7 @@ public class ClearCacheDebug extends AbsToolDebug {
     return """" + solarYear + "", ""+ solarMonth+ "", ""+ solarDay;
   }
 }
-",True,1,1,0.0,1.0,0.0,1.0,0,3,9,"NO, I did not find any bad smell",2.0,1.0,False,com.blankj.utilcode.pkg.feature.mvp,0,2.0,Blankj_AndroidUtilCode,com.blankj.base.mvp,0,setLoadingVisible,0.0,MvpMvp,2.0,Blankj_AndroidUtilCode,"public static class Solar {
+",1.0,"NO, I did not find any bad smell",MvpMvp,2.0,0.0,True,0,com.blankj.base.mvp,"public static class Solar {
   public int solarYear;
   public int solarMonth;
   public int solarDay;
@@ -155,8 +155,8 @@ public class ClearCacheDebug extends AbsToolDebug {
     return """" + solarYear + "", ""+ solarMonth+ "", ""+ solarDay;
   }
 }
-",0,30
-3.0,"/** 
+",False
+setLoadingVisible,1.0,1,1.0,0.0,0.0,18,3,Blankj_AndroidUtilCode,34,3.0,0,1,com.blankj.utilcode.pkg.feature.mvp,0,Blankj_AndroidUtilCode,0.0,0,0.0,"/** 
  * <pre> author: Blankj blog  : http://blankj.com time  : 2017/08/17 desc  : </pre>
  */
 public class RecycleViewDivider extends RecyclerView.ItemDecoration {
@@ -256,8 +256,8 @@ public class RecycleViewDivider extends RecyclerView.ItemDecoration {
     }
   }
 }
-",True,1,1,0.0,0.0,0.0,1.0,0,3,18,"YES I found bad smells
-the bad smells are: 1. Long Parameter List, 2. Complex Method",1.0,1.0,False,com.blankj.utilcode.pkg.feature.mvp,0,0.0,Blankj_AndroidUtilCode,com.blankj.base.rv,0,setLoadingVisible,0.0,View,1.0,Blankj_AndroidUtilCode,"/** 
+",1.0,"YES I found bad smells
+the bad smells are: 1. Long Parameter List, 2. Complex Method",View,1.0,0.0,True,0,com.blankj.base.rv,"/** 
  * <pre> author: Blankj blog  : http://blankj.com time  : 2017/08/17 desc  : </pre>
  */
 public class RecycleViewDivider extends RecyclerView.ItemDecoration {
@@ -357,4 +357,4 @@ public class RecycleViewDivider extends RecyclerView.ItemDecoration {
     }
   }
 }
-",0,34
+",False
