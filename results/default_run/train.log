@@ -285,3 +285,78 @@ Multi Abstraction AUC       0.500000  0.500000  0.500000  0.500000
 9   Multi Abstraction       AUC    EXP1    0.500000
 10  Multi Abstraction  Accuracy    EXP1    0.000000
 11  Multi Abstraction  F1-Score    EXP1    0.000000
+2026-01-15 17:44:07,052 | INFO | Logging inicializado
+2026-01-15 17:44:07,054 | INFO | Run ID: None
+2026-01-15 17:44:07,054 | INFO | Seed utilizada: 42
+2026-01-15 17:44:07,054 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-15 17:44:07,054 | INFO | Modo smoke: False
+2026-01-15 17:44:07,054 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-15 17:44:09,135 | INFO | Dataset mestre carregado. Forma: (9, 31)
+2026-01-15 17:44:09,135 | INFO | complex_method | amostras: 6 | features: 31
+2026-01-15 17:44:09,135 | INFO | long_list | amostras: 6 | features: 31
+2026-01-15 17:44:09,135 | INFO | multi_abstraction | amostras: 3 | features: 31
+2026-01-15 17:44:09,135 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-15 17:44:09,142 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-15 17:44:09,142 | INFO | [EXP1] Inicio do experimento
+2026-01-15 17:44:09,147 | INFO | [EXP1] Preparacao dos dados
+2026-01-15 17:44:09,149 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-15 17:44:09,149 | INFO | [EXP1] Pos-processamento das saidas
+2026-01-15 17:44:09,152 | INFO | [EXP1] Avaliacao dos resultados
+2026-01-15 17:44:09,331 | INFO | [EXP1] Fim do experimento
+2026-01-15 17:44:09,331 | INFO | [EXP2] Inicio do experimento
+2026-01-15 17:44:09,336 | INFO | [EXP2] Preparacao dos dados
+2026-01-15 17:44:09,337 | INFO | [EXP2] Execucao do modelo LLM
+2026-01-15 17:44:09,338 | INFO | [EXP2] Pos-processamento das saidas
+2026-01-15 17:44:09,340 | INFO | [EXP2] Pipeline executado; exibindo infos aleatorias do LLM
+2026-01-15 17:44:09,340 | INFO | [EXP2] Avaliacao dos resultados
+2026-01-15 17:44:09,459 | INFO | [EXP2] Fim do experimento
+2026-01-15 17:44:09,459 | INFO | [EXP3] Inicio do experimento
+2026-01-15 17:44:09,464 | INFO | [EXP3] Preparacao dos dados
+2026-01-15 17:44:09,464 | INFO | [EXP3] Execucao do modelo LLM com metricas
+2026-01-15 17:44:09,465 | INFO | [EXP3] Pos-processamento das saidas
+2026-01-15 17:44:09,468 | INFO | [EXP3] Avaliacao dos resultados
+2026-01-15 17:44:09,599 | INFO | [EXP3] Fim do experimento
+2026-01-15 17:44:09,599 | INFO | [EXP4] Inicio do experimento
+2026-01-15 17:44:09,599 | INFO | [EXP4] Hiperparametros utilizados: Temp=0.3, TopP=0.9, FreqPen=0.5, PresPen=0.2
+2026-01-15 17:44:09,603 | INFO | [EXP4] Preparacao dos dados
+2026-01-15 17:44:09,603 | INFO | [EXP4] Execucao do modelo LLM com hiperparametros customizados
+2026-01-15 17:44:09,604 | INFO | [EXP4] Pos-processamento das saidas
+2026-01-15 17:44:09,607 | INFO | [EXP4] Pipeline executado; exibindo infos aleatorias do LLM
+2026-01-15 17:44:09,607 | INFO | [EXP4] Avaliacao dos resultados
+2026-01-15 17:44:09,801 | INFO | [EXP4] Fim do experimento
+2026-01-15 17:44:09,801 | INFO | 
+>>> STEP 4: GERACAO DE RELATORIOS FINAIS
+2026-01-15 17:44:09,811 | INFO | 
+--- Tabela Resumo ---
+2026-01-15 17:44:09,811 | INFO | RQ                              EXP1      EXP2      EXP3      EXP4
+Code Smell        Metric                                          
+All               AUC       0.730769  0.442308  0.178571  0.442308
+                  Accuracy  0.533333  0.400000  0.333333  0.400000
+                  F1-Score  0.595853  0.480383  0.466667  0.480383
+Complex Method    AUC       0.833333  0.500000  0.500000  0.500000
+                  Accuracy  0.833333  0.500000  0.500000  0.500000
+                  F1-Score  0.828571  0.333333  0.333333  0.333333
+Long List         AUC       0.500000  0.500000  0.333333  0.500000
+                  Accuracy  0.500000  0.500000  0.333333  0.500000
+                  F1-Score  0.333333  0.485714  0.250000  0.485714
+Multi Abstraction AUC       0.500000  0.500000  0.500000  0.500000
+                  Accuracy  0.000000  0.000000  0.000000  0.000000
+                  F1-Score  0.000000  0.000000  0.000000  0.000000
+2026-01-15 17:44:09,967 | INFO | 
+--- Melhores Resultados por Metrica ---
+2026-01-15 17:44:09,967 | INFO |            Code Smell    Metric Best RQ  Best Value
+0                 All       AUC    EXP1    0.730769
+1                 All  Accuracy    EXP1    0.533333
+2                 All  F1-Score    EXP1    0.595853
+3      Complex Method       AUC    EXP1    0.833333
+4      Complex Method  Accuracy    EXP1    0.833333
+5      Complex Method  F1-Score    EXP1    0.828571
+6           Long List       AUC    EXP1    0.500000
+7           Long List  Accuracy    EXP1    0.500000
+8           Long List  F1-Score    EXP2    0.485714
+9   Multi Abstraction       AUC    EXP1    0.500000
+10  Multi Abstraction  Accuracy    EXP1    0.000000
+11  Multi Abstraction  F1-Score    EXP1    0.000000
