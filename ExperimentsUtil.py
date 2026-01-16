@@ -487,6 +487,8 @@ def process_llm_classification(
             nan_count += df['llm_classification'].isna().sum()
         return nan_count == 0
 
+    records_since_checkpoint = 0  # Initialize outside loop to avoid UnboundLocalError
+    
     for code_smell_name, df in exp_data_map.items():
         total_rows = len(df)
         processed_count = df['llm_user_msg'].notna().sum()
