@@ -1,0 +1,36 @@
+2026-01-16 05:50:41,763 | INFO | Logging inicializado
+2026-01-16 05:50:41,765 | INFO | Run ID: None
+2026-01-16 05:50:41,765 | INFO | Seed utilizada: 42
+2026-01-16 05:50:41,765 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-16 05:50:41,765 | INFO | Modo smoke: False
+2026-01-16 05:50:41,765 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-16 05:50:44,893 | INFO | Dataset mestre carregado. Forma: (1000, 31)
+2026-01-16 05:50:44,893 | INFO | complex_method | amostras: 700 | features: 31
+2026-01-16 05:50:44,894 | INFO | long_list | amostras: 700 | features: 31
+2026-01-16 05:50:44,894 | INFO | multi_abstraction | amostras: 300 | features: 31
+2026-01-16 05:50:44,894 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-16 05:50:44,902 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-16 05:50:44,903 | INFO | [EXP1] Inicio do experimento
+2026-01-16 05:50:44,903 | INFO | [EXP1] Preparacao dos dados
+2026-01-16 05:50:44,904 | INFO | [EXP1] Execucao do modelo LLM
+2026-01-16 06:13:06,799 | INFO | Logging inicializado
+2026-01-16 06:13:06,801 | INFO | Run ID: None
+2026-01-16 06:13:06,801 | INFO | Seed utilizada: 42
+2026-01-16 06:13:06,801 | INFO | Arquivo de configuracao: configs/config.yaml
+2026-01-16 06:13:06,801 | INFO | Modo smoke: False
+2026-01-16 06:13:06,801 | INFO | 
+>>> STEP 1: CARREGAMENTO E PREPARACAO DE DADOS
+2026-01-16 06:13:09,875 | INFO | Dataset mestre carregado. Forma: (1000, 31)
+2026-01-16 06:13:09,875 | INFO | complex_method | amostras: 700 | features: 31
+2026-01-16 06:13:09,880 | INFO | long_list | amostras: 700 | features: 31
+2026-01-16 06:13:09,880 | INFO | multi_abstraction | amostras: 300 | features: 31
+2026-01-16 06:13:09,880 | INFO | 
+>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS
+2026-01-16 06:13:09,889 | INFO | 
+>>> STEP 3: EXECUCAO DOS EXPERIMENTOS
+2026-01-16 06:13:09,889 | INFO | [EXP1] Inicio do experimento
+2026-01-16 06:13:09,928 | INFO | [EXP1] Preparacao dos dados
+2026-01-16 06:13:09,930 | INFO | [EXP1] Execucao do modelo LLM
