@@ -24,7 +24,9 @@ def run_exp1(experiments_data_map, results_data_map, targets_map, use_mock: bool
             "EXP1",
             exp1_map,
             llm_response_as_json=False,
-            use_mock=use_mock
+            use_mock=use_mock,
+            checkpoint_dir="exp1_data",
+            checkpoint_interval=1
         )
 
         logging.info("[EXP1] Pos-processamento das saidas")
@@ -78,7 +80,13 @@ def run_exp2(experiments_data_map, results_data_map, targets_map, use_mock: bool
 
         logging.info("[EXP2] Execucao do modelo LLM")
         # 2. Process LLM Data
-        process_llm_classification("EXP2", exp2_map, use_mock=use_mock)
+        process_llm_classification(
+            "EXP2",
+            exp2_map,
+            use_mock=use_mock,
+            checkpoint_dir="exp2_data",
+            checkpoint_interval=1
+        )
 
         logging.info("[EXP2] Pos-processamento das saidas")
 
@@ -119,7 +127,14 @@ def run_exp3(experiments_data_map, results_data_map, targets_map, use_mock: bool
         logging.info("[EXP3] Preparacao dos dados")
         # Process LLM Data (include_metrics=True)
         logging.info("[EXP3] Execucao do modelo LLM com metricas")
-        process_llm_classification("EXP3", exp3_map, include_metrics=True, use_mock=use_mock)
+        process_llm_classification(
+            "EXP3",
+            exp3_map,
+            include_metrics=True,
+            use_mock=use_mock,
+            checkpoint_dir="exp3_data",
+            checkpoint_interval=1
+        )
 
         logging.info("[EXP3] Pos-processamento das saidas")
 
@@ -174,7 +189,9 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, config, use_mo
             top_p=TOP_P,
             frequency_penalty=FREQUENCY_PENALTY,
             presence_penalty=PRESENCE_PENALTY,
-            use_mock=use_mock
+            use_mock=use_mock,
+            checkpoint_dir="exp4_data",
+            checkpoint_interval=1
         )
 
         logging.info("[EXP4] Pos-processamento das saidas")

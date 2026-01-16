@@ -182,7 +182,7 @@ def call_openai_api(
     frequency_penalty: Optional[float] = None,
     presence_penalty: Optional[float] = None,
     response_as_json: bool = True,
-    timeout: int = 180,
+    timeout: int = 500,
     max_output_tokens: Optional[int] = None,
     max_output_tokens_cap: int = 8192,
 ) -> Union[Dict[str, Any], requests.Response]:

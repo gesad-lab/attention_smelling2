@@ -1,4 +1,4 @@
-from UtilitaryFunctions import COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY, retry_until_true, call_openai_api
+from UtilitaryFunctions import COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY, retry_until_true, call_openai_api, save_dfs_map_as_csv
 import os
 
 import pandas as pd
@@ -442,9 +442,36 @@ def get_source_code_excerpt(row, exp):
 
 
 @retry_until_true(max_retries=5, delay=1)
-def process_llm_classification(exp_name: str, exp_data_map: dict, include_metrics=False, temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, llm_response_as_json: bool = True, use_mock: bool = False) -> bool:
+def process_llm_classification(
+        exp_name: str,
+        exp_data_map: dict,
+        temperature: float = None,
+        top_p: float = None,
+        frequency_penalty: float = None,
+        presence_penalty: float = None,
+        include_metrics: bool = False,
+        llm_response_as_json: bool = True,
+        use_mock: bool = False,
+        checkpoint_dir: str = None,
+        checkpoint_interval: int = 1) -> bool:
     """
     Processes the LLM classification for the given data map.
+    
+    Args:
+        exp_name: Name of the experiment
+        exp_data_map: Dictionary mapping code smell names to DataFrames
+        temperature: LLM temperature parameter
+        top_p: LLM top_p parameter
+        frequency_penalty: LLM frequency penalty
+        presence_penalty: LLM presence penalty
+        include_metrics: Whether to include code metrics in the prompt
+        llm_response_as_json: Whether to request JSON responses
+        use_mock: Whether to use mock API calls for testing
+        checkpoint_dir: Directory to save incremental checkpoints (e.g., "exp1_data")
+        checkpoint_interval: Save checkpoint every N records (default: 1 = after every record)
+    
+    Returns:
+        bool: True if all records have been processed
     """
     print(f"\n{'='*60}")
     print(f"🔬 PROCESSING {exp_name}")
@@ -472,6 +499,7 @@ def process_llm_classification(exp_name: str, exp_data_map: dict, include_metric
         context = gen_context(exp_name, code_smell_name)
 
         current_processing = 0
+        records_since_checkpoint = 0
         for index, row in df.iterrows():
             if not pd.isna(row['llm_user_msg']):
                 continue
@@ -515,6 +543,17 @@ def process_llm_classification(exp_name: str, exp_data_map: dict, include_metric
 
             df.at[index, 'llm_user_msg'] = code_excerpt
             df.at[index, 'llm_classification'] = llm_classification
+            
+            # Incremental checkpoint: save progress to disk
+            records_since_checkpoint += 1
+            if checkpoint_dir and records_since_checkpoint >= checkpoint_interval:
+                save_dfs_map_as_csv(exp_data_map, checkpoint_dir)
+                records_since_checkpoint = 0
+    
+    # Final save to ensure any remaining records are persisted
+    if checkpoint_dir and records_since_checkpoint > 0:
+        save_dfs_map_as_csv(exp_data_map, checkpoint_dir)
+    
     return stop_process_llm_classification_condition(exp_data_map)
 
 
