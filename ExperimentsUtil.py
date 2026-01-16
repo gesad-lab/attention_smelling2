@@ -185,6 +185,10 @@ def initialize_experiments_maps(ground_truth_data):
                 df['llm_user_msg'] = None
             if 'llm_classification' not in df.columns:
                 df['llm_classification'] = None
+            if 'llm_error' not in df.columns:
+                df['llm_error'] = None
+            if 'llm_error_type' not in df.columns:
+                df['llm_error_type'] = None
     print("\n")
 
     # Inicializa o mapa de resultados
@@ -500,8 +504,11 @@ def process_llm_classification(
 
         current_processing = 0
         records_since_checkpoint = 0
+        failed_records = 0
         for index, row in df.iterrows():
-            if not pd.isna(row['llm_user_msg']):
+            # Skip only successfully processed records (has classification, no error)
+            # Failed records (with error) will be retried automatically
+            if not pd.isna(row['llm_classification']) and pd.isna(row.get('llm_error', None)):
                 continue
             
             current_processing += 1
@@ -534,21 +541,40 @@ def process_llm_classification(
                                                                     use_mock=use_mock)
                 result_symbol = "✓" if llm_classification not in ["UNKNOWN", None, ""] else "⚠"
                 print(f"{result_symbol} Result: {llm_classification}")
+                
+                # Mark as successfully processed
+                df.at[index, 'llm_user_msg'] = code_excerpt
+                df.at[index, 'llm_classification'] = llm_classification
+                df.at[index, 'llm_error'] = None  # Clear any previous error
+                df.at[index, 'llm_error_type'] = None
+                
             except Exception as e:
-                print(f"\n   ❌ ERROR processing record {current_processing} (index {index}): {e}")
-                print(f"      Row data: {row.to_dict()}")
-                print(f"      Context length: {len(context)} chars")
-                print(f"      Code excerpt length: {len(code_excerpt)} chars")
-                raise
-
-            df.at[index, 'llm_user_msg'] = code_excerpt
-            df.at[index, 'llm_classification'] = llm_classification
+                # Graceful error handling - log and continue instead of crashing
+                error_type = type(e).__name__
+                error_msg = str(e)
+                
+                print(f"❌ ERROR: {error_type}")
+                print(f"   Message: {error_msg[:200]}...")  # Truncate long messages
+                
+                # Mark record with error details for later review/retry
+                df.at[index, 'llm_user_msg'] = code_excerpt  # Save the input for potential retry
+                df.at[index, 'llm_classification'] = None
+                df.at[index, 'llm_error'] = error_msg[:500]  # Store truncated error message
+                df.at[index, 'llm_error_type'] = error_type
+                
+                failed_records += 1
+                # Continue to next record instead of crashing
             
             # Incremental checkpoint: save progress to disk
             records_since_checkpoint += 1
             if checkpoint_dir and records_since_checkpoint >= checkpoint_interval:
                 save_dfs_map_as_csv(exp_data_map, checkpoint_dir)
                 records_since_checkpoint = 0
+        
+        # Print summary for this code smell
+        if current_processing > 0:
+            success_count = current_processing - failed_records
+            print(f"\n   📊 Summary: {success_count} succeeded, {failed_records} failed out of {current_processing} processed")
     
     # Final save to ensure any remaining records are persisted
     if checkpoint_dir and records_since_checkpoint > 0:
