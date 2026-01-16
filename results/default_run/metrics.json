@@ -1,0 +1,96 @@
+{
+    "seed": 42,
+    "num_experiments": 4,
+    "is_mock": false,
+    "results": {
+        "EXP1": {
+            "COMPLEX METHOD": {
+                "accuracy": 0.5157142857142857,
+                "f1_score": 0.35093846775279386,
+                "auc_score": 0.5
+            },
+            "LONG LIST": {
+                "accuracy": 0.92,
+                "f1_score": 0.8816666666666668,
+                "auc_score": 0.5
+            },
+            "MULTI ABSTRACTION": {
+                "accuracy": 0.0,
+                "f1_score": 0.0,
+                "auc_score": 0.5
+            },
+            "ALL": {
+                "accuracy": 0.5911764705882353,
+                "f1_score": 0.7430683918669131,
+                "auc_score": 0.5
+            }
+        },
+        "EXP2": {
+            "COMPLEX METHOD": {
+                "accuracy": 0.5357142857142857,
+                "f1_score": 0.42424714211261955,
+                "auc_score": 0.5219972380882341
+            },
+            "LONG LIST": {
+                "accuracy": 0.9014285714285715,
+                "f1_score": 0.8920759187501542,
+                "auc_score": 0.5877329192546583
+            },
+            "MULTI ABSTRACTION": {
+                "accuracy": 0.05333333333333334,
+                "f1_score": 0.10126582278481013,
+                "auc_score": 0.5
+            },
+            "ALL": {
+                "accuracy": 0.6011764705882353,
+                "f1_score": 0.706018407641919,
+                "auc_score": 0.5948125614987363
+            }
+        },
+        "EXP3": {
+            "COMPLEX METHOD": {
+                "accuracy": 0.5171428571428571,
+                "f1_score": 0.3732356721585703,
+                "auc_score": 0.5021940038732136
+            },
+            "LONG LIST": {
+                "accuracy": 0.8771428571428571,
+                "f1_score": 0.8727967711301046,
+                "auc_score": 0.5500776397515529
+            },
+            "MULTI ABSTRACTION": {
+                "accuracy": 0.03333333333333333,
+                "f1_score": 0.06451612903225806,
+                "auc_score": 0.5
+            },
+            "ALL": {
+                "accuracy": 0.58,
+                "f1_score": 0.6995852056688558,
+                "auc_score": 0.48143589743589743
+            }
+        },
+        "EXP4": {
+            "COMPLEX METHOD": {
+                "accuracy": 0.5342857142857143,
+                "f1_score": 0.40807627955125425,
+                "auc_score": 0.5198931189174614
+            },
+            "LONG LIST": {
+                "accuracy": 0.8928571428571429,
+                "f1_score": 0.8895752895752895,
+                "auc_score": 0.6075310559006211
+            },
+            "MULTI ABSTRACTION": {
+                "accuracy": 0.02,
+                "f1_score": 0.0392156862745098,
+                "auc_score": 0.5
+            },
+            "ALL": {
+                "accuracy": 0.5911764705882353,
+                "f1_score": 0.7038526843477495,
+                "auc_score": 0.5479579207920792
+            }
+        }
+    },
+    "total_time_seconds": 9.8
+}
