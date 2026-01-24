@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional, Union
 
 
 # Some utility keys and functions
-COMPLEX_METHOD_KEY = 'complex_method'
+LONG_METHOD_KEY = 'long_method'
 MULTI_ABSTRACTION_KEY = 'multi_abstraction'
 LONG_LIST_KEY = 'long_list'
 

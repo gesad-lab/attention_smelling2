@@ -12,7 +12,7 @@ from ExperimentsUtil import (
     transform_results_to_table,
     plot_metrics_for_code_smell,
     find_best_results,
-    COMPLEX_METHOD_KEY,
+    LONG_METHOD_KEY,
     LONG_LIST_KEY,
     MULTI_ABSTRACTION_KEY
 )
@@ -205,7 +205,7 @@ def main():
         summary_table.to_csv(summary_csv_path)
 
         # Gráficos
-        cm_fmt = COMPLEX_METHOD_KEY.replace("_", " ").title()
+        cm_fmt = LONG_METHOD_KEY.replace("_", " ").title()
         ll_fmt = LONG_LIST_KEY.replace("_", " ").title()
         ma_fmt = MULTI_ABSTRACTION_KEY.replace("_", " ").title()
 

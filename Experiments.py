@@ -1,6 +1,6 @@
 from UtilitaryFunctions import load_and_save_on_disk
 from ExperimentsUtil import (
-    COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY,
+    LONG_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY,
     removing_metric_cols, process_llm_classification,
     exp_results, print_random_llm_info
 )
@@ -120,8 +120,8 @@ def run_exp3(experiments_data_map, results_data_map, targets_map, use_mock: bool
     exp3_map = experiments_data_map["EXP3"]
 
     # Debug: Check columns just to be sure
-    if COMPLEX_METHOD_KEY in exp3_map:
-        print(f"Columns in Complex Method (EXP3): {exp3_map[COMPLEX_METHOD_KEY].columns}")
+    if LONG_METHOD_KEY in exp3_map:
+        print(f"Columns in Long Method (EXP3): {exp3_map[LONG_METHOD_KEY].columns}")
 
     def execute_exp3_pipeline():
         logging.info("[EXP3] Preparacao dos dados")

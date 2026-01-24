@@ -1,5 +1,5 @@
 from UtilitaryFunctions import (
-    COMPLEX_METHOD_KEY,
+    LONG_METHOD_KEY,
     MULTI_ABSTRACTION_KEY,
     LONG_LIST_KEY,
     load_csv_from_google_drive
@@ -22,7 +22,7 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
     print("--- Iniciando a Preparação de Dados ---")
 
     TARGETS_MAP = {
-        COMPLEX_METHOD_KEY: 'is_complex_method',
+        LONG_METHOD_KEY: 'is_long_method',
         MULTI_ABSTRACTION_KEY: 'is_multi_abstraction',
         LONG_LIST_KEY: 'is_long_list'
     }
@@ -39,19 +39,19 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
     if smoke:
         print(f">>> SMOKE MODE ATIVADO (usando {smoke_size} amostras por smell)")
 
-    # -------- Complex Method --------
+    # -------- Long Method --------
     cm_df = master_df[master_df['is_class'] == 0].copy()
     cm_df = cm_df.rename(columns={
         'source_code': 'method_source',
-        'iscm': TARGETS_MAP[COMPLEX_METHOD_KEY]
+        'iscm': TARGETS_MAP[LONG_METHOD_KEY]
     })
-    cm_df[TARGETS_MAP[COMPLEX_METHOD_KEY]] = cm_df[TARGETS_MAP[COMPLEX_METHOD_KEY]].map({1: True, 0: False})
+    cm_df[TARGETS_MAP[LONG_METHOD_KEY]] = cm_df[TARGETS_MAP[LONG_METHOD_KEY]].map({1: True, 0: False})
 
     if smoke:
         cm_df = cm_df.head(smoke_size)
 
-    GROUND_TRUTH_DATA_MAP[COMPLEX_METHOD_KEY] = cm_df
-    print(f"{COMPLEX_METHOD_KEY}: {cm_df.shape}")
+    GROUND_TRUTH_DATA_MAP[LONG_METHOD_KEY] = cm_df
+    print(f"{LONG_METHOD_KEY}: {cm_df.shape}")
 
     # -------- Long List --------
     lp_df = master_df[master_df['is_class'] == 0].copy()
