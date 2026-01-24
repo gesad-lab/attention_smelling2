@@ -1,4 +1,4 @@
-from UtilitaryFunctions import COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY, retry_until_true, call_openai_api, save_dfs_map_as_csv
+from UtilitaryFunctions import LONG_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY, retry_until_true, call_openai_api, save_dfs_map_as_csv
 import os
 
 import pandas as pd
@@ -11,34 +11,31 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, roc_curve,
 # --- Constantes de Definição ---
 
 CODE_SMELL_DEFINITIONS = {
-    COMPLEX_METHOD_KEY: """
-    Um "Complex Method" é caracterizado por:
-    - Ser excessivamente longo ou conter uma grande quantidade de lógica.
-    - Ter uma alta complexidade ciclomática (CC), indicando muitos caminhos de execução.
-    - Realizar múltiplas tarefas, violando o princípio de responsabilidade única (SRP) no nível do método.
-    - Ser difícil de entender, testar ou manter devido a estruturas aninhadas complexas (loops, condicionais, etc.).
-    Idealmente, um método deve ter baixa complexidade e focar em uma única responsabilidade.
+    LONG_METHOD_KEY: """
+    A Long Method is characterized by:
+    - The method is very long and performs multiple tasks, violating the Single Responsibility Principle (SRP) and making it hard to understand.
+    - Blocks of code with detailed comments often indicate parts that could be extracted into separate methods.
+    - Long or nested conditionals and loops suggest the method handles multiple responsibilities and can be decomposed.
+    - Heavy use of temporary variables or many parameters signals tight coupling and that the method is doing too much.
     """,
     MULTI_ABSTRACTION_KEY: """
-    Uma "Multifaceted Abstraction" é caracterizada por:
-    - Uma classe que acumula demasiadas responsabilidades, atuando como um "Deus" que controla muitas outras classes.
-    - Possui um grande número de métodos e atributos, indicando baixa coesão.
-    - Gerencia múltiplas funcionalidades não relacionadas dentro de uma única classe.
-    - Viola o Princípio da Responsabilidade Única (SRP) no nível da classe, tornando-a difícil de manter e estender.
-    Idealmente, uma classe deve se concentrar em uma única responsabilidade bem definida.
+   A Multifaceted Abstraction is characterized by::
+    - The abstraction handles more than one responsibility, violating the Single Responsibility Principle (SRP).
+    - Highly generic classes assume multiple roles, making their purpose unclear.
+    - The class groups unrelated functionalities, indicating a lack of focus in the design.
+    - Domain logic is combined with presentation or infrastructure logic, harming separation of concerns.
     """,
     LONG_LIST_KEY: """
-    Uma "Long Parameter List" (Lista de Parâmetros Longa) é caracterizada por:
-    - Um método ou construtor que possui um número excessivo de parâmetros.
-    - A lista de parâmetros é difícil de entender e lembrar, reduzindo a usabilidade e a clareza do código.
-    - Indica baixa coesão ou que o método está tentando fazer muito, ou que dados relacionados não foram encapsulados em um objeto de domínio (DTO/Value Object).
-    - Exige que o chamador conheça muitos detalhes internos do método.
-    Idealmente, um método deve ter poucos parâmetros, ou encapsular dados relacionados em classes.
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
     """,
 }
 
 METRICS_DESCR_MAP = {
-    "NOP_method": "NOP (Number of Parameters): Measures the number of parameters a method has. High NOP can indicate a complex method, often leading to difficulty in understanding and maintaining the code.",
+    "NOP_method": "NOP (Number of Parameters): Measures the number of parameters a method has. High NOP can indicate a long method, often leading to difficulty in understanding and maintaining the code.",
     "CC_method": "CC (Cyclomatic Complexity): Represents the complexity of a method by counting the number of linearly independent paths. High CC suggests a method with many conditional branches, which can be error-prone and harder to test.",
     "ATFD_method": "ATFD (Access to Foreign Data): Refers to the number of accesses to attributes of other classes. A high ATFD may indicate a 'Feature Envy' smell, where a class relies heavily on data from other classes.",
     "FDP_method": "FDP (Foreign Data Providers): Counts the unique classes from which a class accesses data. High FDP suggests excessive dependence on external data, reducing encapsulation.",
@@ -48,7 +45,7 @@ METRICS_DESCR_MAP = {
     "CYCLO_method": "CYCLO (Cyclomatic Complexity): Another measure of complexity that counts independent paths, often used at the method level. High values can complicate testing and maintenance.",
     "NMCS_method": "NMCS (Number of Methods in a Class): Counts the methods in a class. High NMCS may indicate a 'God Class' smell, where a class has too many responsibilities.",
     "NOLV_method": "NOLV (Number of Local Variables): Counts the local variables in a method. High NOLV can make methods difficult to understand and maintain.",
-    "MaMCL_method": "MaMCL (Maximum Method Complexity Level): Refers to the highest complexity level among methods in a class, often used to gauge the complexity of the most complex method.",
+    "MaMCL_method": "MaMCL (Maximum Method Complexity Level): Refers to the highest complexity level among methods in a class, often used to gauge the complexity of the most long method.",
     "NOAV_method": "NOAV (Number of Accessed Variables): Measures the number of different variables a method accesses. A high count can indicate a method that is overly dependent on external data, reducing cohesion.",
     "LAA_method": "LAA (Locality of Attribute Accesses): Indicates how often a method accesses attributes of its own class compared to others. High LAA suggests high cohesion, while low LAA may indicate feature envy.",
     "FANOUT_method": "FANOUT (Number of Classes Called): Counts the number of classes a method or class interacts with directly. High FANOUT can lead to high coupling, which increases maintenance complexity.",
@@ -70,7 +67,7 @@ METRICS_DESCR_MAP = {
     "NIM_type": "NIM (Number of Inherited Methods - type level): Counts the methods inherited from parent classes. High NIM can indicate a deep inheritance hierarchy, which may complicate understanding and maintenance.",
     "DIT_type": "DIT_type (Depth of Inheritance Tree - type level): Measures how deep a class is in the inheritance hierarchy. High values can make it difficult to understand the class’s behavior, as it depends on multiple ancestor classes.",
     "LOC_type": "LOC_type (Lines of Code - type level): Counts the lines of code at the type level, helping assess class size and complexity, often used to gauge the overall weight of a type.",
-    "LOCNAMM_type": "LOCNAMM_type (Lines of Code per Number of Accessed Methods per Method - type level): Average LOC for each accessed method, helping determine if complex methods interact heavily with others.",
+    "LOCNAMM_type": "LOCNAMM_type (Lines of Code per Number of Accessed Methods per Method - type level): Average LOC for each accessed method, helping determine if long methods interact heavily with others.",
     "CFNAMM_type": "CFNAMM_type (Coupling Factor of Number of Accessed Methods per Method - type level): Reflects coupling by counting accessed methods across the type. High values may indicate excessive dependency on other types.",
     "TCC_type": "TCC_type (Tight Class Cohesion - type level): Measures how closely related the methods of a class are to each other. Higher cohesion is preferable, while low TCC may suggest a lack of focus.",
     "NOPA_type": "NOPA_type (Number of Public Attributes - type level): Counts public attributes in a class, as public attributes may reduce encapsulation and lead to fragile code.",
@@ -206,7 +203,7 @@ def initialize_experiments_maps(ground_truth_data):
 def gen_exp1_context():
     """Generates a prompt for the EXP1."""
     return """The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
-   * Complex Method
+   * Long Method
    * Multifaceted Abstraction
    * Long Parameter List
    Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
