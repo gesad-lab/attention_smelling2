@@ -1,4 +1,8 @@
-from UtilitaryFunctions import LONG_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY, retry_until_true, call_openai_api, save_dfs_map_as_csv
+from UtilitaryFunctions import (
+    LONG_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY,
+    call_llm, retry_until_true, save_dfs_map_as_csv
+)
+from llm_backends import LLMBackend
 import os
 
 import pandas as pd
@@ -338,9 +342,29 @@ def removing_metric_cols(data_map, exp_name):
             f"Colunas mantidas para {code_smell_name}: {len(cols_to_keep)} (Métricas removidas: {len(metrics_in_this_df)})")
 
 
-def exp_request_llm_classification(context: str, code_excerpt: str, temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, llm_response_as_json: bool = True, use_mock: bool = False) -> bool | str:
+def exp_request_llm_classification(context: str,
+    code_excerpt: str,
+    llm_backend: LLMBackend,
+    temperature=None,
+    top_p=None,
+    frequency_penalty=None,
+    presence_penalty=None,
+    llm_response_as_json: bool = True,
+    use_mock: bool = False,
+):
     """
     Requests the LLM for classification.
+    
+    Args:
+        context (str): The context/system message for the LLM.
+        code_excerpt (str): The code excerpt to classify.
+        llm_backend (LLMBackend): The LLM backend instance.
+        temperature: Sampling temperature.
+        top_p: Nucleus sampling parameter.
+        frequency_penalty: Frequency penalty.
+        presence_penalty: Presence penalty.
+        llm_response_as_json (bool): Whether to request JSON responses.
+        use_mock (bool): Whether to use mock responses.
     """
 
     # If environment requests mock, enable it regardless of parameter
@@ -355,13 +379,17 @@ def exp_request_llm_classification(context: str, code_excerpt: str, temperature=
                                                  presence_penalty=presence_penalty,
                                                  response_as_json=llm_response_as_json)
     else:
-        llm_full_response = call_openai_api(context=context, user_msg=code_excerpt,
-                                            temperature=temperature,
-                                            top_p=top_p,
-                                            frequency_penalty=frequency_penalty,
-                                            presence_penalty=presence_penalty,
-                                            response_as_json=True,
-                                            max_output_tokens=4096)
+        llm_full_response = call_llm(
+            user_msg=code_excerpt,
+            llm_backend=llm_backend,
+            context=context,
+            temperature=temperature,
+            top_p=top_p,
+            frequency_penalty=frequency_penalty,
+            presence_penalty=presence_penalty,
+            response_as_json=llm_response_as_json,
+            max_output_tokens=4096,
+        )
 
    
     # Handle both old Chat Completions format and new Responses API format
@@ -445,6 +473,7 @@ def get_source_code_excerpt(row, exp):
 @retry_until_true(max_retries=5, delay=1)
 def process_llm_classification(
         exp_name: str,
+        llm_backend: LLMBackend,
         exp_data_map: dict,
         temperature: float = None,
         top_p: float = None,
@@ -460,6 +489,7 @@ def process_llm_classification(
     
     Args:
         exp_name: Name of the experiment
+        llm_backend: LLM backend instance (openai_llm or llm_local)
         exp_data_map: Dictionary mapping code smell names to DataFrames
         temperature: LLM temperature parameter
         top_p: LLM top_p parameter
@@ -533,11 +563,17 @@ def process_llm_classification(
 
             ##print(f"Processing row {index}:\n{safe_excerpt}")
             try:
-                llm_classification = exp_request_llm_classification(context, code_excerpt,
-                                                                    temperature, top_p, frequency_penalty,
-                                                                    presence_penalty,
-                                                                    llm_response_as_json,
-                                                                    use_mock=use_mock)
+                llm_classification = exp_request_llm_classification(
+                    context,
+                    code_excerpt,
+                    llm_backend=llm_backend,
+                    temperature=temperature,
+                    top_p=top_p,
+                    frequency_penalty=frequency_penalty,
+                    presence_penalty=presence_penalty,
+                    llm_response_as_json=llm_response_as_json,
+                    use_mock=use_mock,
+            )
                 result_symbol = "✓" if llm_classification not in ["UNKNOWN", None, ""] else "⚠"
                 print(f"{result_symbol} Result: {llm_classification}")
                 

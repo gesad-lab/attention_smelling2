@@ -6,6 +6,7 @@ import re
 import json
 from functools import lru_cache, wraps
 from typing import Any, Dict, List, Optional, Union
+from llm_backends import LLMBackend, openai_llm, llm_local
 
 
 # Some utility keys and functions
@@ -187,199 +188,58 @@ def call_openai_api(
     max_output_tokens_cap: int = 8192,
 ) -> Union[Dict[str, Any], requests.Response]:
     """
-    Call the OpenAI Responses API using the newest pattern.
-
-    Args:
-        user_msg:
-            The user prompt to send to the model.
-        context:
-            Optional high-level instructions / system context.
-        model:
-            Model name (e.g., "gpt-5-mini").
-        temperature:
-            Sampling temperature.
-        top_p:
-            Nucleus sampling parameter.
-        frequency_penalty:
-            Frequency penalty for repeated tokens.
-        presence_penalty:
-            Presence penalty to encourage new topics.
-        response_as_json:
-            If True, return response.json(); otherwise return the
-            raw `requests.Response`.
-        timeout:
-            HTTP request timeout in seconds.
-        max_output_tokens:
-            Desired max_output_tokens. If None, it is estimated from
-            the input messages and capped by `max_output_tokens_cap`.
-        max_output_tokens_cap:
-            Upper safety cap for max_output_tokens.
-
-    Returns:
-        Parsed JSON dict (default) or the raw `requests.Response`.
-
-    Raises:
-        ValueError:
-            If the API key is missing.
-        requests.exceptions.HTTPError:
-            If the HTTP request fails (via `raise_for_status()`).
+    Deprecated: Use openai_llm.call() instead.
+    This function is kept for backward compatibility.
     """
-
-    if os.environ.get("MOCK_OPENAI", "false").lower() == "true":
-        return {
-            "choices": [
-                {
-                    "message": {
-                        # coloque um label válido do seu experimento
-                        "content": "NO_SMELL"
-                    }
-                }
-            ],
-            "model": model,
-            "usage": {
-                "input_tokens": 10,
-                "output_tokens": 5
-            }
-    }
-
-    responses_url = "https://api.openai.com/v1/responses"
-
-    def _get_openai_api_key() -> str:
-        """Return the OpenAI API key from AS_OPENAI_API_TOKEN."""
-        api_key = os.environ.get("AS_OPENAI_API_TOKEN", "")
-
-        if not api_key:
-            raise ValueError(
-                "API key not found. Please set the 'AS_OPENAI_API_TOKEN' "
-                "environment variable."
-            )
-        return api_key
-
-
-    def _build_headers(api_key: str) -> Dict[str, str]:
-        """Build HTTP headers for OpenAI requests."""
-        headers: Dict[str, str] = {
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        }
-        headers.setdefault("User-Agent", "attention-smelling/1.0")
-        return headers
-
-
-    def _build_input_messages(
-        user_msg: str,
-        context: Optional[str] = None,
-    ) -> List[Dict[str, str]]:
-        """
-        Build the `input` messages list for the Responses API.
-
-        Uses a system message for context (if provided) and a user message
-        for the actual prompt.
-        """
-        messages: List[Dict[str, str]] = []
-        if context is not None:
-            messages.append({"role": "system", "content": context})
-        messages.append({"role": "user", "content": user_msg})
-        return messages
-
-
-    def _compute_max_output_tokens(
-        messages: List[Dict[str, str]],
-        max_output_tokens: Optional[int],
-        max_cap: int,
-    ) -> int:
-        """
-        Compute max_output_tokens with a safety cap.
-
-        If max_output_tokens is provided, it is capped by max_cap.
-        Otherwise, estimate from the input messages and cap by max_cap.
-
-        Assumes an `estimate_number_of_tokens(messages)` helper exists in
-        the same module or import path.
-        """
-        if max_output_tokens is not None:
-            return min(max_output_tokens, max_cap)
-
-        estimated = estimate_number_of_tokens(messages)  # type: ignore[name-defined]
-        return min(estimated, max_cap)
-
-
-    api_key = _get_openai_api_key()
-    headers = _build_headers(api_key)
-
-    input_messages = _build_input_messages(user_msg=user_msg, context=context)
-    effective_max_output_tokens = _compute_max_output_tokens(
-        messages=input_messages,
-        max_output_tokens=max_output_tokens,
-        max_cap=max_output_tokens_cap,
-    )
-
-    payload: Dict[str, Any] = {
-        "model": model,
-        "input": input_messages,
-        "max_output_tokens": effective_max_output_tokens,
-        # Reduce token usage for reasoning models
-        "reasoning": {"effort": "low"},
-    }
-    
-    # Enforce JSON output format with schema when response_as_json is True
-    if response_as_json:
-        # Define strict JSON schema for classification response
-        classification_schema = {
-            "type": "object",
-            "properties": {
-                "classification": {
-                    "type": "string",
-                    "enum": ["True", "False"],
-                    "description": "Whether the code smell is present"
-                }
-            },
-            "required": ["classification"],
-            "additionalProperties": False
-        }
-        # Use text.format for Responses API with correct structure
-        payload["text"] = {
-            "verbosity": "low",
-            "format": {
-                "type": "json_schema",
-                "name": "code_smell_classification",
-                "strict": True,
-                "schema": classification_schema
-            }
-        }
-    else:
-        payload["text"] = {"verbosity": "low"}
-
-    # Note: Responses API (gpt-5-mini) doesn't support traditional sampling parameters
-    # like temperature, top_p, frequency_penalty, presence_penalty
-    # These parameters are silently ignored for compatibility
-    # optional_params = {
-    #     "temperature": temperature,
-    #     "top_p": top_p,
-    #     "frequency_penalty": frequency_penalty,
-    #     "presence_penalty": presence_penalty,
-    # }
-    # payload.update({k: v for k, v in optional_params.items() if v is not None})
-
-    response = requests.post(
-        responses_url,
-        headers=headers,
-        json=payload,
+    backend = openai_llm(os.environ.get("AS_OPENAI_API_TOKEN", ""))
+    return backend.call(
+        user_msg,
+        context=context,
+        model=model,
+        temperature=temperature,
+        top_p=top_p,
+        frequency_penalty=frequency_penalty,
+        presence_penalty=presence_penalty,
+        response_as_json=response_as_json,
         timeout=timeout,
+        max_output_tokens=max_output_tokens,
+        max_output_tokens_cap=max_output_tokens_cap,
     )
-    
-    # Capture error details before raising
-    if not response.ok:
-        print(f"\n[ERRO] API retornou erro {response.status_code}")
-        print(f"URL: {responses_url}")
-        print(f"Payload enviado: {json.dumps(payload, indent=2)}")
-        try:
-            error_details = response.json()
-            print(f"Detalhes do erro: {json.dumps(error_details, indent=2)}")
-        except:
-            print(f"Resposta: {response.text}")
-    
-    response.raise_for_status()
 
-    return response.json() if response_as_json else response
-
+def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = None, 
+             temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None,
+             response_as_json: bool = True, max_output_tokens: Optional[int] = None, model: str = "gpt-5-mini"):
+    """
+    Call an LLM service based on the provided backend configuration.
+    
+    Args:
+        user_msg (str): The user prompt to send to the LLM.
+        llm_backend (LLMBackend): The LLM backend instance (openai_llm or llm_local).
+        context (Optional[str]): Optional system instructions or context.
+        temperature: Sampling temperature (only supported for OpenAI).
+        top_p: Nucleus sampling parameter (only supported for OpenAI).
+        frequency_penalty: Frequency penalty (only supported for OpenAI).
+        presence_penalty: Presence penalty (only supported for OpenAI).
+        response_as_json (bool): Whether to request JSON responses.
+        max_output_tokens (Optional[int]): Maximum output tokens.
+        model (str): Model name for OpenAI (default: "gpt-5-mini").
+    
+    Returns:
+        dict or requests.Response: The response from the LLM service.
+    """
+    if isinstance(llm_backend, openai_llm):
+        return llm_backend.call(
+            user_msg,
+            context=context,
+            model=model,
+            temperature=temperature,
+            top_p=top_p,
+            frequency_penalty=frequency_penalty,
+            presence_penalty=presence_penalty,
+            response_as_json=response_as_json,
+            max_output_tokens=max_output_tokens
+        )
+    elif isinstance(llm_backend, llm_local):
+        return llm_backend.call(user_msg, context=context)
+    else:
+        raise ValueError(f"Unknown LLM backend type: {type(llm_backend)}")
