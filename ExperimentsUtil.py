@@ -341,7 +341,7 @@ def removing_metric_cols(data_map, exp_name):
             f"Colunas mantidas para {code_smell_name}: {len(cols_to_keep)} (Métricas removidas: {len(metrics_in_this_df)})")
 
 
-def exp_request_llm_classification(context: str, code_excerpt: str, temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None, llm_response_as_json: bool = True, use_mock: bool = False) -> bool | str:
+def exp_request_llm_classification(context: str, code_excerpt: str, reasoning_effort= '', text_verbosity= '', max_tokens = 4096, llm_response_as_json: bool = True, use_mock: bool = False) -> bool | str:
     """
     Requests the LLM for classification.
     """
@@ -352,17 +352,15 @@ def exp_request_llm_classification(context: str, code_excerpt: str, temperature=
 
     if use_mock:
         llm_full_response = mock_call_openai_api(user_msg=code_excerpt, context=context,
-                                                 temperature=temperature,
-                                                 top_p=top_p,
-                                                 frequency_penalty=frequency_penalty,
-                                                 presence_penalty=presence_penalty,
+                                                 reasoning_effort= reasoning_effort,
+                                                 text_verbosity= text_verbosity,
+                                                 max_tokens= max_tokens,
                                                  response_as_json=llm_response_as_json)
     else:
         llm_full_response = call_openai_api(context=context, user_msg=code_excerpt,
-                                            temperature=temperature,
-                                            top_p=top_p,
-                                            frequency_penalty=frequency_penalty,
-                                            presence_penalty=presence_penalty,
+                                            reasoning_effort= reasoning_effort,
+                                            text_verbosity = text_verbosity,
+                                            max_tokens= max_tokens,
                                             response_as_json=True,
                                             max_output_tokens=4096)
 
@@ -449,10 +447,9 @@ def get_source_code_excerpt(row, exp):
 def process_llm_classification(
         exp_name: str,
         exp_data_map: dict,
-        temperature: float = None,
-        top_p: float = None,
-        frequency_penalty: float = None,
-        presence_penalty: float = None,
+        reasoning_effort: str = '',
+        text_verbosity: str = '',
+        max_tokens: int = 2048,
         include_metrics: bool = False,
         llm_response_as_json: bool = True,
         use_mock: bool = False,
@@ -464,10 +461,13 @@ def process_llm_classification(
     Args:
         exp_name: Name of the experiment
         exp_data_map: Dictionary mapping code smell names to DataFrames
-        temperature: LLM temperature parameter
-        top_p: LLM top_p parameter
-        frequency_penalty: LLM frequency penalty
-        presence_penalty: LLM presence penalty
+        
+        ----- preencher com as definições -----
+        
+        reasoning_effort: 
+        text_verbosity
+        max_tokens: 
+        
         include_metrics: Whether to include code metrics in the prompt
         llm_response_as_json: Whether to request JSON responses
         use_mock: Whether to use mock API calls for testing
@@ -537,8 +537,9 @@ def process_llm_classification(
             ##print(f"Processing row {index}:\n{safe_excerpt}")
             try:
                 llm_classification = exp_request_llm_classification(context, code_excerpt,
-                                                                    temperature, top_p, frequency_penalty,
-                                                                    presence_penalty,
+                                                                    reasoning_effort,
+                                                                    text_verbosity,
+                                                                    max_tokens,
                                                                     llm_response_as_json,
                                                                     use_mock=use_mock)
                 result_symbol = "✓" if llm_classification not in ["UNKNOWN", None, ""] else "⚠"
@@ -659,6 +660,7 @@ def plot_roc_curve(y_true, y_pred, title):
     plt.title(title)
     plt.legend(loc="lower right")
     plt.show()
+
 
 def evaluate_code_smell(exp_name, code_smell_name: str, df, target_column, results_data_map, y_pred_col_name='llm_classification'):
     """

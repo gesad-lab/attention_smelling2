@@ -168,16 +168,35 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, config, use_mo
 
     # Extraindo hiperparâmetros do arquivo de configuração
     params = config.get('hyperparameters', {})
+    
+    """
+    ANTIGOS
     TEMPERATURE = params.get('temperature', 0.3) # default fallback
     TOP_P = params.get('top_p', 0.9)
     FREQUENCY_PENALTY = params.get('frequency_penalty', 0.5)
     PRESENCE_PENALTY = params.get('presence_penalty', 0.2)
+    """
     
-    print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
-    logging.info(f"[EXP4] Hiperparametros utilizados: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
+    reasoning_params = params.get('reasonig', {})
+    text_params = params.get('text', {})
+    
+    EFFORT = reasoning_params.get('effort', 'medium')
+    VERBOSITY = text_params.get('verbosity', 'low')
+    MAX_TOKENS = params.get('max_output_tokens', 2048)
+    
+    
+    # print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
+    print(f"Using Hyperparameters: Reasoning: effort={EFFORT}, Text: verbosity: {VERBOSITY}, Maximum Tokens: {MAX_TOKENS}")
+
+    # logging.info(f"[EXP4] Hiperparametros utilizados: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
+
+    logging.info(f"[EXP4] Hiperparametros utilizados: Reasoning: effort={EFFORT}, Text: verbosity: {VERBOSITY}, Maximum Tokens: {MAX_TOKENS}")
+
 
     exp4_map = experiments_data_map["EXP4"]
 
+    """
+    ANTIGOS
     def execute_exp4_pipeline():
         logging.info("[EXP4] Preparacao dos dados")
         # Process LLM Data with custom params loaded from config
@@ -189,6 +208,24 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, config, use_mo
             top_p=TOP_P,
             frequency_penalty=FREQUENCY_PENALTY,
             presence_penalty=PRESENCE_PENALTY,
+            use_mock=use_mock,
+            checkpoint_dir="exp4_data",
+            checkpoint_interval=1
+        )
+
+        logging.info("[EXP4] Pos-processamento das saidas")
+    """    
+    
+    def execute_exp4_pipeline():
+        logging.info("[EXP4] Preparacao dos dados")
+        # Process LLM Data with custom params loaded from config
+        logging.info("[EXP4] Execucao do modelo LLM com hiperparametros customizados")
+        process_llm_classification(
+            "EXP4",
+            exp4_map,
+            reasoning_effort=EFFORT,
+            text_verbosity=VERBOSITY,
+            max_tokens=MAX_TOKENS,
             use_mock=use_mock,
             checkpoint_dir="exp4_data",
             checkpoint_interval=1

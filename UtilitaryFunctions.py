@@ -45,7 +45,6 @@ def load_csv_from_google_drive(csv_path) -> pd.DataFrame:
   return pd.read_csv(csv_path)
 
 
-
 def save_dfs_map_as_csv(df_map, output_dir):
   """Saves all DataFrames in a dictionary to CSV files.
 
@@ -86,6 +85,7 @@ def load_dfs_map_from_csv(csv_dir: str, df_map: dict):
           df_map[code_smell_name] = df
           print(f"Loaded DataFrame '{code_smell_name}' from '{csv_path}'.")
 
+
 def load_and_save_on_disk(path: str, data_map: dict):
   """ Decorator to load and save the data on disk. """
   def decorator(func):
@@ -117,6 +117,7 @@ def estimate_number_of_tokens(_messages):
     considered_max_tokens = int(estimated_tokens * 1.5)
     # print(f"Estimated number of tokens: {considered_max_tokens}")
     return min(considered_max_tokens, 16384)
+
 
 def retry_until_true(max_retries=5, delay=1):
     """
@@ -151,6 +152,7 @@ def retry_until_true(max_retries=5, delay=1):
         return wrapper
     return decorator
 
+
 def run_if_condition(run_func, test_func, *args, **kwargs):
     """
     Runs the `run_func` only if `test_func` returns True.
@@ -171,16 +173,14 @@ def run_if_condition(run_func, test_func, *args, **kwargs):
         print(f"Condition not satisfied. Skipping '{run_func.__name__}'.")
         return None
 
-
 @lru_cache(maxsize=250)
 def call_openai_api(
     user_msg: str,
     context: Optional[str] = None,
-    model: str = "gpt-5-mini",
-    temperature: Optional[float] = None,
-    top_p: Optional[float] = None,
-    frequency_penalty: Optional[float] = None,
-    presence_penalty: Optional[float] = None,
+    model: str = "gpt-5.2",
+    reasoning_effort: Optional[float] = None,
+    text_verbosity: Optional[float] = None,
+    max_tokens: Optional[int] = None,
     response_as_json: bool = True,
     timeout: int = 500,
     max_output_tokens: Optional[int] = None,
@@ -195,15 +195,14 @@ def call_openai_api(
         context:
             Optional high-level instructions / system context.
         model:
-            Model name (e.g., "gpt-5-mini").
-        temperature:
-            Sampling temperature.
-        top_p:
-            Nucleus sampling parameter.
-        frequency_penalty:
-            Frequency penalty for repeated tokens.
-        presence_penalty:
-            Presence penalty to encourage new topics.
+            Model name (e.g., "gpt-5.2").
+            
+        reasoning_effort:
+        
+        text_verbosity:
+        
+        max_tokens:
+            
         response_as_json:
             If True, return response.json(); otherwise return the
             raw `requests.Response`.
@@ -350,15 +349,6 @@ def call_openai_api(
     else:
         payload["text"] = {"verbosity": "low"}
 
-    # Note: Responses API (gpt-5-mini) doesn't support traditional sampling parameters
-    # like temperature, top_p, frequency_penalty, presence_penalty
-    # These parameters are silently ignored for compatibility
-    # optional_params = {
-    #     "temperature": temperature,
-    #     "top_p": top_p,
-    #     "frequency_penalty": frequency_penalty,
-    #     "presence_penalty": presence_penalty,
-    # }
     # payload.update({k: v for k, v in optional_params.items() if v is not None})
 
     response = requests.post(
