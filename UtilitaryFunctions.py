@@ -46,7 +46,6 @@ def load_csv_from_google_drive(csv_path) -> pd.DataFrame:
   return pd.read_csv(csv_path)
 
 
-
 def save_dfs_map_as_csv(df_map, output_dir):
   """Saves all DataFrames in a dictionary to CSV files.
 
@@ -87,6 +86,7 @@ def load_dfs_map_from_csv(csv_dir: str, df_map: dict):
           df_map[code_smell_name] = df
           print(f"Loaded DataFrame '{code_smell_name}' from '{csv_path}'.")
 
+
 def load_and_save_on_disk(path: str, data_map: dict):
   """ Decorator to load and save the data on disk. """
   def decorator(func):
@@ -118,6 +118,7 @@ def estimate_number_of_tokens(_messages):
     considered_max_tokens = int(estimated_tokens * 1.5)
     # print(f"Estimated number of tokens: {considered_max_tokens}")
     return min(considered_max_tokens, 16384)
+
 
 def retry_until_true(max_retries=5, delay=1):
     """
@@ -152,6 +153,7 @@ def retry_until_true(max_retries=5, delay=1):
         return wrapper
     return decorator
 
+
 def run_if_condition(run_func, test_func, *args, **kwargs):
     """
     Runs the `run_func` only if `test_func` returns True.
@@ -180,8 +182,8 @@ def call_openai_api(
     model: str = "gpt-5-mini",
     temperature: Optional[float] = None,
     top_p: Optional[float] = None,
-    frequency_penalty: Optional[float] = None,
-    presence_penalty: Optional[float] = None,
+    logprobs: Optional[bool] = None,
+    reasoning_effort: Optional[str] = None,
     response_as_json: bool = True,
     timeout: int = 500,
     max_output_tokens: Optional[int] = None,
@@ -198,17 +200,18 @@ def call_openai_api(
         model=model,
         temperature=temperature,
         top_p=top_p,
-        frequency_penalty=frequency_penalty,
-        presence_penalty=presence_penalty,
+        logprobs=logprobs,
+        reasoning_effort=reasoning_effort,
         response_as_json=response_as_json,
         timeout=timeout,
         max_output_tokens=max_output_tokens,
         max_output_tokens_cap=max_output_tokens_cap,
     )
 
+
 def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = None, 
-             temperature=None, top_p=None, frequency_penalty=None, presence_penalty=None,
-             response_as_json: bool = True, max_output_tokens: Optional[int] = None, model: str = "gpt-5-mini"):
+             temperature=None, top_p=None, logprobs=None, reasoning_effort=None,
+             response_as_json: bool = True, max_output_tokens: Optional[int] = None, model: str = "gpt-5.2"):
     """
     Call an LLM service based on the provided backend configuration.
     
@@ -218,8 +221,8 @@ def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = No
         context (Optional[str]): Optional system instructions or context.
         temperature: Sampling temperature (only supported for OpenAI).
         top_p: Nucleus sampling parameter (only supported for OpenAI).
-        frequency_penalty: Frequency penalty (only supported for OpenAI).
-        presence_penalty: Presence penalty (only supported for OpenAI).
+        logprobs:
+        reasoning_effort:
         response_as_json (bool): Whether to request JSON responses.
         max_output_tokens (Optional[int]): Maximum output tokens.
         model (str): Model name for OpenAI (default: "gpt-5-mini").
@@ -234,11 +237,12 @@ def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = No
             model=model,
             temperature=temperature,
             top_p=top_p,
-            frequency_penalty=frequency_penalty,
-            presence_penalty=presence_penalty,
+            logprobs=logprobs,
+            reasoning_effort=reasoning_effort,
             response_as_json=response_as_json,
             max_output_tokens=max_output_tokens
         )
+    
     elif isinstance(llm_backend, llm_local):
         return llm_backend.call(user_msg, context=context)
     else:

@@ -163,7 +163,7 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend: L
     """
     Experiment 4 (EXP4): Impact of Hyperparameter Tuning.
     Objective: Assess the effect of fine-tuning GPT-4o’s hyperparameters.
-    Values: Loads from config file (temperature, top_p, penalties).
+    Values: Loads from config file (temperature, top_p, logprobs, reasoning_effort).
     """
     print("\n" + "=" * 40)
     print("EXECUTANDO EXPERIMENTO 4 (EXP4)")
@@ -174,11 +174,11 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend: L
     params = config.get('hyperparameters', {})
     TEMPERATURE = params.get('temperature', 0.3) # default fallback
     TOP_P = params.get('top_p', 0.9)
-    FREQUENCY_PENALTY = params.get('frequency_penalty', 0.5)
-    PRESENCE_PENALTY = params.get('presence_penalty', 0.2)
+    LOGPROBS = params.get('logprobs', True)
+    EFFORT = params.get('reasoning_effort', 'None')
     
-    print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
-    logging.info(f"[EXP4] Hiperparametros utilizados: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
+    print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, Logprobs={LOGPROBS}, Reasoning_Effort={EFFORT}")
+    logging.info(f"[EXP4] Hiperparametros utilizados: Temp={TEMPERATURE}, TopP={TOP_P}, Logprobs={LOGPROBS}, Reasoning_Effort={EFFORT}")
 
     exp4_map = experiments_data_map["EXP4"]
 
@@ -192,8 +192,8 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend: L
             exp4_map,
             temperature=TEMPERATURE,
             top_p=TOP_P,
-            frequency_penalty=FREQUENCY_PENALTY,
-            presence_penalty=PRESENCE_PENALTY,
+            logprobs=LOGPROBS,
+            reasoning_effort=EFFORT,
             use_mock=use_mock,
             checkpoint_dir="exp4_data",
             checkpoint_interval=1

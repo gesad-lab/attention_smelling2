@@ -347,8 +347,8 @@ def exp_request_llm_classification(context: str,
     llm_backend: LLMBackend,
     temperature=None,
     top_p=None,
-    frequency_penalty=None,
-    presence_penalty=None,
+    logprobs=False,
+    reasoning_effort=None,
     llm_response_as_json: bool = True,
     use_mock: bool = False,
 ):
@@ -361,8 +361,8 @@ def exp_request_llm_classification(context: str,
         llm_backend (LLMBackend): The LLM backend instance.
         temperature: Sampling temperature.
         top_p: Nucleus sampling parameter.
-        frequency_penalty: Frequency penalty.
-        presence_penalty: Presence penalty.
+        logprobs:
+        reasoning_effort:
         llm_response_as_json (bool): Whether to request JSON responses.
         use_mock (bool): Whether to use mock responses.
     """
@@ -375,8 +375,8 @@ def exp_request_llm_classification(context: str,
         llm_full_response = mock_call_openai_api(user_msg=code_excerpt, context=context,
                                                  temperature=temperature,
                                                  top_p=top_p,
-                                                 frequency_penalty=frequency_penalty,
-                                                 presence_penalty=presence_penalty,
+                                                 logprobs= logprobs,
+                                                 reasoning_effort=reasoning_effort,
                                                  response_as_json=llm_response_as_json)
     else:
         llm_full_response = call_llm(
@@ -385,8 +385,8 @@ def exp_request_llm_classification(context: str,
             context=context,
             temperature=temperature,
             top_p=top_p,
-            frequency_penalty=frequency_penalty,
-            presence_penalty=presence_penalty,
+            logprobs=logprobs,
+            reasoning_effort=reasoning_effort,
             response_as_json=llm_response_as_json,
             max_output_tokens=4096,
         )
@@ -477,8 +477,8 @@ def process_llm_classification(
         exp_data_map: dict,
         temperature: float = None,
         top_p: float = None,
-        frequency_penalty: float = None,
-        presence_penalty: float = None,
+        logprobs: bool = False,
+        reasoning_effort: str = None,
         include_metrics: bool = False,
         llm_response_as_json: bool = True,
         use_mock: bool = False,
@@ -493,8 +493,8 @@ def process_llm_classification(
         exp_data_map: Dictionary mapping code smell names to DataFrames
         temperature: LLM temperature parameter
         top_p: LLM top_p parameter
-        frequency_penalty: LLM frequency penalty
-        presence_penalty: LLM presence penalty
+        logprobs:
+        reasoning_effort:
         include_metrics: Whether to include code metrics in the prompt
         llm_response_as_json: Whether to request JSON responses
         use_mock: Whether to use mock API calls for testing
@@ -569,8 +569,8 @@ def process_llm_classification(
                     llm_backend=llm_backend,
                     temperature=temperature,
                     top_p=top_p,
-                    frequency_penalty=frequency_penalty,
-                    presence_penalty=presence_penalty,
+                    logprobs= logprobs,
+                    reasoning_effort= reasoning_effort,
                     llm_response_as_json=llm_response_as_json,
                     use_mock=use_mock,
             )
@@ -692,6 +692,7 @@ def plot_roc_curve(y_true, y_pred, title):
     plt.title(title)
     plt.legend(loc="lower right")
     plt.show()
+
 
 def evaluate_code_smell(exp_name, code_smell_name: str, df, target_column, results_data_map, y_pred_col_name='llm_classification'):
     """
