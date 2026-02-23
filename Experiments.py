@@ -1,13 +1,14 @@
 from UtilitaryFunctions import load_and_save_on_disk
+from llm_backends import LLMBackend
 from ExperimentsUtil import (
-    COMPLEX_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY,
+    LONG_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY,
     removing_metric_cols, process_llm_classification,
     exp_results, print_random_llm_info
 )
 import logging
 
 
-def run_exp1(experiments_data_map, results_data_map, targets_map, use_mock: bool = False):
+def run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend: LLMBackend, use_mock: bool = False):
     """
     Experiment 1 (EXP1): Baseline Performance with Mention-Based Prompts.
     """
@@ -22,6 +23,7 @@ def run_exp1(experiments_data_map, results_data_map, targets_map, use_mock: bool
         logging.info("[EXP1] Execucao do modelo LLM")
         process_llm_classification(
             "EXP1",
+            llm_backend,
             exp1_map,
             llm_response_as_json=False,
             use_mock=use_mock,
@@ -61,7 +63,7 @@ def run_exp1(experiments_data_map, results_data_map, targets_map, use_mock: bool
     logging.info("[EXP1] Fim do experimento")
 
 
-def run_exp2(experiments_data_map, results_data_map, targets_map, use_mock: bool = False):
+def run_exp2(experiments_data_map, results_data_map, targets_map, llm_backend: LLMBackend, use_mock: bool = False):
     """
     Experiment 2 (EXP2): Performance Improvement with Specialized Prompts.
     Objective: Investigate the impact of explicitly describing code smells in prompts.
@@ -82,6 +84,7 @@ def run_exp2(experiments_data_map, results_data_map, targets_map, use_mock: bool
         # 2. Process LLM Data
         process_llm_classification(
             "EXP2",
+            llm_backend,
             exp2_map,
             use_mock=use_mock,
             checkpoint_dir="exp2_data",
@@ -107,7 +110,7 @@ def run_exp2(experiments_data_map, results_data_map, targets_map, use_mock: bool
     logging.info("[EXP2] Fim do experimento")
 
 
-def run_exp3(experiments_data_map, results_data_map, targets_map, use_mock: bool = False):
+def run_exp3(experiments_data_map, results_data_map, targets_map, llm_backend: LLMBackend, use_mock: bool = False):
     """
     Experiment 3 (EXP3): Effect of Incorporating Code Metrics.
     Objective: Analyze whether integrating quantitative code metrics enhances accuracy.
@@ -120,8 +123,8 @@ def run_exp3(experiments_data_map, results_data_map, targets_map, use_mock: bool
     exp3_map = experiments_data_map["EXP3"]
 
     # Debug: Check columns just to be sure
-    if COMPLEX_METHOD_KEY in exp3_map:
-        print(f"Columns in Complex Method (EXP3): {exp3_map[COMPLEX_METHOD_KEY].columns}")
+    if LONG_METHOD_KEY in exp3_map:
+        print(f"Columns in Long Method (EXP3): {exp3_map[LONG_METHOD_KEY].columns}")
 
     def execute_exp3_pipeline():
         logging.info("[EXP3] Preparacao dos dados")
@@ -129,6 +132,7 @@ def run_exp3(experiments_data_map, results_data_map, targets_map, use_mock: bool
         logging.info("[EXP3] Execucao do modelo LLM com metricas")
         process_llm_classification(
             "EXP3",
+            llm_backend,
             exp3_map,
             include_metrics=True,
             use_mock=use_mock,
@@ -155,11 +159,11 @@ def run_exp3(experiments_data_map, results_data_map, targets_map, use_mock: bool
     logging.info("[EXP3] Fim do experimento")
 
 
-def run_exp4(experiments_data_map, results_data_map, targets_map, config, use_mock: bool = False):
+def run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend: LLMBackend, config, use_mock: bool = False):
     """
     Experiment 4 (EXP4): Impact of Hyperparameter Tuning.
     Objective: Assess the effect of fine-tuning GPT-4o’s hyperparameters.
-    Values: Loads from config file (temperature, top_p, penalties).
+    Values: Loads from config file (temperature, top_p, logprobs, reasoning_effort).
     """
     print("\n" + "=" * 40)
     print("EXECUTANDO EXPERIMENTO 4 (EXP4)")
@@ -170,11 +174,11 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, config, use_mo
     params = config.get('hyperparameters', {})
     TEMPERATURE = params.get('temperature', 0.3) # default fallback
     TOP_P = params.get('top_p', 0.9)
-    FREQUENCY_PENALTY = params.get('frequency_penalty', 0.5)
-    PRESENCE_PENALTY = params.get('presence_penalty', 0.2)
+    LOGPROBS = params.get('logprobs', True)
+    EFFORT = params.get('reasoning_effort', 'None')
     
-    print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
-    logging.info(f"[EXP4] Hiperparametros utilizados: Temp={TEMPERATURE}, TopP={TOP_P}, FreqPen={FREQUENCY_PENALTY}, PresPen={PRESENCE_PENALTY}")
+    print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, Logprobs={LOGPROBS}, Reasoning_Effort={EFFORT}")
+    logging.info(f"[EXP4] Hiperparametros utilizados: Temp={TEMPERATURE}, TopP={TOP_P}, Logprobs={LOGPROBS}, Reasoning_Effort={EFFORT}")
 
     exp4_map = experiments_data_map["EXP4"]
 
@@ -184,11 +188,12 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, config, use_mo
         logging.info("[EXP4] Execucao do modelo LLM com hiperparametros customizados")
         process_llm_classification(
             "EXP4",
+            llm_backend,
             exp4_map,
             temperature=TEMPERATURE,
             top_p=TOP_P,
-            frequency_penalty=FREQUENCY_PENALTY,
-            presence_penalty=PRESENCE_PENALTY,
+            logprobs=LOGPROBS,
+            reasoning_effort=EFFORT,
             use_mock=use_mock,
             checkpoint_dir="exp4_data",
             checkpoint_interval=1

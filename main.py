@@ -12,10 +12,11 @@ from ExperimentsUtil import (
     transform_results_to_table,
     plot_metrics_for_code_smell,
     find_best_results,
-    COMPLEX_METHOD_KEY,
+    LONG_METHOD_KEY,
     LONG_LIST_KEY,
     MULTI_ABSTRACTION_KEY
 )
+from llm_backends import LLMBackend, llm_local, openai_llm
 from Experiments import run_exp1, run_exp2, run_exp3, run_exp4, check_nan_values
 
 import sys
@@ -76,12 +77,6 @@ def serialize_results_data_map(results_data_map):
     return serialized
 
 def main():
-    os.environ["PYTHONIOENCODING"] = "utf-8"
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
-
-
-    start_time = time.time()
 
     # 1. Parse de Argumentos via Linha de Comando
     parser = argparse.ArgumentParser(
@@ -106,6 +101,44 @@ def main():
     )
     args = parser.parse_args()
 
+    config = load_config(args.config)
+
+    is_mock = (
+    config.get("smoke", False)
+    or os.getenv("MOCK_OPENAI", "false").lower() == "true"
+    )
+        
+    os.environ["PYTHONIOENCODING"] = "utf-8"
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
+    if not is_mock:
+        llm_type = input("Which backend do you want to use? (local/openai): ").strip().lower()
+        if llm_type not in ["local", "openai"]:
+            raise ValueError(f"Invalid LLM type: {llm_type}")
+        
+        # Create LLM Backend instance based on user choice
+        if llm_type == "local":
+            lm_url = input("Enter the LM Studio URL: ").strip()
+            model = input("Enter the model name: ").strip()
+            llm_backend = llm_local(lm_url, model)
+            logging.info(f"Using local LLM backend at {lm_url} with model {model}")
+        elif llm_type == "openai":
+            api_key = os.environ.get("AS_OPENAI_API_TOKEN")
+            if not api_key:
+                api_key = input("Enter your OpenAI API key: ").strip()
+            llm_backend = openai_llm(api_key)
+            # Set API key in environment for call_openai_api
+            os.environ["AS_OPENAI_API_TOKEN"] = api_key
+            logging.info("Using OpenAI LLM backend")
+    else:
+        # In smoke mode, default to OpenAI mock
+        llm_backend = openai_llm("")
+        logging.info("Using OpenAI LLM backend in MOCK mode")
+
+    start_time = time.time()
+
+
     # 2. Diretório de saída e logging
     output_dir = os.path.join("results", args.run_id if args.run_id else "default_run")
     setup_logging(output_dir)
@@ -115,7 +148,6 @@ def main():
         logging.error(f"Arquivo de configuracao nao encontrado em {args.config}")
         return
 
-    config = load_config(args.config)
 
     # Sobrescreve seed se passado via CLI
     if args.seed is not None:
@@ -127,10 +159,6 @@ def main():
 
     # 5. Detectar modo smoke
     download_url = config['data']['download_url']
-    is_mock = (
-    config.get("smoke", False)
-    or os.getenv("MOCK_OPENAI", "false").lower() == "true"
-    )
 
     logging.info("Run ID: %s", args.run_id)
     logging.info("Seed utilizada: %s", config["seed"])
@@ -174,18 +202,19 @@ def main():
     print("#" * 60)
     logging.info("\n>>> STEP 3: EXECUCAO DOS EXPERIMENTOS")
     if not is_mock:
-        run_exp1(experiments_data_map, results_data_map, targets_map)
-        run_exp2(experiments_data_map, results_data_map, targets_map)
-        run_exp3(experiments_data_map, results_data_map, targets_map)
-        run_exp4(experiments_data_map, results_data_map, targets_map, config)
+        run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend)
+        run_exp2(experiments_data_map, results_data_map, targets_map, llm_backend)
+        run_exp3(experiments_data_map, results_data_map, targets_map, llm_backend)
+        run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend, config)
     else:
-        run_exp1(experiments_data_map, results_data_map, targets_map, use_mock=True)
-        run_exp2(experiments_data_map, results_data_map, targets_map, use_mock=True)
-        run_exp3(experiments_data_map, results_data_map, targets_map, use_mock=True)
+        run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
+        run_exp2(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
+        run_exp3(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
         run_exp4(
             experiments_data_map,
             results_data_map,
             targets_map,
+            llm_backend,
             config,
             use_mock=True
         )
@@ -205,7 +234,7 @@ def main():
         summary_table.to_csv(summary_csv_path)
 
         # Gráficos
-        cm_fmt = COMPLEX_METHOD_KEY.replace("_", " ").title()
+        cm_fmt = LONG_METHOD_KEY.replace("_", " ").title()
         ll_fmt = LONG_LIST_KEY.replace("_", " ").title()
         ma_fmt = MULTI_ABSTRACTION_KEY.replace("_", " ").title()
 

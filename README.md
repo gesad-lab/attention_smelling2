@@ -7,7 +7,7 @@ Este repositório contém o código-fonte e os dados utilizados na pesquisa sobr
 **Pergunta Científica:** Modelos de linguagem (especificamente GPT-4o) são capazes de identificar *code smells* complexos quando submetidos a diferentes estratégias de engenharia de prompt?
 
 **Abordagem:**
-A pesquisa avalia a detecção de três *smells* principais: *Complex Method*, *Multifaceted Abstraction* e *Long Parameter List*. O estudo é conduzido através de quatro experimentos progressivos:
+A pesquisa avalia a detecção de três *smells* principais: *Long Method*, *Multifaceted Abstraction* e *Long Parameter List*. O estudo é conduzido através de quatro experimentos progressivos:
 1.  **EXP1 (Baseline):** Detecção baseada apenas na menção do nome do *smell*.
 2.  **EXP2 (Definições):** Inclusão de definições teóricas detalhadas nos prompts.
 3.  **EXP3 (Métricas):** Enriquecimento do contexto com métricas estáticas de software (ex: LOC, CC, LCOM).

@@ -22,7 +22,7 @@ O projeto gera e organiza os dados automaticamente. A estrutura de diretórios e
 ├── DataPreparation.py
 ├── ...
 ├── exp1_data/              # Dados gerados pelo Experimento 1
-│   ├── complex_method.csv
+│   ├── long_method.csv
 │   ├── long_list.csv
 │   └── multi_abstraction.csv
 ├── exp2_data/              # Dados gerados pelo Experimento 2
