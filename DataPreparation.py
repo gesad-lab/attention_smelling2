@@ -6,6 +6,10 @@ from UtilitaryFunctions import (
 )
 import logging
 
+METHOD_METRICS = ['LOC_method', 'CC_method', 'NOP_method']  # exemplo, substitua pelos nomes reais
+
+# Métricas de classe
+CLASS_METRICS = ['LCOM5_type', 'DIT_type', 'FANIN_type', 'FANOUT_type', 'NOM_type','WMC_type','LOC_type']  # exemplo, substitua pelos nomes reais
 
 def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
     """
@@ -41,11 +45,13 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
 
     # -------- Long Method --------
     cm_df = master_df[master_df['is_class'] == 0].copy()
+    cm_df = cm_df[['source_code', 'is_cm'] + METHOD_METRICS]  # só métricas de método
     cm_df = cm_df.rename(columns={
         'source_code': 'method_source',
-        'iscm': TARGETS_MAP[LONG_METHOD_KEY]
+        'is_cm': TARGETS_MAP[LONG_METHOD_KEY]
     })
     cm_df[TARGETS_MAP[LONG_METHOD_KEY]] = cm_df[TARGETS_MAP[LONG_METHOD_KEY]].map({1: True, 0: False})
+
 
     if smoke:
         cm_df = cm_df.head(smoke_size)
@@ -55,11 +61,13 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
 
     # -------- Long List --------
     lp_df = master_df[master_df['is_class'] == 0].copy()
+    lp_df = lp_df[['source_code', 'is_lp'] + METHOD_METRICS]  # só métricas de método
     lp_df = lp_df.rename(columns={
         'source_code': 'method_source',
-        'islp': TARGETS_MAP[LONG_LIST_KEY]
+        'is_lp': TARGETS_MAP[LONG_LIST_KEY]
     })
     lp_df[TARGETS_MAP[LONG_LIST_KEY]] = lp_df[TARGETS_MAP[LONG_LIST_KEY]].map({1: True, 0: False})
+
 
     if smoke:
         lp_df = lp_df.head(smoke_size)
@@ -69,9 +77,10 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
 
     # -------- Multi Abstraction --------
     ma_df = master_df[master_df['is_class'] == 1].copy()
+    ma_df = ma_df[['source_code', 'is_ma'] + CLASS_METRICS]  # só métricas de classe
     ma_df = ma_df.rename(columns={
         'source_code': 'class_source_code',
-        'isma': TARGETS_MAP[MULTI_ABSTRACTION_KEY]
+        'is_ma': TARGETS_MAP[MULTI_ABSTRACTION_KEY]
     })
     ma_df[TARGETS_MAP[MULTI_ABSTRACTION_KEY]] = ma_df[TARGETS_MAP[MULTI_ABSTRACTION_KEY]].map({1: True, 0: False})
 
