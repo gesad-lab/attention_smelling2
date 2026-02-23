@@ -14,6 +14,11 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, roc_curve,
 
 # --- Constantes de Definição ---
 
+METHOD_METRICS = ['LOC_method', 'CC_method', 'NOP_method']  # exemplo, substitua pelos nomes reais
+
+# Métricas de classe
+CLASS_METRICS = ['LCOM5_type', 'DIT_type', 'FANIN_type', 'FANOUT_type', 'NOM_type','WMC_type','LOC_type']  # exemplo, substitua pelos nomes reais
+
 CODE_SMELL_DEFINITIONS = {
     LONG_METHOD_KEY: """
     A Long Method is characterized by:
@@ -23,7 +28,7 @@ CODE_SMELL_DEFINITIONS = {
     - Heavy use of temporary variables or many parameters signals tight coupling and that the method is doing too much.
     """,
     MULTI_ABSTRACTION_KEY: """
-   A Multifaceted Abstraction is characterized by::
+   A Multifaceted Abstraction is characterized by:
     - The abstraction handles more than one responsibility, violating the Single Responsibility Principle (SRP).
     - Highly generic classes assume multiple roles, making their purpose unclear.
     - The class groups unrelated functionalities, indicating a lack of focus in the design.
@@ -65,7 +70,7 @@ METRICS_DESCR_MAP = {
     "NOM_type": "NOM_type (Number of Methods - type level): Counts all methods in a class, useful in assessing overall class complexity.",
     "NMO_type": "NMO (Number of Overridden Methods - type level): Counts the number of methods in a class that override methods from parent classes. A high NMO can indicate a complex inheritance structure and potential polymorphic behavior.",
     "ATFD_type": "ATFD_type (Access to Foreign Data - type level): Refers to the number of accesses to attributes of other classes. A high ATFD may indicate a 'Feature Envy' smell, where a class relies heavily on data from other classes.",
-    "FANOUT_type": "FANOUT (Number of Classes Called - type level): Counts the number of classes a type interacts with directly. High FANOUT can lead to high coupling, which increases maintenance complexity.",
+    "FANIN_type": "FANIN (Number of Classes Calling - type level): Counts the number of classes that directly interact with a type. High FANIN indicates that the type is widely reused, which can increase impact of changes and require careful maintenance.",
     "NOMNAMM_type": "NOMNAMM (Number of Methods per Number of Accessed Methods per Method - type level): A ratio that indicates how often a type's methods interact with others, useful for gauging interdependencies within a type.",
     "NOA_type": "NOA (Number of Attributes - type level): Counts the total number of attributes in a class. High NOA can indicate a complex class with many responsibilities, potentially leading to a 'God Class' smell.",
     "NIM_type": "NIM (Number of Inherited Methods - type level): Counts the methods inherited from parent classes. High NIM can indicate a deep inheritance hierarchy, which may complicate understanding and maintenance.",
@@ -212,7 +217,7 @@ def gen_exp1_context():
    * Long Parameter List
    Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
    Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
-   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Feature envy ...
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
    """
 
 
@@ -290,7 +295,10 @@ def gen_exp3_context(code_smell_name):
   """
     context += "**In your response, consider the following definitions for the metrics:**\n"
     for metric, description in METRICS_DESCR_MAP.items():
-        context += f" - {metric}: {description}\n"
+        if metric in METHOD_METRICS and code_smell_level == "method":
+            context += f" - {metric}: {description}\n"
+        elif metric in CLASS_METRICS and code_smell_level == "class":
+            context += f" - {metric}: {description}\n"
 
     return context
 
@@ -383,7 +391,7 @@ def exp_request_llm_classification(context: str,
             user_msg=code_excerpt,
             llm_backend=llm_backend,
             context=context,
-            temperature=temperature,
+            temperature=temperature, 
             top_p=top_p,
             logprobs=logprobs,
             reasoning_effort=reasoning_effort,
