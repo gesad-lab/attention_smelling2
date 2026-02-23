@@ -36,6 +36,8 @@ class openai_llm(LLMBackend):
         top_p: Optional[float] = None,
         logprobs: Optional[bool] = None,
         reasoning_effort: Optional[str] = None,
+        frequency_penalty: Optional[float] = None,
+        presence_penalty: Optional[float] = None,
         response_as_json: bool = True,
         timeout: int = 500,
         max_output_tokens: Optional[int] = None,
@@ -147,8 +149,21 @@ class openai_llm(LLMBackend):
             "model": model,
             "input": input_messages,
             "max_output_tokens": effective_max_output_tokens,
-            "reasoning": {"effort": "low"},
         }
+
+        if reasoning_effort is not None:
+            payload["reasoning"] = {"effort": reasoning_effort}
+
+        # Sampling params
+        if temperature is not None:
+            payload["temperature"] = temperature
+
+        if top_p is not None:
+            payload["top_p"] = top_p
+
+        # Logprobs
+        if logprobs is not None:
+            payload["logprobs"] = logprobs
         
         if response_as_json:
             classification_schema = {
