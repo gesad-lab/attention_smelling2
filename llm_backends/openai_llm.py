@@ -15,7 +15,7 @@ class openai_llm(LLMBackend):
     OpenAI LLM backend configuration.
     Stores the API key needed to communicate with OpenAI services.
     """
-    def __init__(self, api_key: str):
+    def __init__(self, api_key: str, model: str = "gpt-5.2"):
         """
         Initialize OpenAI backend.
         
@@ -23,6 +23,7 @@ class openai_llm(LLMBackend):
             api_key (str): The OpenAI API key for authentication.
         """
         self.api_key = api_key
+        self.model = model
     
     def get_type(self) -> str:
         return "openai"
@@ -31,7 +32,6 @@ class openai_llm(LLMBackend):
         self,
         user_msg: str,
         context: Optional[str] = None,
-        model: str = "gpt-5.2",
         temperature: Optional[float] = None,
         top_p: Optional[float] = None,
         logprobs: Optional[bool] = None,
@@ -75,7 +75,7 @@ class openai_llm(LLMBackend):
                         }
                     }
                 ],
-                "model": model,
+                "model": self.model,
                 "usage": {
                     "input_tokens": 10,
                     "output_tokens": 5
@@ -146,24 +146,30 @@ class openai_llm(LLMBackend):
         )
 
         payload: Dict[str, Any] = {
-            "model": model,
+            "model": self.model,
             "input": input_messages,
             "max_output_tokens": effective_max_output_tokens,
         }
 
-        if reasoning_effort is not None:
-            payload["reasoning"] = {"effort": reasoning_effort}
-
-        # Sampling params
         if temperature is not None:
             payload["temperature"] = temperature
-
+        
         if top_p is not None:
-            payload["top_p"] = top_p
+                payload["top_p"] = top_p
 
-        # Logprobs
-        if logprobs is not None:
-            payload["logprobs"] = logprobs
+        if self.model == "gpt-5.2":
+            if reasoning_effort is not None:
+                payload["reasoning"] = {"effort": reasoning_effort}
+
+            # Logprobs
+            if logprobs is not None:
+                payload["logprobs"] = logprobs
+
+        elif self.model == "gpt-4-mini":
+            if frequency_penalty is not None:
+                payload["frequency_penalty"] = frequency_penalty
+            if presence_penalty is not None:
+                payload["presence_penalty"] = presence_penalty
         
         if response_as_json:
             classification_schema = {

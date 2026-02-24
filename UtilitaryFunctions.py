@@ -197,7 +197,6 @@ def call_openai_api(
     return backend.call(
         user_msg,
         context=context,
-        model=model,
         temperature=temperature,
         top_p=top_p,
         logprobs=logprobs,
@@ -210,8 +209,8 @@ def call_openai_api(
 
 
 def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = None, 
-             temperature=None, top_p=None, logprobs=None, reasoning_effort=None,
-             response_as_json: bool = True, max_output_tokens: Optional[int] = None, model: str = "gpt-5.2"):
+             temperature=None, frequency_penalty=None, presence_penalty=None, top_p=None, logprobs=None, reasoning_effort=None,
+             response_as_json: bool = True, max_output_tokens: Optional[int] = None):
     """
     Call an LLM service based on the provided backend configuration.
     
@@ -234,8 +233,9 @@ def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = No
         return llm_backend.call(
             user_msg,
             context=context,
-            model=model,
             temperature=temperature,
+            frequency_penalty=frequency_penalty,
+            presence_penalty=presence_penalty,
             top_p=top_p,
             logprobs=logprobs,
             reasoning_effort=reasoning_effort,

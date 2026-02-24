@@ -125,9 +125,10 @@ def main():
             logging.info(f"Using local LLM backend at {lm_url} with model {model}")
         elif llm_type == "openai":
             api_key = os.environ.get("AS_OPENAI_API_TOKEN")
+            model = input("Enter the OpenAI model name (default: gpt-5.2): ").strip() or "gpt-5.2"
             if not api_key:
                 api_key = input("Enter your OpenAI API key: ").strip()
-            llm_backend = openai_llm(api_key)
+            llm_backend = openai_llm(api_key, model=model)
             # Set API key in environment for call_openai_api
             os.environ["AS_OPENAI_API_TOKEN"] = api_key
             logging.info("Using OpenAI LLM backend")

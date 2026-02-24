@@ -173,9 +173,12 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend: L
     # Extraindo hiperparâmetros do arquivo de configuração
     params = config.get('hyperparameters', {})
     TEMPERATURE = params.get('temperature', 0.3) # default fallback
+    FREQUENCY_PENALTY = params.get('frequency_penalty', 0.0)
+    PRESENCE_PENALTY = params.get('presence_penalty', 0.0)
     TOP_P = params.get('top_p', 0.9)
     LOGPROBS = params.get('logprobs', True)
     EFFORT = params.get('reasoning_effort', 'None')
+
     
     print(f"Using Hyperparameters: Temp={TEMPERATURE}, TopP={TOP_P}, Logprobs={LOGPROBS}, Reasoning_Effort={EFFORT}")
     logging.info(f"[EXP4] Hiperparametros utilizados: Temp={TEMPERATURE}, TopP={TOP_P}, Logprobs={LOGPROBS}, Reasoning_Effort={EFFORT}")
@@ -193,7 +196,10 @@ def run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend: L
             temperature=TEMPERATURE,
             top_p=TOP_P,
             logprobs=LOGPROBS,
+            frequency_penalty=FREQUENCY_PENALTY,
+            presence_penalty=PRESENCE_PENALTY,
             reasoning_effort=EFFORT,
+
             use_mock=use_mock,
             checkpoint_dir="exp4_data",
             checkpoint_interval=1
