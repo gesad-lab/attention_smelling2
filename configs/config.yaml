@@ -7,7 +7,7 @@ seed: 42
 
 # Configurações de Dados
 data:
-  download_url: "https://drive.google.com/file/d/1UupQYzoEtF8nDWxrL6slKrKpi5gB4f8t/view?usp=sharing"
+  download_url: "https://drive.google.com/file/d/1kAbwjw9l76uptiTRtkMadez2FwJ82QrZ/view?usp=sharing"
   raw_path: "data/raw/MasterDataset.csv" # Caminho sugerido para salvar/ler localmente se necessário
 
 # Configurações do Modelo (LLM)
