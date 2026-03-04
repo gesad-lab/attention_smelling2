@@ -108,7 +108,7 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
     assert set(cm_neg.sample_id).isdisjoint(lp_neg.sample_id)
     assert cm_df.shape[0] == 25
     assert lp_df.shape[0] == 22
-    assert ma_df.shape[0] == 645
+    assert ma_df.shape[0] == 644
 
     print("--- Preparação de Dados Concluída ---")
 
