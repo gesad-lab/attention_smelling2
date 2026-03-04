@@ -11,8 +11,11 @@ data:
   raw_path: "data/raw/MasterDataset.csv" # Caminho sugerido para salvar/ler localmente se necessário
 
 # Configurações do Modelo (LLM)
-model:
-  name: "gpt-5-mini"
+llm:
+  backend: openai        # openai | local
+  model: gpt-5.2
+  
+  # Parâmetros comuns
   max_output_tokens: 4096
 
 # Hiperparâmetros para o Experimento 4 (Tuning)
