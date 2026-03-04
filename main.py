@@ -113,25 +113,25 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
 
     if not is_mock:
-        llm_type = input("Which backend do you want to use? (local/openai): ").strip().lower()
-        if llm_type not in ["local", "openai"]:
-            raise ValueError(f"Invalid LLM type: {llm_type}")
-        
-        # Create LLM Backend instance based on user choice
+        llm_cfg = config.get("llm", {})
+        llm_type = llm_cfg.get("backend", "openai")
+
         if llm_type == "local":
-            lm_url = input("Enter the LM Studio URL: ").strip()
-            model = input("Enter the model name: ").strip()
+            lm_url = llm_cfg["url"]
+            model = llm_cfg["model"]
             llm_backend = llm_local(lm_url, model)
-            logging.info(f"Using local LLM backend at {lm_url} with model {model}")
+            logging.info(f"Using LOCAL LLM at {lm_url} | model={model}")
+
         elif llm_type == "openai":
-            api_key = os.environ.get("AS_OPENAI_API_TOKEN")
-            model = input("Enter the OpenAI model name (default: gpt-5.2): ").strip() or "gpt-5.2"
+            model = llm_cfg.get("model", "gpt-5.2")
+            api_key = os.getenv("AS_OPENAI_API_TOKEN")
             if not api_key:
-                api_key = input("Enter your OpenAI API key: ").strip()
+                raise RuntimeError("AS_OPENAI_API_TOKEN not set")
             llm_backend = openai_llm(api_key, model=model)
-            # Set API key in environment for call_openai_api
-            os.environ["AS_OPENAI_API_TOKEN"] = api_key
-            logging.info("Using OpenAI LLM backend")
+            logging.info(f"Using OPENAI LLM | model={model}")
+
+        else:
+            raise ValueError(f"Invalid llm.backend: {llm_type}")
     else:
         # In smoke mode, default to OpenAI mock
         llm_backend = openai_llm("")
