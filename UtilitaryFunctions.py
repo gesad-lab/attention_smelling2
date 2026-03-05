@@ -179,7 +179,6 @@ def run_if_condition(run_func, test_func, *args, **kwargs):
 def call_openai_api(
     user_msg: str,
     context: Optional[str] = None,
-    model: str = "gpt-5-mini",
     temperature: Optional[float] = None,
     top_p: Optional[float] = None,
     logprobs: Optional[bool] = None,

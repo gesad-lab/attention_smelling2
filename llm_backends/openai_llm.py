@@ -165,7 +165,7 @@ class openai_llm(LLMBackend):
             if logprobs is not None:
                 payload["logprobs"] = logprobs
 
-        elif self.model == "gpt-4-mini":
+        elif self.model == "gpt-4o":
             if frequency_penalty is not None:
                 payload["frequency_penalty"] = frequency_penalty
             if presence_penalty is not None:
