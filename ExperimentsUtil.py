@@ -175,14 +175,12 @@ def initialize_experiments_maps(ground_truth_data):
     experiments_data_map["EXP1"] = {}
     experiments_data_map["EXP2"] = {}
     experiments_data_map["EXP3"] = {}
-    experiments_data_map["EXP4"] = {}
 
     # Copia os dados
     for code_smell_name, df in ground_truth_data.items():
         experiments_data_map["EXP1"][code_smell_name] = df.copy()
         experiments_data_map["EXP2"][code_smell_name] = df.copy()
         experiments_data_map["EXP3"][code_smell_name] = df.copy()
-        experiments_data_map["EXP4"][code_smell_name] = df.copy()
 
     # Adiciona colunas LLM
     for exp_key, exp_map in experiments_data_map.items():
@@ -203,7 +201,6 @@ def initialize_experiments_maps(ground_truth_data):
     results_data_map["EXP1"] = pd.DataFrame(columns=["accuracy", "f1_score", "auc_score"])
     results_data_map["EXP2"] = pd.DataFrame(columns=["accuracy", "f1_score", "auc_score"])
     results_data_map["EXP3"] = pd.DataFrame(columns=["accuracy", "f1_score", "auc_score"])
-    results_data_map["EXP4"] = pd.DataFrame(columns=["accuracy", "f1_score", "auc_score"])
 
     return experiments_data_map, results_data_map
 
@@ -802,7 +799,7 @@ def plot_metrics_for_code_smell(summary_table, code_smell):
                       value_name='Value')
     df_long_filtered = df_long[df_long['Code Smell'] == code_smell].copy()
     df_long_filtered.loc[:, 'RQ'] = pd.Categorical(
-        df_long_filtered['RQ'], categories=['EXP1', 'EXP2', 'EXP3', 'EXP4'], ordered=True
+        df_long_filtered['RQ'], categories=['EXP1', 'EXP2', 'EXP3'], ordered=True
     )
     plt.figure(figsize=(10, 6))
     for metric in df_long_filtered['Metric'].unique():

@@ -206,19 +206,10 @@ def main():
         run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend)
         run_exp2(experiments_data_map, results_data_map, targets_map, llm_backend)
         run_exp3(experiments_data_map, results_data_map, targets_map, llm_backend)
-        run_exp4(experiments_data_map, results_data_map, targets_map, llm_backend, config)
     else:
         run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
         run_exp2(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
         run_exp3(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
-        run_exp4(
-            experiments_data_map,
-            results_data_map,
-            targets_map,
-            llm_backend,
-            config,
-            use_mock=True
-        )
 
     # 9. Geração de Relatórios Finais
     if not is_mock:
