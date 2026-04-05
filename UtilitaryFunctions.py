@@ -11,8 +11,8 @@ from llm_backends import LLMBackend, openai_llm, llm_local
 
 # Some utility keys and functions
 LONG_METHOD_KEY = 'long_method'
-MULTI_ABSTRACTION_KEY = 'multi_abstraction'
-LONG_LIST_KEY = 'long_list'
+MULTI_ABSTRACTION_KEY = 'multifaceted_abstraction'
+LONG_LIST_KEY = 'long_parameter_list'
 
 # some utility functions
 def load_csv_from_google_drive(csv_path) -> pd.DataFrame:
