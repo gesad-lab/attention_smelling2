@@ -49,7 +49,6 @@ class llm_local(LLMBackend):
         }
 
         payload.update(kwargs)
-
         try:
             response = requests.post(full_url, json=payload, timeout=timeout)
             response.raise_for_status()

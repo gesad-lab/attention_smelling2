@@ -15,7 +15,7 @@ class openai_llm(LLMBackend):
     OpenAI LLM backend configuration.
     Stores the API key needed to communicate with OpenAI services.
     """
-    def __init__(self, api_key: str, model: str = "gpt-5.2"):
+    def __init__(self, api_key: str, model: str = "gpt-5.1"):
         """
         Initialize OpenAI backend.
         
@@ -105,16 +105,27 @@ class openai_llm(LLMBackend):
             headers.setdefault("User-Agent", "attention-smelling/1.0")
             return headers
 
-        def _build_input_messages(
-            user_msg: str,
-            context: Optional[str] = None,
-        ) -> List[Dict[str, str]]:
-            """Build the input messages list for the Responses API."""
-            messages: List[Dict[str, str]] = []
+        def _build_input_messages(user_msg: str, context: Optional[str] = None):
+            messages = []
+
             if context is not None:
-                messages.append({"role": "system", "content": context})
-            messages.append({"role": "user", "content": user_msg})
+                messages.append({
+                    "role": "system",
+                    "content": [
+                        {"type": "input_text", "text": context}
+                    ]
+                })
+
+            messages.append({
+                "role": "user",
+                "content": [
+                    {"type": "input_text", "text": user_msg}
+                ]
+            })
+
             return messages
+
+        
 
         def _estimate_number_of_tokens(messages: List[Dict[str, str]]) -> int:
             """Estimates the number of tokens for the given messages."""
@@ -150,26 +161,6 @@ class openai_llm(LLMBackend):
             "input": input_messages,
             "max_output_tokens": effective_max_output_tokens,
         }
-
-        if temperature is not None:
-            payload["temperature"] = temperature
-        
-        if top_p is not None:
-                payload["top_p"] = top_p
-
-        if self.model == "gpt-5.2":
-            if reasoning_effort is not None:
-                payload["reasoning"] = {"effort": reasoning_effort}
-
-            # Logprobs
-            if logprobs is not None:
-                payload["logprobs"] = logprobs
-
-        elif self.model == "gpt-4o":
-            if frequency_penalty is not None:
-                payload["frequency_penalty"] = frequency_penalty
-            if presence_penalty is not None:
-                payload["presence_penalty"] = presence_penalty
         
         if response_as_json:
             classification_schema = {
@@ -203,10 +194,10 @@ class openai_llm(LLMBackend):
             timeout=timeout,
         )
         
+    
         if not response.ok:
             print(f"\n[ERRO] API retornou erro {response.status_code}")
             print(f"URL: {responses_url}")
-            print(f"Payload enviado: {json.dumps(payload, indent=2)}")
             try:
                 error_details = response.json()
                 print(f"Detalhes do erro: {json.dumps(error_details, indent=2)}")
@@ -214,4 +205,17 @@ class openai_llm(LLMBackend):
                 print(f"Resposta: {response.text}")
         
         response.raise_for_status()
-        return response.json() if response_as_json else response
+        response_json = response.json() if response_as_json else response
+
+        try:
+            parsed = response.json()
+            response_json = parsed
+        except:
+            response_json = {
+                "output_text": response.text
+            }
+
+        response_json["_debug_prompt"] = input_messages
+        response_json["_debug_payload"] = payload
+
+        return response_json
