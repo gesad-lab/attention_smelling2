@@ -22,10 +22,11 @@ CLASS_METRICS = ['LCOM5_type', 'DIT_type', 'FANIN_type', 'FANOUT_type', 'NOM_typ
 CODE_SMELL_DEFINITIONS = {
     LONG_METHOD_KEY: """
     A Long Method is characterized by:
-    - The method is very long and performs multiple tasks, violating the Single Responsibility Principle (SRP) and making it hard to understand.
-    - Blocks of code with detailed comments often indicate parts that could be extracted into separate methods.
-    - Long or nested conditionals and loops suggest the method handles multiple responsibilities and can be decomposed.
-    - Heavy use of temporary variables or many parameters signals tight coupling and that the method is doing too much.
+    - Being excessively long.
+    - Performing multiple tasks or having multiple responsibilities.
+    - Having high complexity due to nested structures(loops, conditionals).
+    - Being hard to understand, maintain, or extend. Ideally, a method should focus on a single
+responsibility.
     """,
     MULTI_ABSTRACTION_KEY: """
    A Multifaceted Abstraction is characterized by:
@@ -194,6 +195,14 @@ def initialize_experiments_maps(ground_truth_data):
                 df['llm_error'] = None
             if 'llm_error_type' not in df.columns:
                 df['llm_error_type'] = None
+            if 'llm_full_prompt' not in df.columns:
+                df['llm_full_prompt'] = None
+            if 'llm_raw_response' not in df.columns:
+                df['llm_raw_response'] = None
+            if 'llm_prompt_messages' not in df.columns:
+                df['llm_prompt_messages'] = None
+            if 'llm_payload' not in df.columns:
+                df['llm_payload'] = None
     print("\n")
 
     # Inicializa o mapa de resultados
@@ -400,6 +409,13 @@ def exp_request_llm_classification(context: str,
             response_as_json=llm_response_as_json,
             max_output_tokens=4096,
         )
+    
+    import requests
+    if isinstance(llm_full_response, requests.Response):
+        llm_full_response = llm_full_response.json()
+
+    raw_prompt = llm_full_response.get("_debug_prompt")
+    raw_payload = llm_full_response.get("_debug_payload")
 
    
     # Handle both old Chat Completions format and new Responses API format
@@ -453,7 +469,12 @@ def exp_request_llm_classification(context: str,
                 print(f"\n[ERRO] Campo 'classification' não encontrado na resposta JSON.")
                 print(f"Conteúdo: {llm_response_content}")
                 raise ValueError("Missing 'classification' field in JSON response")
-            return parsed_response['classification']
+            return (
+                parsed_response['classification'],
+                llm_response_content,
+                raw_prompt,
+                raw_payload
+            )
         except json.JSONDecodeError as e:
             print(f"\n[ERRO] JSON inválido recebido da API.")
             print(f"   Erro: {e}")
@@ -461,7 +482,7 @@ def exp_request_llm_classification(context: str,
             print(f"   Verifique se o prompt está solicitando JSON válido com aspas duplas.")
             raise
     
-    return llm_response_content
+    return llm_response_content, llm_response_content, raw_prompt, raw_payload
 
 
 def get_source_code_excerpt(row, exp):
@@ -575,7 +596,7 @@ def process_llm_classification(
 
             ##print(f"Processing row {index}:\n{safe_excerpt}")
             try:
-                llm_classification = exp_request_llm_classification(
+                llm_classification, llm_raw_response, raw_prompt, raw_payload = exp_request_llm_classification(
                     context,
                     code_excerpt,
                     llm_backend=llm_backend,
@@ -592,9 +613,17 @@ def process_llm_classification(
                 print(f"{result_symbol} Result: {llm_classification}")
                 
                 # Mark as successfully processed
+                full_prompt = context + "\n\n" + code_excerpt
+
                 df.at[index, 'llm_user_msg'] = code_excerpt
+                df.at[index, 'llm_full_prompt'] = full_prompt
                 df.at[index, 'llm_classification'] = llm_classification
-                df.at[index, 'llm_error'] = None  # Clear any previous error
+                df.at[index, 'llm_raw_response'] = llm_raw_response
+
+                df.at[index, 'llm_prompt_messages'] = json.dumps(raw_prompt)
+                df.at[index, 'llm_payload'] = json.dumps(raw_payload)
+
+                df.at[index, 'llm_error'] = None
                 df.at[index, 'llm_error_type'] = None
                 
             except Exception as e:
@@ -606,10 +635,14 @@ def process_llm_classification(
                 print(f"   Message: {error_msg[:200]}...")  # Truncate long messages
                 
                 # Mark record with error details for later review/retry
-                df.at[index, 'llm_user_msg'] = code_excerpt  # Save the input for potential retry
-                df.at[index, 'llm_classification'] = None
+                full_prompt = context + "\n\n" + code_excerpt
+
+                df.at[index, 'llm_user_msg'] = code_excerpt
+                df.at[index, 'llm_classification'] = llm_classification
+                df.at[index, 'llm_raw_response'] = llm_raw_response
                 df.at[index, 'llm_error'] = error_msg[:500]  # Store truncated error message
-                df.at[index, 'llm_error_type'] = error_type
+                df.at[index, 'llm_prompt_messages'] = json.dumps(raw_prompt) if 'raw_prompt' in locals() and raw_prompt else None
+                df.at[index, 'llm_payload'] = json.dumps(raw_payload) if 'raw_payload' in locals() and raw_payload else None
                 
                 failed_records += 1
                 # Continue to next record instead of crashing
