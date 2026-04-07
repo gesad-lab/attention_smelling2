@@ -15,7 +15,7 @@ class openai_llm(LLMBackend):
     OpenAI LLM backend configuration.
     Stores the API key needed to communicate with OpenAI services.
     """
-    def __init__(self, api_key: str, model: str = "gpt-5.1"):
+    def __init__(self, api_key: str, model: str = "gpt-5.4"):
         """
         Initialize OpenAI backend.
         
@@ -68,21 +68,17 @@ class openai_llm(LLMBackend):
         """
         if os.environ.get("MOCK_OPENAI", "false").lower() == "true":
             return {
-                "choices": [
-                    {
-                        "message": {
-                            "content": "NO_SMELL"
-                        }
-                    }
-                ],
+                "output_text": "NO_SMELL",
                 "model": self.model,
                 "usage": {
                     "input_tokens": 10,
                     "output_tokens": 5
-                }
+                },
+                "_debug_prompt": [],
+                "_debug_payload": {}
             }
 
-        responses_url = "https://api.openai.com/v1/responses"
+        responses_url = "https://api.openai.com/v1/chat/completions"
 
         def _get_openai_api_key() -> str:
             """Return the OpenAI API key from AS_OPENAI_API_TOKEN or instance."""
@@ -111,16 +107,12 @@ class openai_llm(LLMBackend):
             if context is not None:
                 messages.append({
                     "role": "system",
-                    "content": [
-                        {"type": "input_text", "text": context}
-                    ]
+                    "content": context
                 })
 
             messages.append({
                 "role": "user",
-                "content": [
-                    {"type": "input_text", "text": user_msg}
-                ]
+                "content": user_msg
             })
 
             return messages
@@ -141,7 +133,7 @@ class openai_llm(LLMBackend):
             max_output_tokens: Optional[int],
             max_cap: int,
         ) -> int:
-            """Compute max_output_tokens with a safety cap."""
+            """Compute max_tokens with a safety cap."""
             if max_output_tokens is not None:
                 return min(max_output_tokens, max_cap)
             estimated = _estimate_number_of_tokens(messages)
@@ -158,8 +150,8 @@ class openai_llm(LLMBackend):
 
         payload: Dict[str, Any] = {
             "model": self.model,
-            "input": input_messages,
-            "max_output_tokens": effective_max_output_tokens,
+            "messages": input_messages,
+            "max_completions_tokens": effective_max_output_tokens,
         }
         
         if response_as_json:
@@ -175,17 +167,15 @@ class openai_llm(LLMBackend):
                 "required": ["classification"],
                 "additionalProperties": False
             }
-            payload["text"] = {
-                "verbosity": "low",
-                "format": {
-                    "type": "json_schema",
+            
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
                     "name": "code_smell_classification",
                     "strict": True,
                     "schema": classification_schema
                 }
             }
-        else:
-            payload["text"] = {"verbosity": "low"}
 
         response = requests.post(
             responses_url,
@@ -205,17 +195,30 @@ class openai_llm(LLMBackend):
                 print(f"Resposta: {response.text}")
         
         response.raise_for_status()
-        response_json = response.json() if response_as_json else response
+        
+        if response_as_json:
+            response_json = response.json()
+        else:
+            response_json = response
 
-        try:
-            parsed = response.json()
-            response_json = parsed
-        except:
-            response_json = {
-                "output_text": response.text
-            }
+        # Normalize response format for compatibility
+        if response_as_json and "choices" in response_json:
+            choice = response_json["choices"][0]
+            if "message" in choice and "content" in choice["message"]:
+                # For chat completions API
+                normalized_response = {
+                    "output_text": choice["message"]["content"],
+                    "model": response_json.get("model", self.model),
+                    "usage": response_json.get("usage", {})
+                }
+            else:
+                # Fallback
+                normalized_response = response_json
+        else:
+            normalized_response = response_json
 
-        response_json["_debug_prompt"] = input_messages
-        response_json["_debug_payload"] = payload
+        normalized_response["_debug_prompt"] = input_messages
+        normalized_response["_debug_payload"] = payload
 
-        return response_json
+        return normalized_response
+    

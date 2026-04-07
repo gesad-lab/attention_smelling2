@@ -175,3 +175,5 @@ def prepare_data_smoke(csv_path, smoke_size=5):
         "targets": TARGETS_MAP,
         "ground_truth_data": GROUND_TRUTH_DATA_MAP
     }
+
+    

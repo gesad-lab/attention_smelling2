@@ -422,9 +422,11 @@ def exp_request_llm_classification(context: str,
     if 'choices' in llm_full_response:
         # Traditional Chat Completions API format
         llm_response_content = llm_full_response['choices'][0]['message']['content']
+    
     elif 'output_text' in llm_full_response:
         # New Responses API format with output_text field (direct access)
         llm_response_content = llm_full_response['output_text']
+    
     elif 'output' in llm_full_response:
         # New Responses API format with output array
         # Check if response is incomplete
@@ -457,10 +459,13 @@ def exp_request_llm_classification(context: str,
             print("\n[ERRO] Campo 'output' vazio ou inválido.")
             print(f"Conteúdo recebido: {llm_full_response}")
             raise ValueError("Empty or invalid 'output' field in API response")
+    
     else:
         print("\n[ERRO] A API não retornou 'choices', 'output_text' nem 'output'.")
         print(f"Conteúdo recebido: {llm_full_response}")
         raise ValueError("Unrecognized API response format")
+    
+
     
     if llm_response_as_json:
         try:
@@ -638,11 +643,11 @@ def process_llm_classification(
                 full_prompt = context + "\n\n" + code_excerpt
 
                 df.at[index, 'llm_user_msg'] = code_excerpt
-                df.at[index, 'llm_classification'] = llm_classification
-                df.at[index, 'llm_raw_response'] = llm_raw_response
+                df.at[index, 'llm_classification'] = "ERROR"
+                df.at[index, 'llm_raw_response'] = error_msg
                 df.at[index, 'llm_error'] = error_msg[:500]  # Store truncated error message
-                df.at[index, 'llm_prompt_messages'] = json.dumps(raw_prompt) if 'raw_prompt' in locals() and raw_prompt else None
-                df.at[index, 'llm_payload'] = json.dumps(raw_payload) if 'raw_payload' in locals() and raw_payload else None
+                df.at[index, 'llm_prompt_messages'] = None
+                df.at[index, 'llm_payload'] = None
                 
                 failed_records += 1
                 # Continue to next record instead of crashing

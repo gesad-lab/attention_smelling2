@@ -14,6 +14,7 @@ LONG_METHOD_KEY = 'long_method'
 MULTI_ABSTRACTION_KEY = 'multifaceted_abstraction'
 LONG_LIST_KEY = 'long_parameter_list'
 
+
 # some utility functions
 def load_csv_from_google_drive(csv_path) -> pd.DataFrame:
   """
@@ -188,10 +189,12 @@ def call_openai_api(
     max_output_tokens: Optional[int] = None,
     max_output_tokens_cap: int = 8192,
 ) -> Union[Dict[str, Any], requests.Response]:
+    
     """
     Deprecated: Use openai_llm.call() instead.
     This function is kept for backward compatibility.
     """
+
     backend = openai_llm(os.environ.get("AS_OPENAI_API_TOKEN", ""))
     return backend.call(
         user_msg,
@@ -202,7 +205,7 @@ def call_openai_api(
         reasoning_effort=reasoning_effort,
         response_as_json=response_as_json,
         timeout=timeout,
-        max_output_tokens=max_output_tokens,
+        max_completions_tokens=max_output_tokens,
         max_output_tokens_cap=max_output_tokens_cap,
     )
 
@@ -223,11 +226,12 @@ def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = No
         reasoning_effort:
         response_as_json (bool): Whether to request JSON responses.
         max_output_tokens (Optional[int]): Maximum output tokens.
-        model (str): Model name for OpenAI (default: "gpt-5-mini").
+        model (str): Model name for OpenAI (default: "gpt-5.4").
     
     Returns:
         dict or requests.Response: The response from the LLM service.
     """
+    
     if isinstance(llm_backend, openai_llm):
         return llm_backend.call(
             user_msg,
@@ -239,10 +243,14 @@ def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = No
             logprobs=logprobs,
             reasoning_effort=reasoning_effort,
             response_as_json=response_as_json,
-            max_output_tokens=max_output_tokens
+            max_completions_tokens=max_output_tokens
         )
     
+
     elif isinstance(llm_backend, llm_local):
         return llm_backend.call(user_msg, context=context)
+
     else:
         raise ValueError(f"Unknown LLM backend type: {type(llm_backend)}")
+
+
