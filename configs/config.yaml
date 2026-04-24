@@ -10,13 +10,18 @@ data:
   download_url: "https://drive.google.com/file/d/1M4ZTBWNLBqQgnLTLI5R_-_UXlmjvezlp/view?usp=sharing"
   raw_path: "data/raw/MasterDataset.csv" # Caminho sugerido para salvar/ler localmente se necessário
 
-# Configurações do Modelo (LLM)
+# Configurações do Modelo (LLM) - OpenAI
 llm:
   backend: openai        # openai | local
   model: gpt-5.4
   
   # Parâmetros comuns
   max_output_tokens: 4096
+
+# Configurações do Modelo (LLM) - Gemini
+llm:
+  backend: gemini
+  model: gemini-3-flash
 
 # Hiperparâmetros para o Experimento 4 (Tuning)
 hyperparameters:

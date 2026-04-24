@@ -15,7 +15,7 @@ class openai_llm(LLMBackend):
     OpenAI LLM backend configuration.
     Stores the API key needed to communicate with OpenAI services.
     """
-    def __init__(self, api_key: str, model: str = "gpt-5.4"):
+    def __init__(self, api_key: str, model: str):
         """
         Initialize OpenAI backend.
         

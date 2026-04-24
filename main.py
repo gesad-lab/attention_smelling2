@@ -16,7 +16,7 @@ from ExperimentsUtil import (
     LONG_LIST_KEY,
     MULTI_ABSTRACTION_KEY
 )
-from llm_backends import LLMBackend, llm_local, openai_llm
+from llm_backends import LLMBackend, llm_local, openai_llm, gemini_llm
 from Experiments import run_exp1, run_exp2, run_exp3, run_exp4, check_nan_values
 
 import sys
@@ -82,23 +82,27 @@ def main():
     parser = argparse.ArgumentParser(
         description="Executar experimentos de detecção de Code Smells."
     )
+
     parser.add_argument(
         '--config',
         type=str,
         default='configs/config.yaml',
         help='Caminho para o arquivo de configuração YAML.'
     )
+
     parser.add_argument(
         '--seed',
         type=int,
         help='Sobrescrever o seed aleatório definido no config.'
     )
+
     parser.add_argument(
         '--run_id',
         type=str,
         required=False,
         help='Identificador único da execução'
     )
+
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -122,7 +126,7 @@ def main():
             llm_backend = llm_local(lm_url, model)
             logging.info(f"Using LOCAL LLM at {lm_url} | model={model}")
 
-        elif llm_type == "openai":
+        elif llm_type == "openai":    
             model = llm_cfg.get("model", "gpt-5.2")
             api_key = os.getenv("AS_OPENAI_API_TOKEN")
             if not api_key:
@@ -130,8 +134,17 @@ def main():
             llm_backend = openai_llm(api_key, model=model)
             logging.info(f"Using OPENAI LLM | model={model}")
 
+        elif llm_type == "gemini":
+            model = llm_cfg.get("model", "gemini-1.5-pro")
+            api_key = os.getenv("AS_GEMINI_API_TOKEN")
+            if not api_key:
+                raise RuntimeError("AS_GEMINI_API_TOKEN not set")
+            llm_backend = gemini_llm(api_key, model=model)
+            logging.info(f"Using GEMINI LLM | model={model}")
+
         else:
             raise ValueError(f"Invalid llm.backend: {llm_type}")
+        
     else:
         # In smoke mode, default to OpenAI mock
         llm_backend = openai_llm("")
@@ -184,7 +197,9 @@ def main():
     print("\n" + "#" * 60)
     print("🔧 STEP 2: INITIALIZING DATA STRUCTURES")
     print("#" * 60)
+    
     logging.info("\n>>> STEP 2: INICIALIZACAO DAS ESTRUTURAS")
+    
     experiments_data_map, results_data_map = initialize_experiments_maps(
         ground_truth_data
     )
@@ -201,11 +216,14 @@ def main():
     print("\n" + "#" * 60)
     print("🚀 STEP 3: RUNNING EXPERIMENTS")
     print("#" * 60)
+    
     logging.info("\n>>> STEP 3: EXECUCAO DOS EXPERIMENTOS")
+    
     if not is_mock:
         run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend)
         run_exp2(experiments_data_map, results_data_map, targets_map, llm_backend)
         run_exp3(experiments_data_map, results_data_map, targets_map, llm_backend)
+    
     else:
         run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
         run_exp2(experiments_data_map, results_data_map, targets_map, llm_backend, use_mock=True)
