@@ -27,32 +27,62 @@ class llm_local(LLMBackend):
         return "local"
     
     def call(
-    self,
-    user_msg: str,
-    context: Optional[str] = None,
-    endpoint: str = "/v1/responses",
-    timeout: int = 120,
-    **kwargs
+        self,
+        user_msg: str,
+        context: Optional[str] = None,
+        endpoint: str = "/v1/responses",
+        timeout: int = 120,
+        **kwargs
     ) -> Dict[str, Any]:
 
         full_url = self.url.rstrip("/") + endpoint
 
-        # LM Studio espera texto plano
+        # 🔹 1. Mantém estrutura igual API
+        input_messages = []
+
+        if context:
+            input_messages.append({
+                "role": "system",
+                "content": context.strip()
+            })
+
+        input_messages.append({
+            "role": "user",
+            "content": user_msg.strip()
+        })
+
+        # 🔹 2. Serializa (prompt real enviado pro modelo)
         prompt = ""
         if context:
             prompt += f"{context.strip()}\n\n"
         prompt += user_msg.strip()
 
+        # 🔹 3. Payload
         payload = {
             "model": self.model,
-            "input": prompt,   # 🔴 STRING, não lista
+            "input": prompt,
         }
 
         payload.update(kwargs)
+
         try:
             response = requests.post(full_url, json=payload, timeout=timeout)
             response.raise_for_status()
-            return response.json()
+
+            response_json = response.json()
+
+            # 🔥 4. DEBUG (igual API + melhorado)
+            response_json["_debug_prompt"] = input_messages
+            response_json["_debug_serialized"] = prompt
+            response_json["_debug_payload"] = payload
+
+            return response_json
+
         except requests.exceptions.RequestException as e:
             print(f"[ERROR] Failed to call local LLM at {full_url}: {e}")
-            return {"error": str(e)}
+            return {
+                "error": str(e),
+                "_debug_prompt": input_messages,
+                "_debug_serialized": prompt,
+                "_debug_payload": payload
+            }

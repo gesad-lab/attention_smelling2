@@ -50,8 +50,8 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
         (df_methods.is_ma == 0)
     ].copy()
     
-    cm_pos = df_methods[df_methods.is_cm == 1].head(5)
-    cm_neg = clean_neg_pool.iloc[:10].head(5)
+    cm_pos = df_methods[df_methods.is_cm == 1]
+    cm_neg = clean_neg_pool.iloc[:10]
 
     cm_df = pd.concat([cm_pos, cm_neg], ignore_index=True)
 
@@ -68,13 +68,13 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
     # ==========================================================
     # LONG PARAMETER LIST (13 + 9) — negativos distintos
     # ==========================================================
-    lp_pos = df_methods[df_methods.is_lp == 1].head(5)
+    lp_pos = df_methods[df_methods.is_lp == 1]
 
     lp_neg_pool = clean_neg_pool[
         ~clean_neg_pool.sample_id.isin(cm_neg.sample_id)
     ]
 
-    lp_neg = lp_neg_pool.iloc[:9].head(5)
+    lp_neg = lp_neg_pool.iloc[:9]
 
     lp_df = pd.concat([lp_pos, lp_neg], ignore_index=True)
 
@@ -91,8 +91,8 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
     # ==========================================================
     # MULTI ABSTRACTION (387 + 258)
     # ==========================================================
-    ma_pos = df_classes[df_classes.is_ma == 1].head(5)
-    ma_neg = df_classes[df_classes.is_ma == 0].iloc[:258].head(5)
+    ma_pos = df_classes[df_classes.is_ma == 1].head(77)
+    ma_neg = df_classes[df_classes.is_ma == 0].head(52)
 
     ma_df = pd.concat([ma_pos, ma_neg], ignore_index=True)
 
@@ -109,10 +109,10 @@ def prepare_data(csv_path, smoke: bool = False, smoke_size: int = 5):
     # ==============================
     # SANIDADE FINAL
     # ==============================
-    #assert set(cm_neg.sample_id).isdisjoint(lp_neg.sample_id)
-    #assert cm_df.shape[0] == 25
-    #assert lp_df.shape[0] == 22
-    #assert ma_df.shape[0] == 644
+    assert set(cm_neg.sample_id).isdisjoint(lp_neg.sample_id)
+    assert cm_df.shape[0] == 25
+    assert lp_df.shape[0] == 22
+    assert ma_df.shape[0] == 129
 
     print("--- Preparação de Dados Concluída ---")
 
