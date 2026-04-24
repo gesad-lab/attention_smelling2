@@ -216,16 +216,36 @@ def initialize_experiments_maps(ground_truth_data):
 
 # --- Geração de Contexto ---
 
-def gen_exp1_context():
+def gen_exp1_context(code_smell_name):
     """Generates a prompt for the EXP1."""
-    return """The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
-   * Long Method
-   * Multifaceted Abstraction
-   * Long Parameter List
-   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
-   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
-   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
-   """
+    code_smell_definition = CODE_SMELL_DEFINITIONS[code_smell_name]
+    code_smell_level = "method"
+    if code_smell_name == MULTI_ABSTRACTION_KEY:
+        code_smell_level = "class"
+    return f"""
+    You are an expert Java software engineer specializing in code smells, particularly the '{code_smell_name}' code smell.
+    When provided with a Java {code_smell_level}, your task is to analyze it to determine if it exhibits the '{code_smell_name}' code smell.
+
+    **Instructions:**
+    1. **Classification**: Determine if the {code_smell_level} is a case of '{code_smell_name}'. Use `"True"` if it is, otherwise `"False"`.
+    2. Classify the {code_smell_level} as '{code_smell_name}' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The {code_smell_level}'s body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {{
+      "classification": "True"
+    }}
+    ```
+    or
+    ```json
+    {{
+      "classification": "False"
+    }}
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    """
 
 
 def gen_exp2_context(code_smell_name):
@@ -319,7 +339,7 @@ def gen_exp4_context(code_smell_name):
 def gen_context(exp: str, code_smell_name):
     """Generates a prompt for the given research question."""
     if exp == "EXP1":
-        return gen_exp1_context()
+        return gen_exp1_context(code_smell_name)
     if exp == "EXP2":
         return gen_exp2_context(code_smell_name)
     if exp == "EXP3":

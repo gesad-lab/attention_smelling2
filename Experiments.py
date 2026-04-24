@@ -18,32 +18,19 @@ def run_exp1(experiments_data_map, results_data_map, targets_map, llm_backend: L
 
     def execute_exp1_pipeline():
         logging.info("[EXP1] Preparacao dos dados")
+        # 1. Update cols (removing metrics)
         removing_metric_cols(exp1_map, "EXP1")
 
         logging.info("[EXP1] Execucao do modelo LLM")
+        # 2. Process LLM Data
         process_llm_classification(
             "EXP1",
             llm_backend,
             exp1_map,
-            llm_response_as_json=False,
             use_mock=use_mock,
             checkpoint_dir="exp1_data",
             checkpoint_interval=1
         )
-
-        logging.info("[EXP1] Pos-processamento das saidas")
-        for _, df in exp1_map.items():
-            if 'raw_llm_response' not in df.columns:
-                df['raw_llm_response'] = df['llm_classification']
-
-        for code_smell_name, df in exp1_map.items():
-            if df["llm_classification"].dtype == 'object':
-                formatted_name = code_smell_name.replace("_", " ").title()
-                df["llm_classification"] = (
-                    df["llm_classification"]
-                    .str.contains(formatted_name, case=False, na=False)
-                    .astype(bool)
-                )
 
     if use_mock:
         execute_exp1_pipeline()
