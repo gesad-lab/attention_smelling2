@@ -6,7 +6,7 @@ import re
 import json
 from functools import lru_cache, wraps
 from typing import Any, Dict, List, Optional, Union
-from llm_backends import LLMBackend, openai_llm, llm_local
+from llm_backends import LLMBackend, gemini_llm, openai_llm, llm_local
 
 
 # Some utility keys and functions
@@ -249,6 +249,16 @@ def call_llm(user_msg: str, llm_backend: LLMBackend, context: Optional[str] = No
 
     elif isinstance(llm_backend, llm_local):
         return llm_backend.call(user_msg, context=context)
+    
+    elif isinstance(llm_backend, gemini_llm):
+        return llm_backend.call(
+            user_msg,
+            context=context,
+            temperature=temperature,
+            top_p=top_p,
+            response_as_json=response_as_json,
+            max_output_tokens=max_output_tokens
+        )
 
     else:
         raise ValueError(f"Unknown LLM backend type: {type(llm_backend)}")

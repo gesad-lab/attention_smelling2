@@ -14,7 +14,7 @@ data:
 # Configurações do Modelo (LLM) - 
 llm:
   backend: gemini
-  model: gemini-3-flash
+  model: gemini-3.1-pro-preview
   max_output_tokens: 4096
 
 # Hiperparâmetros para o Experimento 4 (Tuning)
