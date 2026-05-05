@@ -1,3 +1,5 @@
+import time
+
 from UtilitaryFunctions import (
     LONG_METHOD_KEY, MULTI_ABSTRACTION_KEY, LONG_LIST_KEY,
     call_llm, retry_until_true, save_dfs_map_as_csv
@@ -632,9 +634,15 @@ def process_llm_classification(
                 df.at[index, 'llm_error_type'] = None
                 
             except Exception as e:
+                error_msg = str(e)
+
+                if "429" in error_msg or "503" in error_msg:
+                    print("⚠ Rate limit / server error → retrying after delay...")
+                    time.sleep(10)  # espera maior para recuperação
+                    continue  # tenta o MESMO registro de novo
+
                 # Graceful error handling - log and continue instead of crashing
                 error_type = type(e).__name__
-                error_msg = str(e)
                 
                 print(f"❌ ERROR: {error_type}")
                 print(f"   Message: {error_msg[:200]}...")  # Truncate long messages
@@ -651,6 +659,8 @@ def process_llm_classification(
                 
                 failed_records += 1
                 # Continue to next record instead of crashing
+
+            time.sleep(4.2)  # Small delay to avoid hitting rate limits, adjust as needed
             
             # Incremental checkpoint: save progress to disk
             records_since_checkpoint += 1
