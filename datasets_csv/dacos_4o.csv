@@ -1,0 +1,2939 @@
+code_smell,codigo,rotulo,classificacao_exp1,classificacao_exp2,classificacao_exp3
+Long Method,"@Override public void run(){
+  if (isSchedule) {
+    if (runner == null) {
+      if (!state.compareAndSet(NEW,RUNNING))       return;
+      runner=Thread.currentThread();
+      if (mTimeoutListener != null) {
+        Log.w(""ThreadUtils"",""Scheduled task doesn't support timeout."");
+      }
+    }
+ else {
+      if (state.get() != RUNNING)       return;
+    }
+  }
+ else {
+    if (!state.compareAndSet(NEW,RUNNING))     return;
+    runner=Thread.currentThread();
+    if (mTimeoutListener != null) {
+      mTimer=new Timer();
+      mTimer.schedule(new TimerTask(){
+        @Override public void run(){
+          if (!isDone() && mTimeoutListener != null) {
+            timeout();
+            mTimeoutListener.onTimeout();
+            onDone();
+          }
+        }
+      }
+,mTimeoutMillis);
+    }
+  }
+  try {
+    final T result=doInBackground();
+    if (isSchedule) {
+      if (state.get() != RUNNING)       return;
+      getDeliver().execute(new Runnable(){
+        @Override public void run(){
+          onSuccess(result);
+        }
+      }
+);
+    }
+ else {
+      if (!state.compareAndSet(RUNNING,COMPLETING))       return;
+      getDeliver().execute(new Runnable(){
+        @Override public void run(){
+          onSuccess(result);
+          onDone();
+        }
+      }
+);
+    }
+  }
+ catch (  InterruptedException ignore) {
+    state.compareAndSet(CANCELLED,INTERRUPTED);
+  }
+catch (  final Throwable throwable) {
+    if (!state.compareAndSet(RUNNING,EXCEPTIONAL))     return;
+    getDeliver().execute(new Runnable(){
+      @Override public void run(){
+        onFail(throwable);
+        onDone();
+      }
+    }
+);
+  }
+}
+@Override public void run(){
+  if (!isDone() && mTimeoutListener != null) {
+    timeout();
+    mTimeoutListener.onTimeout();
+    onDone();
+  }
+}
+@Override public void run(){
+  onSuccess(result);
+}
+@Override public void run(){
+  onSuccess(result);
+  onDone();
+}
+@Override public void run(){
+  onFail(throwable);
+  onDone();
+}
+@Override public void run(){
+  onCancel();
+  onDone();
+}",1,1,1,0
+Long Method,"/** 
+ * Return type of network. <p>Must hold  {@code <uses-permission android:name=""android.permission.ACCESS_NETWORK_STATE"" />}</p>
+ * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>
+ */
+@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){
+  if (isEthernet()) {
+    return NetworkType.NETWORK_ETHERNET;
+  }
+  NetworkInfo info=getActiveNetworkInfo();
+  if (info != null && info.isAvailable()) {
+    if (info.getType() == ConnectivityManager.TYPE_WIFI) {
+      return NetworkType.NETWORK_WIFI;
+    }
+ else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {
+switch (info.getSubtype()) {
+case TelephonyManager.NETWORK_TYPE_GSM:
+case TelephonyManager.NETWORK_TYPE_GPRS:
+case TelephonyManager.NETWORK_TYPE_CDMA:
+case TelephonyManager.NETWORK_TYPE_EDGE:
+case TelephonyManager.NETWORK_TYPE_1xRTT:
+case TelephonyManager.NETWORK_TYPE_IDEN:
+        return NetworkType.NETWORK_2G;
+case TelephonyManager.NETWORK_TYPE_TD_SCDMA:
+case TelephonyManager.NETWORK_TYPE_EVDO_A:
+case TelephonyManager.NETWORK_TYPE_UMTS:
+case TelephonyManager.NETWORK_TYPE_EVDO_0:
+case TelephonyManager.NETWORK_TYPE_HSDPA:
+case TelephonyManager.NETWORK_TYPE_HSUPA:
+case TelephonyManager.NETWORK_TYPE_HSPA:
+case TelephonyManager.NETWORK_TYPE_EVDO_B:
+case TelephonyManager.NETWORK_TYPE_EHRPD:
+case TelephonyManager.NETWORK_TYPE_HSPAP:
+      return NetworkType.NETWORK_3G;
+case TelephonyManager.NETWORK_TYPE_IWLAN:
+case TelephonyManager.NETWORK_TYPE_LTE:
+    return NetworkType.NETWORK_4G;
+case TelephonyManager.NETWORK_TYPE_NR:
+  return NetworkType.NETWORK_5G;
+default :
+String subtypeName=info.getSubtypeName();
+if (subtypeName.equalsIgnoreCase(""TD-SCDMA"") || subtypeName.equalsIgnoreCase(""WCDMA"") || subtypeName.equalsIgnoreCase(""CDMA2000"")) {
+return NetworkType.NETWORK_3G;
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+return NetworkType.NETWORK_NO;
+}",1,1,1,1
+Long Method,"@SuppressLint(""HardwareIds"") @RequiresPermission(READ_PHONE_STATE) public static String getImeiOrMeid(boolean isImei){
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+    return """";
+  }
+  TelephonyManager tm=getTelephonyManager();
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    if (isImei) {
+      return getMinOne(tm.getImei(0),tm.getImei(1));
+    }
+ else {
+      return getMinOne(tm.getMeid(0),tm.getMeid(1));
+    }
+  }
+ else   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+    String ids=getSystemPropertyByReflect(isImei ? ""ril.gsm.imei"" : ""ril.cdma.meid"");
+    if (!TextUtils.isEmpty(ids)) {
+      String[] idArr=ids.split("","");
+      if (idArr.length == 2) {
+        return getMinOne(idArr[0],idArr[1]);
+      }
+ else {
+        return idArr[0];
+      }
+    }
+    String id0=tm.getDeviceId();
+    String id1="""";
+    try {
+      Method method=tm.getClass().getMethod(""getDeviceId"",int.class);
+      id1=(String)method.invoke(tm,isImei ? TelephonyManager.PHONE_TYPE_GSM : TelephonyManager.PHONE_TYPE_CDMA);
+    }
+ catch (    NoSuchMethodException e) {
+      e.printStackTrace();
+    }
+catch (    IllegalAccessException e) {
+      e.printStackTrace();
+    }
+catch (    InvocationTargetException e) {
+      e.printStackTrace();
+    }
+    if (isImei) {
+      if (id0 != null && id0.length() < 15) {
+        id0="""";
+      }
+      if (id1 != null && id1.length() < 15) {
+        id1="""";
+      }
+    }
+ else {
+      if (id0 != null && id0.length() == 14) {
+        id0="""";
+      }
+      if (id1 != null && id1.length() == 14) {
+        id1="""";
+      }
+    }
+    return getMinOne(id0,id1);
+  }
+ else {
+    String deviceId=tm.getDeviceId();
+    if (isImei) {
+      if (deviceId != null && deviceId.length() >= 15) {
+        return deviceId;
+      }
+    }
+ else {
+      if (deviceId != null && deviceId.length() == 14) {
+        return deviceId;
+      }
+    }
+  }
+  return """";
+}",1,1,1,1
+Long Method,"private static String getCharsetFromMediaType(String mediaType){
+  mediaType=mediaType.toLowerCase().replace("" "","""");
+  int index=mediaType.indexOf(""charset="");
+  if (index == -1)   return ""utf-8"";
+  int st=index + 8;
+  int end=mediaType.length();
+  if (st >= end) {
+    throw new IllegalArgumentException(""MediaType is not correct: \"""" + mediaType + ""\"""");
+  }
+  for (int i=st; i < end; i++) {
+    char c=mediaType.charAt(i);
+    if (c >= 'A' && c <= 'Z')     continue;
+    if (c >= 'a' && c <= 'z')     continue;
+    if (c >= '0' && c <= '9')     continue;
+    if (c == '-' && i != 0)     continue;
+    if (c == '+' && i != 0)     continue;
+    if (c == ':' && i != 0)     continue;
+    if (c == '_' && i != 0)     continue;
+    if (c == '.' && i != 0)     continue;
+    end=i;
+    break;
+  }
+  String charset=mediaType.substring(st,end);
+  return checkCharset(charset);
+}",0,1,0,1
+Long Method,"private void updateCharCharSequence(){
+  if (mText.length() == 0)   return;
+  int start=mBuilder.length();
+  if (start == 0 && lineHeight != -1) {
+    mBuilder.append(Character.toString((char)2)).append(""\n"").setSpan(new AbsoluteSizeSpan(0),0,2,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    start=2;
+  }
+  mBuilder.append(mText);
+  int end=mBuilder.length();
+  if (verticalAlign != -1) {
+    mBuilder.setSpan(new VerticalAlignSpan(verticalAlign),start,end,flag);
+  }
+  if (foregroundColor != COLOR_DEFAULT) {
+    mBuilder.setSpan(new ForegroundColorSpan(foregroundColor),start,end,flag);
+  }
+  if (backgroundColor != COLOR_DEFAULT) {
+    mBuilder.setSpan(new BackgroundColorSpan(backgroundColor),start,end,flag);
+  }
+  if (first != -1) {
+    mBuilder.setSpan(new LeadingMarginSpan.Standard(first,rest),start,end,flag);
+  }
+  if (quoteColor != COLOR_DEFAULT) {
+    mBuilder.setSpan(new CustomQuoteSpan(quoteColor,stripeWidth,quoteGapWidth),start,end,flag);
+  }
+  if (bulletColor != COLOR_DEFAULT) {
+    mBuilder.setSpan(new CustomBulletSpan(bulletColor,bulletRadius,bulletGapWidth),start,end,flag);
+  }
+  if (fontSize != -1) {
+    mBuilder.setSpan(new AbsoluteSizeSpan(fontSize,false),start,end,flag);
+  }
+  if (proportion != -1) {
+    mBuilder.setSpan(new RelativeSizeSpan(proportion),start,end,flag);
+  }
+  if (xProportion != -1) {
+    mBuilder.setSpan(new ScaleXSpan(xProportion),start,end,flag);
+  }
+  if (lineHeight != -1) {
+    mBuilder.setSpan(new CustomLineHeightSpan(lineHeight,alignLine),start,end,flag);
+  }
+  if (isStrikethrough) {
+    mBuilder.setSpan(new StrikethroughSpan(),start,end,flag);
+  }
+  if (isUnderline) {
+    mBuilder.setSpan(new UnderlineSpan(),start,end,flag);
+  }
+  if (isSuperscript) {
+    mBuilder.setSpan(new SuperscriptSpan(),start,end,flag);
+  }
+  if (isSubscript) {
+    mBuilder.setSpan(new SubscriptSpan(),start,end,flag);
+  }
+  if (isBold) {
+    mBuilder.setSpan(new StyleSpan(Typeface.BOLD),start,end,flag);
+  }
+  if (isItalic) {
+    mBuilder.setSpan(new StyleSpan(Typeface.ITALIC),start,end,flag);
+  }
+  if (isBoldItalic) {
+    mBuilder.setSpan(new StyleSpan(Typeface.BOLD_ITALIC),start,end,flag);
+  }
+  if (fontFamily != null) {
+    mBuilder.setSpan(new TypefaceSpan(fontFamily),start,end,flag);
+  }
+  if (typeface != null) {
+    mBuilder.setSpan(new CustomTypefaceSpan(typeface),start,end,flag);
+  }
+  if (alignment != null) {
+    mBuilder.setSpan(new AlignmentSpan.Standard(alignment),start,end,flag);
+  }
+  if (clickSpan != null) {
+    mBuilder.setSpan(clickSpan,start,end,flag);
+  }
+  if (url != null) {
+    mBuilder.setSpan(new URLSpan(url),start,end,flag);
+  }
+  if (blurRadius != -1) {
+    mBuilder.setSpan(new MaskFilterSpan(new BlurMaskFilter(blurRadius,style)),start,end,flag);
+  }
+  if (shader != null) {
+    mBuilder.setSpan(new ShaderSpan(shader),start,end,flag);
+  }
+  if (shadowRadius != -1) {
+    mBuilder.setSpan(new ShadowSpan(shadowRadius,shadowDx,shadowDy,shadowColor),start,end,flag);
+  }
+  if (spans != null) {
+    for (    Object span : spans) {
+      mBuilder.setSpan(span,start,end,flag);
+    }
+  }
+}",1,1,1,1
+Long Method,"/** 
+ * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.
+ * @param array   The array.
+ * @param closure the closure to perform, may be null
+ */
+public static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){
+  if (array == null || closure == null)   return;
+  if (array instanceof Object[]) {
+    Object[] objects=(Object[])array;
+    for (int i=0, length=objects.length; i < length; i++) {
+      Object ele=objects[i];
+      closure.execute(i,(E)ele);
+    }
+  }
+ else   if (array instanceof boolean[]) {
+    boolean[] booleans=(boolean[])array;
+    for (int i=0, length=booleans.length; i < length; i++) {
+      boolean ele=booleans[i];
+      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));
+    }
+  }
+ else   if (array instanceof byte[]) {
+    byte[] bytes=(byte[])array;
+    for (int i=0, length=bytes.length; i < length; i++) {
+      byte ele=bytes[i];
+      closure.execute(i,(E)Byte.valueOf(ele));
+    }
+  }
+ else   if (array instanceof char[]) {
+    char[] chars=(char[])array;
+    for (int i=0, length=chars.length; i < length; i++) {
+      char ele=chars[i];
+      closure.execute(i,(E)Character.valueOf(ele));
+    }
+  }
+ else   if (array instanceof short[]) {
+    short[] shorts=(short[])array;
+    for (int i=0, length=shorts.length; i < length; i++) {
+      short ele=shorts[i];
+      closure.execute(i,(E)Short.valueOf(ele));
+    }
+  }
+ else   if (array instanceof int[]) {
+    int[] ints=(int[])array;
+    for (int i=0, length=ints.length; i < length; i++) {
+      int ele=ints[i];
+      closure.execute(i,(E)Integer.valueOf(ele));
+    }
+  }
+ else   if (array instanceof long[]) {
+    long[] longs=(long[])array;
+    for (int i=0, length=longs.length; i < length; i++) {
+      long ele=longs[i];
+      closure.execute(i,(E)Long.valueOf(ele));
+    }
+  }
+ else   if (array instanceof float[]) {
+    float[] floats=(float[])array;
+    for (int i=0, length=floats.length; i < length; i++) {
+      float ele=floats[i];
+      closure.execute(i,(E)Float.valueOf(ele));
+    }
+  }
+ else   if (array instanceof double[]) {
+    double[] doubles=(double[])array;
+    for (int i=0, length=doubles.length; i < length; i++) {
+      double ele=doubles[i];
+      closure.execute(i,(E)Double.valueOf(ele));
+    }
+  }
+ else {
+    throw new IllegalArgumentException(""Not an array: "" + array.getClass());
+  }
+}",1,1,1,1
+Long Method,"public static String[] getPermissions(@PermissionGroup final String permission){
+  if (permission == null)   return new String[0];
+switch (permission) {
+case CALENDAR:
+    return GROUP_CALENDAR;
+case CAMERA:
+  return GROUP_CAMERA;
+case CONTACTS:
+return GROUP_CONTACTS;
+case LOCATION:
+return GROUP_LOCATION;
+case MICROPHONE:
+return GROUP_MICROPHONE;
+case PHONE:
+if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+return GROUP_PHONE_BELOW_O;
+}
+ else {
+return GROUP_PHONE;
+}
+case SENSORS:
+return GROUP_SENSORS;
+case SMS:
+return GROUP_SMS;
+case STORAGE:
+return GROUP_STORAGE;
+case ACTIVITY_RECOGNITION:
+return GROUP_ACTIVITY_RECOGNITION;
+}
+return new String[]{permission};
+}",0,1,0,1
+Long Method,"/** 
+ * Return the string of array.
+ * @param array The array.
+ * @return the string of array
+ */
+@NonNull public static String toString(@Nullable Object array){
+  if (array == null)   return ""null"";
+  if (array instanceof Object[]) {
+    return Arrays.deepToString((Object[])array);
+  }
+ else   if (array instanceof boolean[]) {
+    return Arrays.toString((boolean[])array);
+  }
+ else   if (array instanceof byte[]) {
+    return Arrays.toString((byte[])array);
+  }
+ else   if (array instanceof char[]) {
+    return Arrays.toString((char[])array);
+  }
+ else   if (array instanceof double[]) {
+    return Arrays.toString((double[])array);
+  }
+ else   if (array instanceof float[]) {
+    return Arrays.toString((float[])array);
+  }
+ else   if (array instanceof int[]) {
+    return Arrays.toString((int[])array);
+  }
+ else   if (array instanceof long[]) {
+    return Arrays.toString((long[])array);
+  }
+ else   if (array instanceof short[]) {
+    return Arrays.toString((short[])array);
+  }
+  throw new IllegalArgumentException(""Array has incompatible type: "" + array.getClass());
+}",0,1,0,1
+Long Method,"private static String intent2String(Intent intent){
+  StringBuilder sb=new StringBuilder(128);
+  sb.append(""Intent { "");
+  boolean first=true;
+  String mAction=intent.getAction();
+  if (mAction != null) {
+    sb.append(""act="").append(mAction);
+    first=false;
+  }
+  Set<String> mCategories=intent.getCategories();
+  if (mCategories != null) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""cat=["");
+    boolean firstCategory=true;
+    for (    String c : mCategories) {
+      if (!firstCategory) {
+        sb.append(',');
+      }
+      sb.append(c);
+      firstCategory=false;
+    }
+    sb.append(""]"");
+  }
+  Uri mData=intent.getData();
+  if (mData != null) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""dat="").append(mData);
+  }
+  String mType=intent.getType();
+  if (mType != null) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""typ="").append(mType);
+  }
+  int mFlags=intent.getFlags();
+  if (mFlags != 0) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""flg=0x"").append(Integer.toHexString(mFlags));
+  }
+  String mPackage=intent.getPackage();
+  if (mPackage != null) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""pkg="").append(mPackage);
+  }
+  ComponentName mComponent=intent.getComponent();
+  if (mComponent != null) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""cmp="").append(mComponent.flattenToShortString());
+  }
+  Rect mSourceBounds=intent.getSourceBounds();
+  if (mSourceBounds != null) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""bnds="").append(mSourceBounds.toShortString());
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    ClipData mClipData=intent.getClipData();
+    if (mClipData != null) {
+      if (!first) {
+        sb.append(' ');
+      }
+      first=false;
+      clipData2String(mClipData,sb);
+    }
+  }
+  Bundle mExtras=intent.getExtras();
+  if (mExtras != null) {
+    if (!first) {
+      sb.append(' ');
+    }
+    first=false;
+    sb.append(""extras={"");
+    sb.append(bundle2String(mExtras));
+    sb.append('}');
+  }
+  if (Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.ICE_CREAM_SANDWICH_MR1) {
+    Intent mSelector=intent.getSelector();
+    if (mSelector != null) {
+      if (!first) {
+        sb.append(' ');
+      }
+      first=false;
+      sb.append(""sel={"");
+      sb.append(mSelector == intent ? ""(this Intent)"" : intent2String(mSelector));
+      sb.append(""}"");
+    }
+  }
+  sb.append("" }"");
+  return sb.toString();
+}",1,1,1,1
+Long Method,"/** 
+ * Return the sim operator using mnc.
+ * @return the sim operator
+ */
+public static String getSimOperatorByMnc(){
+  TelephonyManager tm=getTelephonyManager();
+  String operator=tm.getSimOperator();
+  if (operator == null)   return """";
+switch (operator) {
+case ""46000"":
+case ""46002"":
+case ""46007"":
+case ""46020"":
+    return ""中国移动"";
+case ""46001"":
+case ""46006"":
+case ""46009"":
+  return ""中国联通"";
+case ""46003"":
+case ""46005"":
+case ""46011"":
+return ""中国电信"";
+default :
+return operator;
+}
+}",0,1,0,1
+Long Method,"@Override public boolean dispatchTouchEvent(MotionEvent event){
+  int x=(int)event.getRawX();
+  int y=(int)event.getRawY();
+switch (event.getAction()) {
+case MotionEvent.ACTION_DOWN:
+    if (isTouching) {
+      return false;
+    }
+  isTouching=true;
+close(this);
+mDownX=x;
+mDownY=y;
+mLastX=x;
+mLastY=y;
+mState=STATE_DOWN;
+slideDirection=SLIDE_INIT;
+super.dispatchTouchEvent(event);
+break;
+case MotionEvent.ACTION_MOVE:
+if (mState == STATE_DOWN && Math.abs(x - mDownX) < MIN_DISTANCE_MOVE && Math.abs(y - mDownY) < MIN_DISTANCE_MOVE) {
+break;
+}
+if (slideDirection == SLIDE_INIT) {
+if (Math.abs(x - mDownX) > Math.abs(y - mDownY)) {
+slideDirection=SLIDE_HORIZONTAL;
+cancelChildViewTouch();
+requestDisallowInterceptTouchEvent(true);
+}
+ else {
+slideDirection=SLIDE_VERTICAL;
+}
+}
+if (slideDirection == SLIDE_VERTICAL) {
+return super.dispatchTouchEvent(event);
+}
+scrollTo(Math.max(Math.min(getScrollX() - x + mLastX,mMenusWidth),0),0);
+float percent=getScrollX() / (float)mMenusWidth;
+updateLeftMarginByPercent(percent);
+mLastX=x;
+mLastY=y;
+mState=STATE_MOVE;
+break;
+case MotionEvent.ACTION_UP:
+case MotionEvent.ACTION_CANCEL:
+try {
+if (event.getAction() == MotionEvent.ACTION_UP) {
+if (mState == STATE_DOWN) {
+if (isOpen()) {
+if (isTouchPointInView(mContentView,x,y)) {
+close(true);
+final long now=SystemClock.elapsedRealtime();
+final MotionEvent cancelEvent=MotionEvent.obtain(now,now,MotionEvent.ACTION_CANCEL,0.0f,0.0f,0);
+super.dispatchTouchEvent(cancelEvent);
+return true;
+}
+}
+super.dispatchTouchEvent(event);
+close(true);
+return true;
+}
+}
+ else {
+super.dispatchTouchEvent(event);
+}
+if (swipeMenuOpened != null && swipeMenuOpened.get() == this) {
+if (getScrollX() < mMenusWidth - THRESHOLD_DISTANCE) {
+close(true);
+}
+ else {
+open(true);
+}
+}
+ else {
+if (getScrollX() > THRESHOLD_DISTANCE) {
+open(true);
+}
+ else {
+close(true);
+}
+}
+}
+  finally {
+isTouching=false;
+mState=STATE_STOP;
+}
+break;
+default :
+break;
+}
+return true;
+}",1,1,1,1
+Long Method,"/** 
+ * Return the rom's information.
+ * @return the rom's information
+ */
+public static RomInfo getRomInfo(){
+  if (bean != null)   return bean;
+  bean=new RomInfo();
+  final String brand=getBrand();
+  final String manufacturer=getManufacturer();
+  if (isRightRom(brand,manufacturer,ROM_HUAWEI)) {
+    bean.name=ROM_HUAWEI[0];
+    String version=getRomVersion(VERSION_PROPERTY_HUAWEI);
+    String[] temp=version.split(""_"");
+    if (temp.length > 1) {
+      bean.version=temp[1];
+    }
+ else {
+      bean.version=version;
+    }
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_VIVO)) {
+    bean.name=ROM_VIVO[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_VIVO);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_XIAOMI)) {
+    bean.name=ROM_XIAOMI[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_XIAOMI);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_OPPO)) {
+    bean.name=ROM_OPPO[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_OPPO);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_LEECO)) {
+    bean.name=ROM_LEECO[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_LEECO);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_360)) {
+    bean.name=ROM_360[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_360);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_ZTE)) {
+    bean.name=ROM_ZTE[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_ZTE);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_ONEPLUS)) {
+    bean.name=ROM_ONEPLUS[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_ONEPLUS);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_NUBIA)) {
+    bean.name=ROM_NUBIA[0];
+    bean.version=getRomVersion(VERSION_PROPERTY_NUBIA);
+    return bean;
+  }
+  if (isRightRom(brand,manufacturer,ROM_COOLPAD)) {
+    bean.name=ROM_COOLPAD[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_LG)) {
+    bean.name=ROM_LG[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_GOOGLE)) {
+    bean.name=ROM_GOOGLE[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_SAMSUNG)) {
+    bean.name=ROM_SAMSUNG[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_MEIZU)) {
+    bean.name=ROM_MEIZU[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_LENOVO)) {
+    bean.name=ROM_LENOVO[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_SMARTISAN)) {
+    bean.name=ROM_SMARTISAN[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_HTC)) {
+    bean.name=ROM_HTC[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_SONY)) {
+    bean.name=ROM_SONY[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_GIONEE)) {
+    bean.name=ROM_GIONEE[0];
+  }
+ else   if (isRightRom(brand,manufacturer,ROM_MOTOROLA)) {
+    bean.name=ROM_MOTOROLA[0];
+  }
+ else {
+    bean.name=manufacturer;
+  }
+  bean.version=getRomVersion("""");
+  return bean;
+}",1,1,1,1
+Long Method,"/** 
+ * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=""android.permission.PACKAGE_USAGE_STATS"" />}</p>
+ * @return the foreground process name
+ */
+public static String getForegroundProcessName(){
+  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);
+  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();
+  if (pInfo != null && pInfo.size() > 0) {
+    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {
+      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+        return aInfo.processName;
+      }
+    }
+  }
+  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
+    PackageManager pm=Utils.getApp().getPackageManager();
+    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    Log.i(""ProcessUtils"",list.toString());
+    if (list.size() <= 0) {
+      Log.i(""ProcessUtils"",""getForegroundProcessName: noun of access to usage information."");
+      return """";
+    }
+    try {
+      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);
+      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Utils.getApp().startActivity(intent);
+      }
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        Log.i(""ProcessUtils"",""getForegroundProcessName: refuse to device usage stats."");
+        return """";
+      }
+      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);
+      List<UsageStats> usageStatsList=null;
+      if (usageStatsManager != null) {
+        long endTime=System.currentTimeMillis();
+        long beginTime=endTime - 86400000 * 7;
+        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);
+      }
+      if (usageStatsList == null || usageStatsList.isEmpty())       return """";
+      UsageStats recentStats=null;
+      for (      UsageStats usageStats : usageStatsList) {
+        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {
+          recentStats=usageStats;
+        }
+      }
+      return recentStats == null ? null : recentStats.getPackageName();
+    }
+ catch (    PackageManager.NameNotFoundException e) {
+      e.printStackTrace();
+    }
+  }
+  return """";
+}",1,1,1,1
+Long Method,"/** 
+ * Return whether object is empty.
+ * @param obj The object.
+ * @return {@code true}: yes<br> {@code false}: no
+ */
+public static boolean isEmpty(final Object obj){
+  if (obj == null) {
+    return true;
+  }
+  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {
+    return true;
+  }
+  if (obj instanceof CharSequence && obj.toString().length() == 0) {
+    return true;
+  }
+  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof Map && ((Map)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+public static boolean isEmpty(final CharSequence obj){
+  return obj == null || obj.toString().length() == 0;
+}
+public static boolean isEmpty(final Collection obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final Map obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SimpleArrayMap obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseBooleanArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseIntArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}",0,1,0,0
+Long Method,"/** 
+ * Uri to file.
+ * @param uri The uri.
+ * @return file
+ */
+private static File uri2FileReal(final Uri uri){
+  Log.d(""UriUtils"",uri.toString());
+  String authority=uri.getAuthority();
+  String scheme=uri.getScheme();
+  String path=uri.getPath();
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && path != null) {
+    String[] externals=new String[]{""/external/"",""/external_path/""};
+    File file=null;
+    for (    String external : externals) {
+      if (path.startsWith(external)) {
+        file=new File(Environment.getExternalStorageDirectory().getAbsolutePath() + path.replace(external,""/""));
+        if (file.exists()) {
+          Log.d(""UriUtils"",uri.toString() + "" -> "" + external);
+          return file;
+        }
+      }
+    }
+    file=null;
+    if (path.startsWith(""/files_path/"")) {
+      file=new File(Utils.getApp().getFilesDir().getAbsolutePath() + path.replace(""/files_path/"",""/""));
+    }
+ else     if (path.startsWith(""/cache_path/"")) {
+      file=new File(Utils.getApp().getCacheDir().getAbsolutePath() + path.replace(""/cache_path/"",""/""));
+    }
+ else     if (path.startsWith(""/external_files_path/"")) {
+      file=new File(Utils.getApp().getExternalFilesDir(null).getAbsolutePath() + path.replace(""/external_files_path/"",""/""));
+    }
+ else     if (path.startsWith(""/external_cache_path/"")) {
+      file=new File(Utils.getApp().getExternalCacheDir().getAbsolutePath() + path.replace(""/external_cache_path/"",""/""));
+    }
+    if (file != null && file.exists()) {
+      Log.d(""UriUtils"",uri.toString() + "" -> "" + path);
+      return file;
+    }
+  }
+  if (ContentResolver.SCHEME_FILE.equals(scheme)) {
+    if (path != null)     return new File(path);
+    Log.d(""UriUtils"",uri.toString() + "" parse failed. -> 0"");
+    return null;
+  }
+ else   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && DocumentsContract.isDocumentUri(Utils.getApp(),uri)) {
+    if (""com.android.externalstorage.documents"".equals(authority)) {
+      final String docId=DocumentsContract.getDocumentId(uri);
+      final String[] split=docId.split("":"");
+      final String type=split[0];
+      if (""primary"".equalsIgnoreCase(type)) {
+        return new File(Environment.getExternalStorageDirectory() + ""/"" + split[1]);
+      }
+ else {
+        StorageManager mStorageManager=(StorageManager)Utils.getApp().getSystemService(Context.STORAGE_SERVICE);
+        try {
+          Class<?> storageVolumeClazz=Class.forName(""android.os.storage.StorageVolume"");
+          Method getVolumeList=mStorageManager.getClass().getMethod(""getVolumeList"");
+          Method getUuid=storageVolumeClazz.getMethod(""getUuid"");
+          Method getState=storageVolumeClazz.getMethod(""getState"");
+          Method getPath=storageVolumeClazz.getMethod(""getPath"");
+          Method isPrimary=storageVolumeClazz.getMethod(""isPrimary"");
+          Method isEmulated=storageVolumeClazz.getMethod(""isEmulated"");
+          Object result=getVolumeList.invoke(mStorageManager);
+          final int length=Array.getLength(result);
+          for (int i=0; i < length; i++) {
+            Object storageVolumeElement=Array.get(result,i);
+            final boolean mounted=Environment.MEDIA_MOUNTED.equals(getState.invoke(storageVolumeElement)) || Environment.MEDIA_MOUNTED_READ_ONLY.equals(getState.invoke(storageVolumeElement));
+            if (!mounted)             continue;
+            if ((Boolean)isPrimary.invoke(storageVolumeElement) && (Boolean)isEmulated.invoke(storageVolumeElement)) {
+              continue;
+            }
+            String uuid=(String)getUuid.invoke(storageVolumeElement);
+            if (uuid != null && uuid.equals(type)) {
+              return new File(getPath.invoke(storageVolumeElement) + ""/"" + split[1]);
+            }
+          }
+        }
+ catch (        Exception ex) {
+          Log.d(""UriUtils"",uri.toString() + "" parse failed. "" + ex.toString()+ "" -> 1_0"");
+        }
+      }
+      Log.d(""UriUtils"",uri.toString() + "" parse failed. -> 1_0"");
+      return null;
+    }
+ else     if (""com.android.providers.downloads.documents"".equals(authority)) {
+      String id=DocumentsContract.getDocumentId(uri);
+      if (TextUtils.isEmpty(id)) {
+        Log.d(""UriUtils"",uri.toString() + "" parse failed(id is null). -> 1_1"");
+        return null;
+      }
+      if (id.startsWith(""raw:"")) {
+        return new File(id.substring(4));
+      }
+ else       if (id.startsWith(""msf:"")) {
+        id=id.split("":"")[1];
+      }
+      long availableId=0;
+      try {
+        availableId=Long.parseLong(id);
+      }
+ catch (      Exception e) {
+        return null;
+      }
+      String[] contentUriPrefixesToTry=new String[]{""content://downloads/public_downloads"",""content://downloads/all_downloads"",""content://downloads/my_downloads""};
+      for (      String contentUriPrefix : contentUriPrefixesToTry) {
+        Uri contentUri=ContentUris.withAppendedId(Uri.parse(contentUriPrefix),availableId);
+        try {
+          File file=getFileFromUri(contentUri,""1_1"");
+          if (file != null) {
+            return file;
+          }
+        }
+ catch (        Exception ignore) {
+        }
+      }
+      Log.d(""UriUtils"",uri.toString() + "" parse failed. -> 1_1"");
+      return null;
+    }
+ else     if (""com.android.providers.media.documents"".equals(authority)) {
+      final String docId=DocumentsContract.getDocumentId(uri);
+      final String[] split=docId.split("":"");
+      final String type=split[0];
+      Uri contentUri;
+      if (""image"".equals(type)) {
+        contentUri=MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+      }
+ else       if (""video"".equals(type)) {
+        contentUri=MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
+      }
+ else       if (""audio"".equals(type)) {
+        contentUri=MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+      }
+ else {
+        Log.d(""UriUtils"",uri.toString() + "" parse failed. -> 1_2"");
+        return null;
+      }
+      final String selection=""_id=?"";
+      final String[] selectionArgs=new String[]{split[1]};
+      return getFileFromUri(contentUri,selection,selectionArgs,""1_2"");
+    }
+ else     if (ContentResolver.SCHEME_CONTENT.equals(scheme)) {
+      return getFileFromUri(uri,""1_3"");
+    }
+ else {
+      Log.d(""UriUtils"",uri.toString() + "" parse failed. -> 1_4"");
+      return null;
+    }
+  }
+ else   if (ContentResolver.SCHEME_CONTENT.equals(scheme)) {
+    return getFileFromUri(uri,""2"");
+  }
+ else {
+    Log.d(""UriUtils"",uri.toString() + "" parse failed. -> 3"");
+    return null;
+  }
+}",1,1,1,1
+Long Method,"/** 
+ * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.
+ */
+private void init(){
+}",0,0,0,0
+Long Method,int updateByPrimaryKey(CmsSubjectCategory record);,0,0,0,0
+Long Method,long countByExample(SmsHomeRecommendProductExample example);,0,0,0,0
+Long Method,"/** 
+ * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.
+ */
+public ChannelConfig setLightColor(int argb){
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    mNotificationChannel.setLightColor(argb);
+  }
+  return this;
+}",0,0,0,0
+Long Method,"public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}",0,0,0,0
+Long Method,"@Test public void upperFirstLetter(){
+  assertEquals(""Blankj"",StringUtils.upperFirstLetter(""blankj""));
+  assertEquals(""Blankj"",StringUtils.upperFirstLetter(""Blankj""));
+  assertEquals(""1Blankj"",StringUtils.upperFirstLetter(""1Blankj""));
+}",0,0,0,0
+Long Method,"int updateByExampleSelective(@Param(""record"") OmsCompanyAddress record,@Param(""example"") OmsCompanyAddressExample example);",0,0,0,0
+Long Method,"/** 
+ * Color-int to color-string.
+ * @param colorInt The color-int.
+ * @return color-string
+ */
+public static String int2ArgbString(@ColorInt final int colorInt){
+  String color=Integer.toHexString(colorInt);
+  while (color.length() < 6) {
+    color=""0"" + color;
+  }
+  while (color.length() < 8) {
+    color=""f"" + color;
+  }
+  return ""#"" + color;
+}",0,0,0,0
+Long Method,"private DebugUtils(){
+  throw new UnsupportedOperationException(""u can't instantiate me..."");
+}
+private DebugUtils(){
+  throw new UnsupportedOperationException(""u can't instantiate me..."");
+}",0,0,0,0
+Long Method,"/** 
+ * Return the top fragment which is shown.
+ * @param fm The manager of fragment.
+ * @return the top fragment which is shown
+ */
+public static Fragment getTopShow(@NonNull final FragmentManager fm){
+  return getTopShowIsInStack(fm,null,false);
+}",0,0,0,0
+Long Parameter List,"@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));
+  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));
+  return true;
+}",1,1,1,1
+Long Parameter List,"public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout l){
+  if (((Spanned)text).getSpanStart(this) == start) {
+    Paint.Style style=p.getStyle();
+    int oldColor=0;
+    oldColor=p.getColor();
+    p.setColor(color);
+    p.setStyle(Paint.Style.FILL);
+    if (c.isHardwareAccelerated()) {
+      if (sBulletPath == null) {
+        sBulletPath=new Path();
+        sBulletPath.addCircle(0.0f,0.0f,radius,Path.Direction.CW);
+      }
+      c.save();
+      c.translate(x + dir * radius,(top + bottom) / 2.0f);
+      c.drawPath(sBulletPath,p);
+      c.restore();
+    }
+ else {
+      c.drawCircle(x + dir * radius,(top + bottom) / 2.0f,radius,p);
+    }
+    p.setColor(oldColor);
+    p.setStyle(style);
+  }
+}",1,1,1,1
+Long Parameter List,"private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new CopyOnWriteArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(tag,className,funName,paramType,paramName,sticky,threadMode,priority));
+}",1,1,1,1
+Long Parameter List,"public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}",1,1,1,1
+Long Parameter List,"public abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);",1,1,1,1
+Long Parameter List,"@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  mLayoutParams.y=Math.min(Math.max(mLayoutParams.y + dy,0),WindowHelper.getAppWindowHeight() - bcfRootLayout.getHeight());
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  return true;
+}
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,final int dy,int totalX,int totalY,MotionEvent event){
+  ViewGroup.LayoutParams layoutParams=bcfRootLayout.getLayoutParams();
+  layoutParams.height=Math.min(Math.max(bcfRootLayout.getHeight() + dy,minHeight),mLayoutParams.height);
+  bcfRootLayout.setLayoutParams(layoutParams);
+  return true;
+}",1,1,1,1
+Long Parameter List,"BusInfo(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  this.tag=tag;
+  this.className=className;
+  this.funName=funName;
+  this.paramType=paramType;
+  this.paramName=paramName;
+  this.sticky=sticky;
+  this.threadMode=threadMode;
+  this.priority=priority;
+  this.subClassNames=new CopyOnWriteArrayList<>();
+}",1,1,1,1
+Long Parameter List,"public AppInfo(String packageName,String name,Drawable icon,String packagePath,String versionName,int versionCode,int minSdkVersion,int targetSdkVersion,boolean isSystem){
+  this.setName(name);
+  this.setIcon(icon);
+  this.setPackageName(packageName);
+  this.setPackagePath(packagePath);
+  this.setVersionName(versionName);
+  this.setVersionCode(versionCode);
+  this.setMinSdkVersion(minSdkVersion);
+  this.setTargetSdkVersion(targetSdkVersion);
+  this.setSystem(isSystem);
+}",1,1,1,1
+Long Parameter List,"static void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);
+}",1,1,1,1
+Long Parameter List,"@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  DebugConfig.saveViewY(BaseContentFloatView.this,mLayoutParams.y);
+  return true;
+}
+@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  mLayoutParams.height=bcfRootLayout.getHeight();
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  DebugConfig.saveViewHeight(BaseContentFloatView.this,mLayoutParams.height);
+  return true;
+}",1,1,1,1
+Long Parameter List,"private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new ArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(className,funName,paramType,paramName,sticky,threadMode,priority));
+}",1,1,1,1
+Long Parameter List,"public abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);",1,1,1,1
+Long Parameter List,"@Override public void draw(@NonNull Canvas canvas,CharSequence text,int start,int end,float x,int top,int y,int bottom,@NonNull Paint paint){
+  text=text.subSequence(start,end);
+  Paint.FontMetricsInt fm=paint.getFontMetricsInt();
+  canvas.drawText(text.toString(),x,y - ((y + fm.descent + y+ fm.ascent) / 2 - (bottom + top) / 2),paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,@IntRange(from=0) final int start,@IntRange(from=0) final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  canvas.drawRect(x,top,x + width,bottom,this.paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,final int start,final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  Drawable d=getCachedDrawable();
+  Rect rect=d.getBounds();
+  canvas.save();
+  float transY;
+  int lineHeight=bottom - top;
+  if (rect.height() < lineHeight) {
+    if (mVerticalAlignment == ALIGN_TOP) {
+      transY=top;
+    }
+ else     if (mVerticalAlignment == ALIGN_CENTER) {
+      transY=(bottom + top - rect.height()) / 2;
+    }
+ else     if (mVerticalAlignment == ALIGN_BASELINE) {
+      transY=y - rect.height();
+    }
+ else {
+      transY=bottom - rect.height();
+    }
+    canvas.translate(x,transY);
+  }
+ else {
+    canvas.translate(x,top);
+  }
+  d.draw(canvas);
+  canvas.restore();
+}",1,1,1,1
+Long Parameter List,int deleteByExample(SmsCouponExample example);,0,0,0,0
+Long Parameter List,"public Criteria andNoteNotLike(String value){
+  addCriterion(""note not like"",value,""note"");
+  return (Criteria)this;
+}",0,0,0,0
+Long Parameter List,"public Criteria andCategoryNameBetween(String value1,String value2){
+  addCriterion(""category_name between"",value1,value2,""categoryName"");
+  return (Criteria)this;
+}",0,0,0,0
+Long Parameter List,"public Criteria andCommentOvertimeIn(List<Integer> values){
+  addCriterion(""comment_overtime in"",values,""commentOvertime"");
+  return (Criteria)this;
+}",0,0,0,0
+Long Parameter List,"public Criteria andSourceTypeEqualTo(Integer value){
+  addCriterion(""source_type ="",value,""sourceType"");
+  return (Criteria)this;
+}",0,0,0,0
+Long Parameter List,"public Criteria andGiftGrowthNotBetween(Integer value1,Integer value2){
+  addCriterion(""gift_growth not between"",value1,value2,""giftGrowth"");
+  return (Criteria)this;
+}",0,0,0,0
+Long Parameter List,"public Criteria andReceiverNameNotLike(String value){
+  addCriterion(""receiver_name not like"",value,""receiverName"");
+  return (Criteria)this;
+}",0,0,0,0
+Long Parameter List,OmsOrder selectByPrimaryKey(Long id);,0,0,0,0
+Long Parameter List,"public Criteria andPayAmountLessThan(BigDecimal value){
+  addCriterion(""pay_amount <"",value,""payAmount"");
+  return (Criteria)this;
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * 功能详细描述
+ * @author sohudo[http://blog.csdn.net/wind520]
+ * @create 2014年12月19日 下午6:50:23 
+ * @version 0.0.1
+ */
+public class SequoiaDriver implements Driver {
+  private static final org.slf4j.Logger LOGGER=LoggerFactory.getLogger(SequoiaDriver.class);
+  static final String PREFIX=""sequoiadb://"";
+  private DriverPropertyInfoHelper propertyInfoHelper=new DriverPropertyInfoHelper();
+static {
+    try {
+      DriverManager.registerDriver(new SequoiaDriver());
+    }
+ catch (    SQLException e) {
+      LOGGER.error(""initError"",e);
+    }
+  }
+  @Override public Connection connect(  String url,  Properties info) throws SQLException {
+    if (url == null) {
+      return null;
+    }
+    if (!StringUtils.startsWithIgnoreCase(url,PREFIX)) {
+      return null;
+    }
+    String uri=url;
+    uri=uri.substring(PREFIX.length());
+    String serverPart;
+    String nsPart;
+    String optionsPart;
+{
+      int idx=uri.lastIndexOf(""/"");
+      if (idx < 0) {
+        if (uri.contains(""?"")) {
+          throw new IllegalArgumentException(""URI contains options without trailing slash"");
+        }
+        serverPart=uri;
+        nsPart=null;
+        optionsPart="""";
+      }
+ else {
+        serverPart=uri.substring(0,idx);
+        nsPart=uri.substring(idx + 1);
+        idx=nsPart.indexOf(""?"");
+        if (idx >= 0) {
+          optionsPart=nsPart.substring(idx + 1);
+          nsPart=nsPart.substring(0,idx);
+        }
+ else {
+          optionsPart="""";
+        }
+      }
+    }
+    SequoiaConnection result=null;
+    try {
+      result=new SequoiaConnection(serverPart,nsPart);
+    }
+ catch (    Exception e) {
+      throw new SQLException(""Unexpected exception: "" + e.getMessage(),e);
+    }
+    return result;
+  }
+  @Override public boolean acceptsURL(  String url) throws SQLException {
+    if (!StringUtils.startsWithIgnoreCase(url,PREFIX)) {
+      return false;
+    }
+    return true;
+  }
+  @Override public DriverPropertyInfo[] getPropertyInfo(  String url,  Properties info) throws SQLException {
+    return propertyInfoHelper.getPropertyInfo();
+  }
+  @Override public int getMajorVersion(){
+    return 1;
+  }
+  @Override public int getMinorVersion(){
+    return 0;
+  }
+  @Override public boolean jdbcCompliant(){
+    return true;
+  }
+  @Override public Logger getParentLogger() throws SQLFeatureNotSupportedException {
+    return null;
+  }
+}",1,1,0,0
+Multifaceted Abstraction,"public final class EmptyToMatcher implements StanzaFilter {
+  public static final EmptyToMatcher INSTANCE=new EmptyToMatcher();
+  private EmptyToMatcher(){
+  }
+  @Override public boolean accept(  Stanza packet){
+    Jid packetTo=packet.getTo();
+    return packetTo == null;
+  }
+  @Override public String toString(){
+    return getClass().getSimpleName();
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * A local client.
+ */
+public class LocalClient extends AbstractClient {
+  private final Config config;
+  /** 
+ * Creates an entity for the new local client.
+ * @param preferredName Clients preferred name.
+ * @param color Clients preferred color.
+ * @param entityManager Entity manager for the clients entity creation.
+ * @param config
+ */
+  public LocalClient(  String preferredName,  Color color,  EntityManager entityManager,  Config config){
+    this.config=config;
+    createEntity(preferredName,color,entityManager);
+  }
+  @Override public String getName(){
+    ClientComponent clientComp=getEntity().getComponent(ClientComponent.class);
+    if (clientComp != null) {
+      DisplayNameComponent displayInfo=clientComp.clientInfo.getComponent(DisplayNameComponent.class);
+      if (displayInfo != null) {
+        return displayInfo.name;
+      }
+    }
+    return ""Unknown"";
+  }
+  @Override public Color getColor(){
+    ClientComponent clientComp=getEntity().getComponent(ClientComponent.class);
+    if (clientComp != null) {
+      ColorComponent colorComp=clientComp.clientInfo.getComponent(ColorComponent.class);
+      if (colorComp != null) {
+        return colorComp.color;
+      }
+    }
+    return Color.WHITE;
+  }
+  @Override public String getId(){
+    return ""local"";
+  }
+  @Override public void disconnect(){
+  }
+  @Override public void update(  boolean netTick){
+  }
+  @Override public void send(  Event event,  EntityRef target){
+  }
+  @Override public ViewDistance getViewDistance(){
+    return config.getRendering().getViewDistance();
+  }
+  @Override public boolean isLocal(){
+    return true;
+  }
+  @Override public void setViewDistanceMode(  ViewDistance newViewRange){
+  }
+  @Override public void onChunkRelevant(  Vector3ic pos,  Chunk chunk){
+  }
+  @Override public void onChunkIrrelevant(  Vector3ic pos){
+  }
+}",0,0,1,1
+Multifaceted Abstraction,"/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/05/07 desc  : utils about resource </pre>
+ */
+public final class ResourceUtils {
+  private static final int BUFFER_SIZE=8192;
+  private ResourceUtils(){
+    throw new UnsupportedOperationException(""u can't instantiate me..."");
+  }
+  /** 
+ * Return the drawable by identifier.
+ * @param id The identifier.
+ * @return the drawable by identifier
+ */
+  public static Drawable getDrawable(  @DrawableRes int id){
+    return ContextCompat.getDrawable(Utils.getApp(),id);
+  }
+  /** 
+ * Return the id identifier by name.
+ * @param name The name of id.
+ * @return the id identifier by name
+ */
+  public static int getIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""id"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the string identifier by name.
+ * @param name The name of string.
+ * @return the string identifier by name
+ */
+  public static int getStringIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""string"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the color identifier by name.
+ * @param name The name of color.
+ * @return the color identifier by name
+ */
+  public static int getColorIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""color"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the dimen identifier by name.
+ * @param name The name of dimen.
+ * @return the dimen identifier by name
+ */
+  public static int getDimenIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""dimen"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the drawable identifier by name.
+ * @param name The name of drawable.
+ * @return the drawable identifier by name
+ */
+  public static int getDrawableIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""drawable"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the mipmap identifier by name.
+ * @param name The name of mipmap.
+ * @return the mipmap identifier by name
+ */
+  public static int getMipmapIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""mipmap"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the layout identifier by name.
+ * @param name The name of layout.
+ * @return the layout identifier by name
+ */
+  public static int getLayoutIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""layout"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the style identifier by name.
+ * @param name The name of style.
+ * @return the style identifier by name
+ */
+  public static int getStyleIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""style"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the anim identifier by name.
+ * @param name The name of anim.
+ * @return the anim identifier by name
+ */
+  public static int getAnimIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""anim"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Return the menu identifier by name.
+ * @param name The name of menu.
+ * @return the menu identifier by name
+ */
+  public static int getMenuIdByName(  String name){
+    return Utils.getApp().getResources().getIdentifier(name,""menu"",Utils.getApp().getPackageName());
+  }
+  /** 
+ * Copy the file from assets.
+ * @param assetsFilePath The path of file in assets.
+ * @param destFilePath   The path of destination file.
+ * @return {@code true}: success<br> {@code false}: fail
+ */
+  public static boolean copyFileFromAssets(  final String assetsFilePath,  final String destFilePath){
+    boolean res=true;
+    try {
+      String[] assets=Utils.getApp().getAssets().list(assetsFilePath);
+      if (assets != null && assets.length > 0) {
+        for (        String asset : assets) {
+          res&=copyFileFromAssets(assetsFilePath + ""/"" + asset,destFilePath + ""/"" + asset);
+        }
+      }
+ else {
+        res=UtilsBridge.writeFileFromIS(destFilePath,Utils.getApp().getAssets().open(assetsFilePath));
+      }
+    }
+ catch (    IOException e) {
+      e.printStackTrace();
+      res=false;
+    }
+    return res;
+  }
+  /** 
+ * Return the content of assets.
+ * @param assetsFilePath The path of file in assets.
+ * @return the content of assets
+ */
+  public static String readAssets2String(  final String assetsFilePath){
+    return readAssets2String(assetsFilePath,null);
+  }
+  /** 
+ * Return the content of assets.
+ * @param assetsFilePath The path of file in assets.
+ * @param charsetName    The name of charset.
+ * @return the content of assets
+ */
+  public static String readAssets2String(  final String assetsFilePath,  final String charsetName){
+    try {
+      InputStream is=Utils.getApp().getAssets().open(assetsFilePath);
+      byte[] bytes=UtilsBridge.inputStream2Bytes(is);
+      if (bytes == null)       return """";
+      if (UtilsBridge.isSpace(charsetName)) {
+        return new String(bytes);
+      }
+ else {
+        try {
+          return new String(bytes,charsetName);
+        }
+ catch (        UnsupportedEncodingException e) {
+          e.printStackTrace();
+          return """";
+        }
+      }
+    }
+ catch (    IOException e) {
+      e.printStackTrace();
+      return """";
+    }
+  }
+  /** 
+ * Return the content of file in assets.
+ * @param assetsPath The path of file in assets.
+ * @return the content of file in assets
+ */
+  public static List<String> readAssets2List(  final String assetsPath){
+    return readAssets2List(assetsPath,"""");
+  }
+  /** 
+ * Return the content of file in assets.
+ * @param assetsPath  The path of file in assets.
+ * @param charsetName The name of charset.
+ * @return the content of file in assets
+ */
+  public static List<String> readAssets2List(  final String assetsPath,  final String charsetName){
+    try {
+      return UtilsBridge.inputStream2Lines(Utils.getApp().getResources().getAssets().open(assetsPath),charsetName);
+    }
+ catch (    IOException e) {
+      e.printStackTrace();
+      return Collections.emptyList();
+    }
+  }
+  /** 
+ * Copy the file from raw.
+ * @param resId        The resource id.
+ * @param destFilePath The path of destination file.
+ * @return {@code true}: success<br> {@code false}: fail
+ */
+  public static boolean copyFileFromRaw(  @RawRes final int resId,  final String destFilePath){
+    return UtilsBridge.writeFileFromIS(destFilePath,Utils.getApp().getResources().openRawResource(resId));
+  }
+  /** 
+ * Return the content of resource in raw.
+ * @param resId The resource id.
+ * @return the content of resource in raw
+ */
+  public static String readRaw2String(  @RawRes final int resId){
+    return readRaw2String(resId,null);
+  }
+  /** 
+ * Return the content of resource in raw.
+ * @param resId       The resource id.
+ * @param charsetName The name of charset.
+ * @return the content of resource in raw
+ */
+  public static String readRaw2String(  @RawRes final int resId,  final String charsetName){
+    InputStream is=Utils.getApp().getResources().openRawResource(resId);
+    byte[] bytes=UtilsBridge.inputStream2Bytes(is);
+    if (bytes == null)     return null;
+    if (UtilsBridge.isSpace(charsetName)) {
+      return new String(bytes);
+    }
+ else {
+      try {
+        return new String(bytes,charsetName);
+      }
+ catch (      UnsupportedEncodingException e) {
+        e.printStackTrace();
+        return """";
+      }
+    }
+  }
+  /** 
+ * Return the content of resource in raw.
+ * @param resId The resource id.
+ * @return the content of file in assets
+ */
+  public static List<String> readRaw2List(  @RawRes final int resId){
+    return readRaw2List(resId,"""");
+  }
+  /** 
+ * Return the content of resource in raw.
+ * @param resId       The resource id.
+ * @param charsetName The name of charset.
+ * @return the content of file in assets
+ */
+  public static List<String> readRaw2List(  @RawRes final int resId,  final String charsetName){
+    return UtilsBridge.inputStream2Lines(Utils.getApp().getResources().openRawResource(resId),charsetName);
+  }
+}",0,0,1,1
+Multifaceted Abstraction,"/** 
+ * Additional functionality around the  {@link FacetLayer} interface that isindependent from any actual implementation.
+ */
+public final class FacetLayers {
+  private static final Logger logger=LoggerFactory.getLogger(FacetLayers.class);
+  private FacetLayers(){
+  }
+  /** 
+ * @param facets the facets that should be rendered
+ * @param environment the module environment that contains the facet layers
+ * @return an ordered list of facet layers
+ */
+  public static List<FacetLayer> createLayersFor(  Set<Class<? extends WorldFacet>> facets,  ModuleEnvironment environment){
+    Iterable<Class<? extends FacetLayer>> layers=environment.getSubtypesOf(FacetLayer.class);
+    List<FacetLayer> loadedLayers=new ArrayList<>();
+    for (    Class<? extends WorldFacet> facet : facets) {
+      loadedLayers.addAll(createLayersFor(facet,layers));
+    }
+    loadedLayers.sort((l1,l2) -> {
+      int o1=l1.getClass().getAnnotation(Renders.class).order();
+      int o2=l2.getClass().getAnnotation(Renders.class).order();
+      return Integer.compare(o1,o2);
+    }
+);
+    return loadedLayers;
+  }
+  private static Collection<FacetLayer> createLayersFor(  Class<? extends WorldFacet> facetClass,  Iterable<Class<? extends FacetLayer>> layers){
+    Collection<FacetLayer> result=new ArrayList<>();
+    for (    Class<? extends FacetLayer> layer : layers) {
+      Renders anno=layer.getAnnotation(Renders.class);
+      if (anno == null) {
+        if (!Modifier.isAbstract(layer.getModifiers())) {
+          logger.warn(""FacetLayer class {} is not annotated with @Renders"",layer);
+        }
+      }
+ else {
+        Class<? extends WorldFacet> annotated=anno.value();
+        if (facetClass.equals(annotated)) {
+          try {
+            FacetLayer instance=layer.newInstance();
+            result.add(instance);
+          }
+ catch (          InstantiationException|IllegalAccessException e) {
+            logger.warn(""Could not call default constructor for {}"",layer);
+          }
+        }
+      }
+    }
+    if (result.isEmpty()) {
+      logger.warn(""No layers found for facet {}"",facetClass.getName());
+    }
+    return result;
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * Supports sorting an array of (record pointer, key prefix) pairs. Used in  {@link UnsafeInMemorySorter}. <p> Within each long[] buffer, position  {@code 2 * i} holds a pointer pointer to the record atindex  {@code i}, while position  {@code 2 * i + 1} in the array holds an 8-byte key prefix.
+ */
+public final class UnsafeSortDataFormat extends SortDataFormat<RecordPointerAndKeyPrefix,LongArray> {
+  public static final UnsafeSortDataFormat INSTANCE=new UnsafeSortDataFormat();
+  private UnsafeSortDataFormat(){
+  }
+  @Override public RecordPointerAndKeyPrefix getKey(  LongArray data,  int pos){
+    throw new UnsupportedOperationException();
+  }
+  @Override public RecordPointerAndKeyPrefix newKey(){
+    return new RecordPointerAndKeyPrefix();
+  }
+  @Override public RecordPointerAndKeyPrefix getKey(  LongArray data,  int pos,  RecordPointerAndKeyPrefix reuse){
+    reuse.recordPointer=data.get(pos * 2);
+    reuse.keyPrefix=data.get(pos * 2 + 1);
+    return reuse;
+  }
+  @Override public void swap(  LongArray data,  int pos0,  int pos1){
+    long tempPointer=data.get(pos0 * 2);
+    long tempKeyPrefix=data.get(pos0 * 2 + 1);
+    data.set(pos0 * 2,data.get(pos1 * 2));
+    data.set(pos0 * 2 + 1,data.get(pos1 * 2 + 1));
+    data.set(pos1 * 2,tempPointer);
+    data.set(pos1 * 2 + 1,tempKeyPrefix);
+  }
+  @Override public void copyElement(  LongArray src,  int srcPos,  LongArray dst,  int dstPos){
+    dst.set(dstPos * 2,src.get(srcPos * 2));
+    dst.set(dstPos * 2 + 1,src.get(srcPos * 2 + 1));
+  }
+  @Override public void copyRange(  LongArray src,  int srcPos,  LongArray dst,  int dstPos,  int length){
+    Platform.copyMemory(src.getBaseObject(),src.getBaseOffset() + srcPos * 16,dst.getBaseObject(),dst.getBaseOffset() + dstPos * 16,length * 16);
+  }
+  @Override public LongArray allocate(  int length){
+    assert (length < Integer.MAX_VALUE / 2) : ""Length "" + length + "" is too large"";
+    return new LongArray(MemoryBlock.fromLongArray(new long[length * 2]));
+  }
+}",1,0,0,0
+Multifaceted Abstraction,"/** 
+ * Provides metadata on the GLTF asset. See https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#reference-asset for details
+ */
+public class GLTFAsset {
+  private GLTFVersion version;
+  private GLTFVersion minVersion;
+  private String generator="""";
+  private String copyright="""";
+  /** 
+ * @return The version of glTF this asset was generated against
+ */
+  public GLTFVersion getVersion(){
+    return version;
+  }
+  /** 
+ * @return Copyright information
+ */
+  @Nullable public String getCopyright(){
+    return Strings.nullToEmpty(copyright);
+  }
+  /** 
+ * @return Information on how this asset was generated
+ */
+  @Nullable public String getGenerator(){
+    return Strings.nullToEmpty(generator);
+  }
+  /** 
+ * @return The minimum version of glTF needed to support this asset
+ */
+  @Nullable public GLTFVersion getMinVersion(){
+    return minVersion;
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * @author Mark Paluch
+ */
+public abstract class ClusterTestSettings extends TestSupport {
+  public static final String host=TestSettings.hostAddr();
+  public static final int SLOT_A=SlotHash.getSlot(""a"".getBytes());
+  public static final int SLOT_B=SlotHash.getSlot(""b"".getBytes());
+  public static final int port1=TestSettings.port(900);
+  public static final int port2=port1 + 1;
+  public static final int port3=port1 + 2;
+  public static final int port4=port1 + 3;
+  public static final int port5=port1 + 4;
+  public static final int port6=port1 + 5;
+  public static final int port7=port1 + 6;
+  public static final String KEY_A=""a"";
+  public static final String KEY_B=""b"";
+  public static final String KEY_D=""d"";
+  /** 
+ * Don't allow instances.
+ */
+  private ClusterTestSettings(){
+  }
+  public static int[] createSlots(  int from,  int to){
+    int[] result=new int[to - from];
+    int counter=0;
+    for (int i=from; i < to; i++) {
+      result[counter++]=i;
+    }
+    return result;
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"public class CompareUtil {
+  private static final Logger LOGGER=LoggerFactory.getLogger(CompareUtil.class);
+  public static int compareInt(  int l,  int r){
+    if (l > r) {
+      return 1;
+    }
+ else     if (l < r) {
+      return -1;
+    }
+ else {
+      return 0;
+    }
+  }
+  public static int compareDouble(  double l,  double r){
+    if (l > r) {
+      return 1;
+    }
+ else     if (l < r) {
+      return -1;
+    }
+ else {
+      return 0;
+    }
+  }
+  public static int compareFloat(  float l,  float r){
+    if (l > r) {
+      return 1;
+    }
+ else     if (l < r) {
+      return -1;
+    }
+ else {
+      return 0;
+    }
+  }
+  public static int compareLong(  long l,  long r){
+    if (l > r) {
+      return 1;
+    }
+ else     if (l < r) {
+      return -1;
+    }
+ else {
+      return 0;
+    }
+  }
+  public static int compareString(  String l,  String r){
+    if (l == null) {
+      return -1;
+    }
+ else     if (r == null) {
+      return 1;
+    }
+    return l.compareTo(r);
+  }
+  public static int compareChar(  char l,  char r){
+    if (l > r) {
+      return 1;
+    }
+ else     if (l < r) {
+      return -1;
+    }
+ else {
+      return 0;
+    }
+  }
+  public static int compareUtilDate(  Object left,  Object right){
+    java.util.Date l=(java.util.Date)left;
+    java.util.Date r=(java.util.Date)right;
+    return l.compareTo(r);
+  }
+  public static int compareSqlDate(  Object left,  Object right){
+    java.sql.Date l=(java.sql.Date)left;
+    java.sql.Date r=(java.sql.Date)right;
+    return l.compareTo(r);
+  }
+  private static int compareStringForChinese(  String s1,  String s2){
+    String m_s1=null, m_s2=null;
+    try {
+      m_s1=new String(s1.getBytes(""GB2312""),""GBK"");
+      m_s2=new String(s2.getBytes(""GB2312""),""GBK"");
+    }
+ catch (    Exception ex) {
+      LOGGER.error(""compareStringForChineseError"",ex);
+      return s1.compareTo(s2);
+    }
+    int res=chineseCompareTo(m_s1,m_s2);
+    return res;
+  }
+  private static int getCharCode(  String s){
+    if (s == null || s.length() == 0) {
+      return -1;
+    }
+    byte[] b=s.getBytes();
+    int value=0;
+    for (int i=0; i < b.length && i <= 2; i++) {
+      value=value * 100 + b[i];
+    }
+    if (value < 0) {
+      value+=100000;
+    }
+    return value;
+  }
+  private static int chineseCompareTo(  String s1,  String s2){
+    int len1=s1.length();
+    int len2=s2.length();
+    int n=Math.min(len1,len2);
+    for (int i=0; i < n; i++) {
+      int s1_code=getCharCode(s1.charAt(i) + """");
+      int s2_code=getCharCode(s2.charAt(i) + """");
+      if (s1_code != s2_code) {
+        return s1_code - s2_code;
+      }
+    }
+    return len1 - len2;
+  }
+}",0,1,0,0
+Multifaceted Abstraction,"@RegisterWorldGenerator(id=""dummy"",displayName=""dummy"") public class DummyWorldGenerator extends BaseFacetedWorldGenerator {
+  public static final int SURFACE_HEIGHT=40;
+  @In private WorldGeneratorPluginLibrary worldGeneratorPluginLibrary;
+  public DummyWorldGenerator(  SimpleUri uri){
+    super(uri);
+  }
+  @Override protected WorldBuilder createWorld(){
+    return new WorldBuilder(worldGeneratorPluginLibrary).addProvider(new FlatSurfaceHeightProvider(SURFACE_HEIGHT)).addPlugins();
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"public class SimpleUriTypeHandler extends StringRepresentationTypeHandler<SimpleUri> {
+  private static final Logger logger=LoggerFactory.getLogger(SimpleUriTypeHandler.class);
+  @Override public String getAsString(  SimpleUri uri){
+    if (uri == null) {
+      return """";
+    }
+    return uri.toString();
+  }
+  @Override public SimpleUri getFromString(  String representation){
+    SimpleUri uri=new SimpleUri(representation);
+    if (!uri.isValid()) {
+      logger.error(""Failed to create valid SimpleURI from string '{}'"",representation);
+      return null;
+    }
+    return uri;
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * @author mycat
+ */
+public abstract class BackendAIOConnection extends AbstractConnection implements BackendConnection {
+  protected boolean isFinishConnect;
+  public BackendAIOConnection(  NetworkChannel channel){
+    super(channel);
+  }
+  public void register() throws IOException {
+    this.asynRead();
+  }
+  public void setHost(  String host){
+    this.host=host;
+  }
+  public void setPort(  int port){
+    this.port=port;
+  }
+  public void discardClose(  String reason){
+  }
+  public abstract void onConnectFailed(  Throwable e);
+  public boolean finishConnect() throws IOException {
+    localPort=((InetSocketAddress)channel.getLocalAddress()).getPort();
+    isFinishConnect=true;
+    return true;
+  }
+  public void setProcessor(  NIOProcessor processor){
+    super.setProcessor(processor);
+    processor.addBackend(this);
+  }
+  @Override public void checkQueueFlow(){
+  }
+  @Override public String toString(){
+    return ""BackendConnection [id="" + id + "", host=""+ host+ "", port=""+ port+ "", localPort=""+ localPort+ ""]"";
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * Collection of utility methods to lookup  {@link MethodHandle}s for default interface  {@link Method}s. This class is part of the internal API and may change without further notice.
+ * @author Mark Paluch
+ * @since 4.4
+ */
+public class DefaultMethods {
+  private static final MethodHandleLookup methodHandleLookup=MethodHandleLookup.getMethodHandleLookup();
+  /** 
+ * Lookup a  {@link MethodHandle} for a default {@link Method}.
+ * @param method must be a {@link Method#isDefault() default} {@link Method}.
+ * @return the {@link MethodHandle}.
+ */
+  public static MethodHandle lookupMethodHandle(  Method method) throws ReflectiveOperationException {
+    LettuceAssert.notNull(method,""Method must not be null"");
+    LettuceAssert.isTrue(method.isDefault(),""Method is not a default method"");
+    return methodHandleLookup.lookup(method);
+  }
+  /** 
+ * Strategies for  {@link MethodHandle} lookup.
+ */
+  enum MethodHandleLookup {  /** 
+ * Open (via reflection construction of  {@link Lookup}) method handle lookup. Works with Java 8 and with Java 9 permitting illegal access.
+ */
+  OPEN{
+    private final Optional<Constructor<Lookup>> constructor=getLookupConstructor();
+    @Override MethodHandle lookup(    Method method) throws ReflectiveOperationException {
+      Constructor<Lookup> constructor=this.constructor.orElseThrow(() -> new IllegalStateException(""Could not obtain MethodHandles.lookup constructor""));
+      return constructor.newInstance(method.getDeclaringClass()).unreflectSpecial(method,method.getDeclaringClass());
+    }
+    @Override boolean isAvailable(){
+      return constructor.isPresent();
+    }
+  }
+,   /** 
+ * Encapsulated  {@link MethodHandle} lookup working on Java 9.
+ */
+  ENCAPSULATED{
+    Method privateLookupIn=findBridgeMethod();
+    @Override MethodHandle lookup(    Method method) throws ReflectiveOperationException {
+      MethodType methodType=MethodType.methodType(method.getReturnType(),method.getParameterTypes());
+      return getLookup(method.getDeclaringClass()).findSpecial(method.getDeclaringClass(),method.getName(),methodType,method.getDeclaringClass());
+    }
+    private Method findBridgeMethod(){
+      try {
+        return MethodHandles.class.getDeclaredMethod(""privateLookupIn"",Class.class,Lookup.class);
+      }
+ catch (      ReflectiveOperationException e) {
+        return null;
+      }
+    }
+    private Lookup getLookup(    Class<?> declaringClass){
+      Lookup lookup=MethodHandles.lookup();
+      if (privateLookupIn != null) {
+        try {
+          return (Lookup)privateLookupIn.invoke(null,declaringClass,lookup);
+        }
+ catch (        ReflectiveOperationException e) {
+          return lookup;
+        }
+      }
+      return lookup;
+    }
+    @Override boolean isAvailable(){
+      return true;
+    }
+  }
+;   /** 
+ * Lookup a  {@link MethodHandle} given {@link Method} to look up.
+ * @param method must not be {@code null}.
+ * @return the method handle.
+ * @throws ReflectiveOperationException
+ */
+  abstract MethodHandle lookup(  Method method) throws ReflectiveOperationException ;
+  /** 
+ * @return {@code true} if the lookup is available.
+ */
+  abstract boolean isAvailable();
+  /** 
+ * Obtain the first available  {@link MethodHandleLookup}.
+ * @return the {@link MethodHandleLookup}
+ * @throws IllegalStateException if no {@link MethodHandleLookup} is available.
+ */
+  public static MethodHandleLookup getMethodHandleLookup(){
+    return Arrays.stream(MethodHandleLookup.values()).filter(MethodHandleLookup::isAvailable).findFirst().orElseThrow(() -> new IllegalStateException(""No MethodHandleLookup available!""));
+  }
+  private static Optional<Constructor<Lookup>> getLookupConstructor(){
+    try {
+      Constructor<Lookup> constructor=Lookup.class.getDeclaredConstructor(Class.class);
+      if (!constructor.isAccessible()) {
+        constructor.setAccessible(true);
+      }
+      return Optional.of(constructor);
+    }
+ catch (    Exception ex) {
+      if (ex.getClass().getName().equals(""java.lang.reflect.InaccessibleObjectException"")) {
+        return Optional.empty();
+      }
+      throw new IllegalStateException(ex);
+    }
+  }
+}
+}",1,1,1,1
+Multifaceted Abstraction,"/** 
+ * BDB 数据库实现递增序列号
+ * @author <a href=""http://www.micmiu.com"">Michael</a>
+ * @time Create on 2013-12-29 下午11:05:44
+ * @version 1.0
+ */
+public class IncrSequenceBDBHandler extends IncrSequenceHandler {
+private static class IncrSequenceBDBHandlerHolder {
+    private static final IncrSequenceBDBHandler instance=new IncrSequenceBDBHandler();
+  }
+  public static IncrSequenceBDBHandler getInstance(){
+    return IncrSequenceBDBHandlerHolder.instance;
+  }
+  private IncrSequenceBDBHandler(){
+  }
+  @Override public Map<String,String> getParaValMap(  String prefixName){
+    return null;
+  }
+  @Override public Boolean fetchNextPeriod(  String prefixName){
+    return null;
+  }
+  @Override public Boolean updateCURIDVal(  String prefixName,  Long val){
+    return null;
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"public class QueryArchiveTest extends MamTest {
+  private static final String mamSimpleQueryIQ=""<iq id='sarasa' type='set'>"" + ""<query xmlns='urn:xmpp:mam:2' queryid='testid'>"" + ""<x xmlns='jabber:x:data' type='submit'>""+ ""<field var='FORM_TYPE'>""+ ""<value>"" + MamVersion.MAM2.getNamespace() + ""</value>""+ ""</field>""+ ""</x>""+ ""</query>""+ ""</iq>"";
+  private static final String mamQueryResultExample=""<message to='hag66@shakespeare.lit/pda' from='coven@chat.shakespeare.lit' id='iasd207'>"" + ""<result xmlns='urn:xmpp:mam:2' queryid='g27' id='34482-21985-73620'>"" + ""<forwarded xmlns='urn:xmpp:forward:0'>""+ ""<delay xmlns='urn:xmpp:delay' stamp='2002-10-13T23:58:37.000+00:00'/>""+ ""<message ""+ ""xmlns='jabber:client' from='coven@chat.shakespeare.lit/firstwitch' ""+ ""id='162BEBB1-F6DB-4D9A-9BD8-CFDCC801A0B2' ""+ ""type='chat'>""+ ""<body>Thrice the brinded cat hath mew.</body>""+ ""</message>""+ ""</forwarded>""+ ""</result>""+ ""</message>"";
+  @Test public void checkMamQueryIQ() throws Exception {
+    DataForm dataForm=getNewMamForm();
+    MamQueryIQ mamQueryIQ=new MamQueryIQ(MamVersion.MAM2,queryId,dataForm);
+    mamQueryIQ.setType(IQ.Type.set);
+    mamQueryIQ.setStanzaId(""sarasa"");
+    assertEquals(mamQueryIQ.toXML(StreamOpen.CLIENT_NAMESPACE).toString(),mamSimpleQueryIQ);
+  }
+  @Test public void checkMamQueryResults() throws Exception {
+    Message message=StanzaBuilder.buildMessage(""iasd207"").from(""coven@chat.shakespeare.lit"").to(""hag66@shakespeare.lit/pda"").build();
+    GregorianCalendar calendar=new GregorianCalendar(2002,10 - 1,13,23,58,37);
+    calendar.setTimeZone(TimeZone.getTimeZone(""UTC""));
+    Date date=calendar.getTime();
+    DelayInformation delay=new DelayInformation(date);
+    Message forwardedMessage=StanzaBuilder.buildMessage(""162BEBB1-F6DB-4D9A-9BD8-CFDCC801A0B2"").from(JidCreate.from(""coven@chat.shakespeare.lit/firstwitch"")).ofType(Message.Type.chat).setBody(""Thrice the brinded cat hath mew."").build();
+    Forwarded<Message> forwarded=new Forwarded<>(forwardedMessage,delay);
+    message.addExtension(MamVersion.MAM2.newElementFactory().newResultExtension(""g27"",""34482-21985-73620"",forwarded));
+    assertEquals(mamQueryResultExample,message.toXML(StreamOpen.CLIENT_NAMESPACE).toString());
+    MamResultExtension mamResultExtension=MamResultExtension.from(message);
+    assertEquals(mamResultExtension.getId(),""34482-21985-73620"");
+    assertEquals(mamResultExtension.getForwarded().getDelayInformation().getStamp(),date);
+    Message resultMessage=mamResultExtension.getForwarded().getForwardedStanza();
+    assertEquals(resultMessage.getFrom(),JidCreate.from(""coven@chat.shakespeare.lit/firstwitch""));
+    assertEquals(resultMessage.getStanzaId(),""162BEBB1-F6DB-4D9A-9BD8-CFDCC801A0B2"");
+    assertEquals(resultMessage.getType(),Message.Type.chat);
+    assertEquals(resultMessage.getBody(),""Thrice the brinded cat hath mew."");
+  }
+}",0,0,0,1
+Multifaceted Abstraction,"public final class TlsFailureProvider extends NonzaProvider<TlsProceed> {
+  public static final TlsFailureProvider INSTANCE=new TlsFailureProvider();
+  private TlsFailureProvider(){
+  }
+  @Override public TlsProceed parse(  XmlPullParser parser,  int initialDepth,  XmlEnvironment xmlEnvironment){
+    return TlsProceed.INSTANCE;
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * 登录信息拦截器 Created by shuzheng on 2017/2/11.
+ */
+public class UpmsInterceptor extends HandlerInterceptorAdapter {
+  private static final Logger LOGGER=LoggerFactory.getLogger(UpmsInterceptor.class);
+  private static final String ZHENG_OSS_ALIYUN_OSS_POLICY=PropertiesFileUtil.getInstance(""zheng-oss-client"").get(""zheng.oss.aliyun.oss.policy"");
+  @Autowired UpmsApiService upmsApiService;
+  @Override public boolean preHandle(  HttpServletRequest request,  HttpServletResponse response,  Object handler) throws Exception {
+    request.setAttribute(""ZHENG_OSS_ALIYUN_OSS_POLICY"",ZHENG_OSS_ALIYUN_OSS_POLICY);
+    if (null != request.getHeader(""X-Requested-With"") && ""XMLHttpRequest"".equalsIgnoreCase(request.getHeader(""X-Requested-With""))) {
+      return true;
+    }
+    Subject subject=SecurityUtils.getSubject();
+    String username=(String)subject.getPrincipal();
+    UpmsUser upmsUser=upmsApiService.selectUpmsUserByUsername(username);
+    request.setAttribute(""upmsUser"",upmsUser);
+    return true;
+  }
+  @Override public void postHandle(  HttpServletRequest request,  HttpServletResponse response,  Object handler,  ModelAndView modelAndView) throws Exception {
+    super.postHandle(request,response,handler,modelAndView);
+  }
+  @Override public void afterCompletion(  HttpServletRequest request,  HttpServletResponse response,  Object handler,  Exception ex) throws Exception {
+    super.afterCompletion(request,response,handler,ex);
+  }
+  @Override public void afterConcurrentHandlingStarted(  HttpServletRequest request,  HttpServletResponse response,  Object handler) throws Exception {
+    super.afterConcurrentHandlingStarted(request,response,handler);
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * Some preset priority values for Updates.priority.
+ */
+public final class UpdatePriority {
+  public static final int PRIORITY_PRODUCES=250;
+  public static final int PRIORITY_CRITICAL=200;
+  public static final int PRIORITY_HIGH=150;
+  public static final int PRIORITY_NORMAL=100;
+  public static final int PRIORITY_LOW=50;
+  public static final int PRIORITY_TRIVIAL=0;
+  public static final int PRIORITY_REQUIRES=-50;
+  private UpdatePriority(){
+  }
+  /** 
+ * Attempts to translate a priority value into a human-readable string like ""PRIORITY_LOW"". If the value doesn't match any presets, it just returns the string representation.
+ */
+  public static String priorityString(  int priority){
+switch (priority) {
+case PRIORITY_PRODUCES:
+      return ""PRIORITY_PRODUCES ("" + priority + "")"";
+case PRIORITY_CRITICAL:
+    return ""PRIORITY_CRITICAL ("" + priority + "")"";
+case PRIORITY_HIGH:
+  return ""PRIORITY_HIGH ("" + priority + "")"";
+case PRIORITY_NORMAL:
+return ""PRIORITY_NORMAL ("" + priority + "")"";
+case PRIORITY_LOW:
+return ""PRIORITY_LOW ("" + priority + "")"";
+case PRIORITY_REQUIRES:
+return ""PRIORITY_REQUIRES ("" + priority + "")"";
+default :
+return Integer.toString(priority);
+}
+}
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * MUC Light destroy IQ class.
+ * @author Fernando Ramirez
+ */
+public class MUCLightDestroyIQ extends IQ {
+  public static final String ELEMENT=QUERY_ELEMENT;
+  public static final String NAMESPACE=MultiUserChatLight.NAMESPACE + MultiUserChatLight.DESTROY;
+  /** 
+ * MUC Light destroy IQ constructor.
+ * @param roomJid TODO javadoc me please
+ */
+  public MUCLightDestroyIQ(  Jid roomJid){
+    super(ELEMENT,NAMESPACE);
+    this.setType(Type.set);
+    this.setTo(roomJid);
+  }
+  @Override protected IQChildElementXmlStringBuilder getIQChildElementBuilder(  IQChildElementXmlStringBuilder xml){
+    xml.setEmptyElement();
+    return xml;
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * Utility to wrap pooled connections for return-on-close.
+ * @author Mark Paluch
+ * @since 5.1
+ */
+public class ConnectionWrapping {
+  /** 
+ * Unwrap a potentially  {@link Wrapper} object. Recurses across {@link Wrapper wrappers}
+ * @param object the potentially wrapped object.
+ * @return the {@code object} if it is not wrapped or the {@link Wrapper#unwrap() unwrapped} object.
+ */
+  public static Object unwrap(  Object object){
+    while (object instanceof Wrapper<?>) {
+      object=((Wrapper<?>)object).unwrap();
+    }
+    return object;
+  }
+  /** 
+ * Wrap a connection along its  {@link Origin} reference.
+ * @param connection
+ * @param pool
+ * @param < T >
+ * @return
+ */
+  @SuppressWarnings({""unchecked"",""rawtypes""}) static <T>T wrapConnection(  T connection,  Origin<T> pool){
+    ReturnObjectOnCloseInvocationHandler<T> handler=new ReturnObjectOnCloseInvocationHandler<T>(connection,pool);
+    Class<?>[] implementedInterfaces=connection.getClass().getInterfaces();
+    Class[] interfaces=new Class[implementedInterfaces.length + 1];
+    interfaces[0]=HasTargetConnection.class;
+    System.arraycopy(implementedInterfaces,0,interfaces,1,implementedInterfaces.length);
+    T proxiedConnection=(T)Proxy.newProxyInstance(connection.getClass().getClassLoader(),interfaces,handler);
+    handler.setProxiedConnection(proxiedConnection);
+    return proxiedConnection;
+  }
+  /** 
+ * Invocation handler that takes care of connection.close(). Connections are returned to the pool on a close()-call.
+ * @author Mark Paluch
+ * @param < T > Connection type.
+ * @since 4.3
+ */
+static class ReturnObjectOnCloseInvocationHandler<T> extends AbstractInvocationHandler implements Wrapper<T> {
+    private T connection;
+    private T proxiedConnection;
+    private Map<Method,Object> connectionProxies=new ConcurrentHashMap<>(5,1);
+    private final Origin<T> pool;
+    ReturnObjectOnCloseInvocationHandler(    T connection,    Origin<T> pool){
+      this.connection=connection;
+      this.pool=pool;
+    }
+    void setProxiedConnection(    T proxiedConnection){
+      this.proxiedConnection=proxiedConnection;
+    }
+    @Override protected Object handleInvocation(    Object proxy,    Method method,    Object[] args) throws Throwable {
+      if (method.getName().equals(""getStatefulConnection"")) {
+        return proxiedConnection;
+      }
+      if (method.getName().equals(""getTargetConnection"")) {
+        return connection;
+      }
+      if (connection == null) {
+        throw new RedisException(""Connection is deallocated and cannot be used anymore."");
+      }
+      if (method.getName().equals(""close"")) {
+        pool.returnObject(proxiedConnection);
+        connection=null;
+        proxiedConnection=null;
+        connectionProxies.clear();
+        return null;
+      }
+      if (method.getName().equals(""closeAsync"")) {
+        CompletableFuture<Void> future=pool.returnObjectAsync(proxiedConnection);
+        connection=null;
+        proxiedConnection=null;
+        connectionProxies.clear();
+        return future;
+      }
+      try {
+        if (method.getName().equals(""sync"") || method.getName().equals(""async"") || method.getName().equals(""reactive"")) {
+          return connectionProxies.computeIfAbsent(method,m -> getInnerProxy(method,args));
+        }
+        return method.invoke(connection,args);
+      }
+ catch (      InvocationTargetException e) {
+        throw e.getTargetException();
+      }
+    }
+    @SuppressWarnings({""unchecked"",""rawtypes""}) private Object getInnerProxy(    Method method,    Object[] args){
+      try {
+        Object result=method.invoke(connection,args);
+        result=Proxy.newProxyInstance(getClass().getClassLoader(),result.getClass().getInterfaces(),new DelegateCloseToConnectionInvocationHandler((AsyncCloseable)proxiedConnection,result));
+        return result;
+      }
+ catch (      IllegalAccessException e) {
+        throw new RedisException(e);
+      }
+catch (      InvocationTargetException e) {
+        throw new RedisException(e.getTargetException());
+      }
+    }
+    public T getConnection(){
+      return connection;
+    }
+    @Override public T unwrap(){
+      return getConnection();
+    }
+  }
+  /** 
+ * Invocation handler that takes care of connection.close(). Connections are returned to the pool on a close()-call.
+ * @author Mark Paluch
+ * @param < T > Connection type.
+ * @since 4.3
+ */
+@SuppressWarnings(""try"") static class DelegateCloseToConnectionInvocationHandler<T extends AsyncCloseable & AutoCloseable> extends AbstractInvocationHandler implements Wrapper<Object> {
+    private final T proxiedConnection;
+    private final Object api;
+    DelegateCloseToConnectionInvocationHandler(    T proxiedConnection,    Object api){
+      this.proxiedConnection=proxiedConnection;
+      this.api=api;
+    }
+    @Override protected Object handleInvocation(    Object proxy,    Method method,    Object[] args) throws Throwable {
+      if (method.getName().equals(""getStatefulConnection"")) {
+        return proxiedConnection;
+      }
+      try {
+        if (method.getName().equals(""close"")) {
+          proxiedConnection.close();
+          return null;
+        }
+        if (method.getName().equals(""closeAsync"")) {
+          return proxiedConnection.closeAsync();
+        }
+        return method.invoke(api,args);
+      }
+ catch (      InvocationTargetException e) {
+        throw e.getTargetException();
+      }
+    }
+    @Override public Object unwrap(){
+      return api;
+    }
+  }
+  /** 
+ * Interface to retrieve an underlying target connection from a proxy.
+ */
+interface HasTargetConnection {
+    StatefulConnection<?,?> getTargetConnection();
+  }
+  /** 
+ * Interface to return objects to their origin.
+ */
+interface Origin<T> {
+    /** 
+ * Synchronously return the object.
+ */
+    void returnObject(    T o) throws Exception ;
+    /** 
+ * Return the object asynchronously.
+ */
+    CompletableFuture<Void> returnObjectAsync(    T o) throws Exception ;
+  }
+  /** 
+ * Marker interface to indicate a wrapper.
+ * @param < T > Type of the wrapped object.
+ * @since 5.2
+ */
+interface Wrapper<T> {
+    T unwrap();
+  }
+}",1,0,1,0
+Multifaceted Abstraction,"/** 
+ * 优惠券管理Service实现类 Created by macro on 2018/8/28.
+ */
+@Service public class SmsCouponServiceImpl implements SmsCouponService {
+  @Autowired private SmsCouponMapper couponMapper;
+  @Autowired private SmsCouponProductRelationMapper productRelationMapper;
+  @Autowired private SmsCouponProductCategoryRelationMapper productCategoryRelationMapper;
+  @Autowired private SmsCouponProductRelationDao productRelationDao;
+  @Autowired private SmsCouponProductCategoryRelationDao productCategoryRelationDao;
+  @Autowired private SmsCouponDao couponDao;
+  @Override public int create(  SmsCouponParam couponParam){
+    couponParam.setCount(couponParam.getPublishCount());
+    couponParam.setUseCount(0);
+    couponParam.setReceiveCount(0);
+    int count=couponMapper.insert(couponParam);
+    if (couponParam.getUseType().equals(2)) {
+      for (      SmsCouponProductRelation productRelation : couponParam.getProductRelationList()) {
+        productRelation.setCouponId(couponParam.getId());
+      }
+      productRelationDao.insertList(couponParam.getProductRelationList());
+    }
+    if (couponParam.getUseType().equals(1)) {
+      for (      SmsCouponProductCategoryRelation couponProductCategoryRelation : couponParam.getProductCategoryRelationList()) {
+        couponProductCategoryRelation.setCouponId(couponParam.getId());
+      }
+      productCategoryRelationDao.insertList(couponParam.getProductCategoryRelationList());
+    }
+    return count;
+  }
+  @Override public int delete(  Long id){
+    int count=couponMapper.deleteByPrimaryKey(id);
+    deleteProductRelation(id);
+    deleteProductCategoryRelation(id);
+    return count;
+  }
+  private void deleteProductCategoryRelation(  Long id){
+    SmsCouponProductCategoryRelationExample productCategoryRelationExample=new SmsCouponProductCategoryRelationExample();
+    productCategoryRelationExample.createCriteria().andCouponIdEqualTo(id);
+    productCategoryRelationMapper.deleteByExample(productCategoryRelationExample);
+  }
+  private void deleteProductRelation(  Long id){
+    SmsCouponProductRelationExample productRelationExample=new SmsCouponProductRelationExample();
+    productRelationExample.createCriteria().andCouponIdEqualTo(id);
+    productRelationMapper.deleteByExample(productRelationExample);
+  }
+  @Override public int update(  Long id,  SmsCouponParam couponParam){
+    couponParam.setId(id);
+    int count=couponMapper.updateByPrimaryKey(couponParam);
+    if (couponParam.getUseType().equals(2)) {
+      for (      SmsCouponProductRelation productRelation : couponParam.getProductRelationList()) {
+        productRelation.setCouponId(couponParam.getId());
+      }
+      deleteProductRelation(id);
+      productRelationDao.insertList(couponParam.getProductRelationList());
+    }
+    if (couponParam.getUseType().equals(1)) {
+      for (      SmsCouponProductCategoryRelation couponProductCategoryRelation : couponParam.getProductCategoryRelationList()) {
+        couponProductCategoryRelation.setCouponId(couponParam.getId());
+      }
+      deleteProductCategoryRelation(id);
+      productCategoryRelationDao.insertList(couponParam.getProductCategoryRelationList());
+    }
+    return count;
+  }
+  @Override public List<SmsCoupon> list(  String name,  Integer type,  Integer pageSize,  Integer pageNum){
+    SmsCouponExample example=new SmsCouponExample();
+    SmsCouponExample.Criteria criteria=example.createCriteria();
+    if (!StrUtil.isEmpty(name)) {
+      criteria.andNameLike(""%"" + name + ""%"");
+    }
+    if (type != null) {
+      criteria.andTypeEqualTo(type);
+    }
+    PageHelper.startPage(pageNum,pageSize);
+    return couponMapper.selectByExample(example);
+  }
+  @Override public SmsCouponParam getItem(  Long id){
+    return couponDao.getItem(id);
+  }
+}",1,0,1,0
+Multifaceted Abstraction,"/** 
+ * 商品属性管理Service Created by macro on 2018/4/26.
+ */
+public interface PmsProductAttributeService {
+  /** 
+ * 根据分类分页获取商品属性
+ * @param cid 分类id
+ * @param type 0->规格；1->参数
+ */
+  List<PmsProductAttribute> getList(  Long cid,  Integer type,  Integer pageSize,  Integer pageNum);
+  /** 
+ * 添加商品属性
+ */
+  @Transactional int create(  PmsProductAttributeParam pmsProductAttributeParam);
+  /** 
+ * 修改商品属性
+ */
+  int update(  Long id,  PmsProductAttributeParam productAttributeParam);
+  /** 
+ * 获取单个商品属性信息
+ */
+  PmsProductAttribute getItem(  Long id);
+  /** 
+ * 批量删除商品属性
+ */
+  @Transactional int delete(  List<Long> ids);
+  /** 
+ * 获取商品分类对应属性列表
+ */
+  List<ProductAttrInfo> getProductAttrInfo(  Long productCategoryId);
+}",0,0,1,1
+Multifaceted Abstraction,"/** 
+ * 系统设置
+ */
+public class SystemConfig {
+  public final static String LITEMALL_WX_INDEX_NEW=""litemall_wx_index_new"";
+  public final static String LITEMALL_WX_INDEX_HOT=""litemall_wx_index_hot"";
+  public final static String LITEMALL_WX_INDEX_BRAND=""litemall_wx_index_brand"";
+  public final static String LITEMALL_WX_INDEX_TOPIC=""litemall_wx_index_topic"";
+  public final static String LITEMALL_WX_INDEX_CATLOG_LIST=""litemall_wx_catlog_list"";
+  public final static String LITEMALL_WX_INDEX_CATLOG_GOODS=""litemall_wx_catlog_goods"";
+  public final static String LITEMALL_WX_SHARE=""litemall_wx_share"";
+  public final static String LITEMALL_EXPRESS_FREIGHT_VALUE=""litemall_express_freight_value"";
+  public final static String LITEMALL_EXPRESS_FREIGHT_MIN=""litemall_express_freight_min"";
+  public final static String LITEMALL_ORDER_UNPAID=""litemall_order_unpaid"";
+  public final static String LITEMALL_ORDER_UNCONFIRM=""litemall_order_unconfirm"";
+  public final static String LITEMALL_ORDER_COMMENT=""litemall_order_comment"";
+  public final static String LITEMALL_MALL_NAME=""litemall_mall_name"";
+  public final static String LITEMALL_MALL_ADDRESS=""litemall_mall_address"";
+  public final static String LITEMALL_MALL_PHONE=""litemall_mall_phone"";
+  public final static String LITEMALL_MALL_QQ=""litemall_mall_qq"";
+  public final static String LITEMALL_MALL_LONGITUDE=""litemall_mall_longitude"";
+  public final static String LITEMALL_MALL_Latitude=""litemall_mall_latitude"";
+  private static Map<String,String> SYSTEM_CONFIGS=new HashMap<>();
+  private static String getConfig(  String keyName){
+    return SYSTEM_CONFIGS.get(keyName);
+  }
+  private static Integer getConfigInt(  String keyName){
+    return Integer.parseInt(SYSTEM_CONFIGS.get(keyName));
+  }
+  private static Boolean getConfigBoolean(  String keyName){
+    return Boolean.valueOf(SYSTEM_CONFIGS.get(keyName));
+  }
+  private static BigDecimal getConfigBigDec(  String keyName){
+    return new BigDecimal(SYSTEM_CONFIGS.get(keyName));
+  }
+  public static Integer getNewLimit(){
+    return getConfigInt(LITEMALL_WX_INDEX_NEW);
+  }
+  public static Integer getHotLimit(){
+    return getConfigInt(LITEMALL_WX_INDEX_HOT);
+  }
+  public static Integer getBrandLimit(){
+    return getConfigInt(LITEMALL_WX_INDEX_BRAND);
+  }
+  public static Integer getTopicLimit(){
+    return getConfigInt(LITEMALL_WX_INDEX_TOPIC);
+  }
+  public static Integer getCatlogListLimit(){
+    return getConfigInt(LITEMALL_WX_INDEX_CATLOG_LIST);
+  }
+  public static Integer getCatlogMoreLimit(){
+    return getConfigInt(LITEMALL_WX_INDEX_CATLOG_GOODS);
+  }
+  public static boolean isAutoCreateShareImage(){
+    return getConfigBoolean(LITEMALL_WX_SHARE);
+  }
+  public static BigDecimal getFreight(){
+    return getConfigBigDec(LITEMALL_EXPRESS_FREIGHT_VALUE);
+  }
+  public static BigDecimal getFreightLimit(){
+    return getConfigBigDec(LITEMALL_EXPRESS_FREIGHT_MIN);
+  }
+  public static Integer getOrderUnpaid(){
+    return getConfigInt(LITEMALL_ORDER_UNPAID);
+  }
+  public static Integer getOrderUnconfirm(){
+    return getConfigInt(LITEMALL_ORDER_UNCONFIRM);
+  }
+  public static Integer getOrderComment(){
+    return getConfigInt(LITEMALL_ORDER_COMMENT);
+  }
+  public static String getMallName(){
+    return getConfig(LITEMALL_MALL_NAME);
+  }
+  public static String getMallAddress(){
+    return getConfig(LITEMALL_MALL_ADDRESS);
+  }
+  public static String getMallPhone(){
+    return getConfig(LITEMALL_MALL_PHONE);
+  }
+  public static String getMallQQ(){
+    return getConfig(LITEMALL_MALL_QQ);
+  }
+  public static String getMallLongitude(){
+    return getConfig(LITEMALL_MALL_LONGITUDE);
+  }
+  public static String getMallLatitude(){
+    return getConfig(LITEMALL_MALL_Latitude);
+  }
+  public static void setConfigs(  Map<String,String> configs){
+    SYSTEM_CONFIGS=configs;
+  }
+  public static void updateConfigs(  Map<String,String> data){
+    for (    Map.Entry<String,String> entry : data.entrySet()) {
+      SYSTEM_CONFIGS.put(entry.getKey(),entry.getValue());
+    }
+  }
+}",0,0,1,1
+Multifaceted Abstraction,"public interface CmsPageMapper {
+  long countByExample(  CmsPageExample example);
+  int deleteByExample(  CmsPageExample example);
+  int deleteByPrimaryKey(  Integer pageId);
+  int insert(  CmsPage record);
+  int insertSelective(  CmsPage record);
+  List<CmsPage> selectByExampleWithBLOBs(  CmsPageExample example);
+  List<CmsPage> selectByExample(  CmsPageExample example);
+  CmsPage selectByPrimaryKey(  Integer pageId);
+  int updateByExampleSelective(  @Param(""record"") CmsPage record,  @Param(""example"") CmsPageExample example);
+  int updateByExampleWithBLOBs(  @Param(""record"") CmsPage record,  @Param(""example"") CmsPageExample example);
+  int updateByExample(  @Param(""record"") CmsPage record,  @Param(""example"") CmsPageExample example);
+  int updateByPrimaryKeySelective(  CmsPage record);
+  int updateByPrimaryKeyWithBLOBs(  CmsPage record);
+  int updateByPrimaryKey(  CmsPage record);
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * 全局常量 Created by shuzheng on 2017/2/18.
+ */
+public class BaseConstants {
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * UpmsRoleService实现 Created by shuzheng on 2017/3/20.
+ */
+@Service @Transactional @BaseService public class UpmsRoleServiceImpl extends BaseServiceImpl<UpmsRoleMapper,UpmsRole,UpmsRoleExample> implements UpmsRoleService {
+  private static final Logger LOGGER=LoggerFactory.getLogger(UpmsRoleServiceImpl.class);
+  @Autowired UpmsRoleMapper upmsRoleMapper;
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/08/14 desc  : test MapUtils </pre>
+ */
+public class MapUtilsTest extends BaseTest {
+  @Test public void newUnmodifiableMap(){
+    System.out.println(MapUtils.newUnmodifiableMap(Pair.create(0,""0""),Pair.create(1,""1""),Pair.create(2,""2""),Pair.create(3,""3"")));
+  }
+  @Test public void newHashMap(){
+    System.out.println(MapUtils.newHashMap(Pair.create(0,""0""),Pair.create(1,""1""),Pair.create(2,""2""),Pair.create(3,""3"")));
+  }
+  @Test public void newLinkedHashMap(){
+    System.out.println(MapUtils.newLinkedHashMap(Pair.create(0,""0""),Pair.create(1,""1""),Pair.create(2,""2""),Pair.create(3,""3"")));
+  }
+  @Test public void newTreeMap(){
+    System.out.println(MapUtils.newTreeMap(new Comparator<Integer>(){
+      @Override public int compare(      Integer o1,      Integer o2){
+        return o2 - o1;
+      }
+    }
+,Pair.create(0,""0""),Pair.create(1,""1""),Pair.create(2,""2""),Pair.create(3,""3"")));
+  }
+  @Test public void newHashTable(){
+    System.out.println(MapUtils.newHashTable(Pair.create(0,""0""),Pair.create(1,""1""),Pair.create(2,""2""),Pair.create(3,""3"")));
+  }
+  @Test public void isEmpty(){
+    Assert.assertTrue(MapUtils.isEmpty(null));
+    Assert.assertTrue(MapUtils.isEmpty(MapUtils.newHashMap()));
+    Assert.assertFalse(MapUtils.isEmpty(MapUtils.newHashMap(Pair.create(0,0))));
+  }
+  @Test public void isNotEmpty(){
+    Assert.assertFalse(MapUtils.isNotEmpty(null));
+    Assert.assertFalse(MapUtils.isNotEmpty(MapUtils.newHashMap()));
+    Assert.assertTrue(MapUtils.isNotEmpty(MapUtils.newHashMap(Pair.create(0,0))));
+  }
+  @Test public void size(){
+    Assert.assertEquals(0,MapUtils.size(null));
+    Assert.assertEquals(0,MapUtils.size(MapUtils.newHashMap()));
+    Assert.assertEquals(1,MapUtils.size(MapUtils.newHashMap(Pair.create(0,0))));
+  }
+  @Test public void forAllDo(){
+    MapUtils.forAllDo(MapUtils.newHashMap(Pair.create(0,""0""),Pair.create(1,""1""),Pair.create(2,""2""),Pair.create(3,""3"")),new MapUtils.Closure<Integer,String>(){
+      @Override public void execute(      Integer key,      String value){
+        System.out.println(key + ""="" + value);
+      }
+    }
+);
+  }
+  @Test public void transform(){
+    Map<String,String> transform=MapUtils.transform(MapUtils.newHashMap(Pair.create(0,""0""),Pair.create(1,""1""),Pair.create(2,""2""),Pair.create(3,""3"")),new MapUtils.Transformer<Integer,String,String,String>(){
+      @Override public Pair<String,String> transform(      Integer integer,      String s){
+        return Pair.create(""StringKey"" + integer,s);
+      }
+    }
+);
+    System.out.println(transform);
+  }
+}",1,0,0,0
+Multifaceted Abstraction,"public class UpmsUserOrganization implements Serializable {
+  /** 
+ * 编号
+ * @mbg.generated
+ */
+  private Integer userOrganizationId;
+  /** 
+ * 用户编号
+ * @mbg.generated
+ */
+  private Integer userId;
+  /** 
+ * 组织编号
+ * @mbg.generated
+ */
+  private Integer organizationId;
+  private static final long serialVersionUID=1L;
+  public Integer getUserOrganizationId(){
+    return userOrganizationId;
+  }
+  public void setUserOrganizationId(  Integer userOrganizationId){
+    this.userOrganizationId=userOrganizationId;
+  }
+  public Integer getUserId(){
+    return userId;
+  }
+  public void setUserId(  Integer userId){
+    this.userId=userId;
+  }
+  public Integer getOrganizationId(){
+    return organizationId;
+  }
+  public void setOrganizationId(  Integer organizationId){
+    this.organizationId=organizationId;
+  }
+  @Override public String toString(){
+    StringBuilder sb=new StringBuilder();
+    sb.append(getClass().getSimpleName());
+    sb.append("" ["");
+    sb.append(""Hash = "").append(hashCode());
+    sb.append("", userOrganizationId="").append(userOrganizationId);
+    sb.append("", userId="").append(userId);
+    sb.append("", organizationId="").append(organizationId);
+    sb.append(""]"");
+    return sb.toString();
+  }
+  @Override public boolean equals(  Object that){
+    if (this == that) {
+      return true;
+    }
+    if (that == null) {
+      return false;
+    }
+    if (getClass() != that.getClass()) {
+      return false;
+    }
+    UpmsUserOrganization other=(UpmsUserOrganization)that;
+    return (this.getUserOrganizationId() == null ? other.getUserOrganizationId() == null : this.getUserOrganizationId().equals(other.getUserOrganizationId())) && (this.getUserId() == null ? other.getUserId() == null : this.getUserId().equals(other.getUserId())) && (this.getOrganizationId() == null ? other.getOrganizationId() == null : this.getOrganizationId().equals(other.getOrganizationId()));
+  }
+  @Override public int hashCode(){
+    final int prime=31;
+    int result=1;
+    result=prime * result + ((getUserOrganizationId() == null) ? 0 : getUserOrganizationId().hashCode());
+    result=prime * result + ((getUserId() == null) ? 0 : getUserId().hashCode());
+    result=prime * result + ((getOrganizationId() == null) ? 0 : getOrganizationId().hashCode());
+    return result;
+  }
+}",1,0,0,0
+Multifaceted Abstraction,"/** 
+ * 搜索控制器 Created by shuzheng on 2017/3/26.
+ */
+@Controller @RequestMapping(value=""/search"") public class SearchController extends BaseController {
+  private static final Logger LOGGER=LoggerFactory.getLogger(SearchController.class);
+  @Autowired private CmsArticleService cmsArticleService;
+  @RequestMapping(value=""/{keyword}"",method=RequestMethod.GET) public String index(  @PathVariable(""keyword"") String keyword,  @RequestParam(required=false,defaultValue=""1"",value=""page"") int page,  @RequestParam(required=false,defaultValue=""orders"",value=""sort"") String sort,  @RequestParam(required=false,defaultValue=""desc"",value=""order"") String order,  HttpServletRequest request,  Model model){
+    int rows=10;
+    CmsArticleExample cmsArticleExample=new CmsArticleExample();
+    cmsArticleExample.createCriteria().andStatusEqualTo((byte)1).andTitleLike(keyword);
+    if (!StringUtils.isBlank(sort) && !StringUtils.isBlank(order)) {
+      cmsArticleExample.setOrderByClause(sort + "" "" + order);
+    }
+    List<CmsArticle> articles=cmsArticleService.selectByExampleForOffsetPage(cmsArticleExample,(page - 1) * rows,rows);
+    model.addAttribute(""articles"",articles);
+    long total=cmsArticleService.countByExample(cmsArticleExample);
+    Paginator paginator=new Paginator(total,page,rows,request);
+    model.addAttribute(""paginator"",paginator);
+    return thymeleaf(""/search/index"");
+  }
+}",1,0,0,0
+Multifaceted Abstraction,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/11/12 desc  : </pre>
+ */
+public interface DialogLayoutCallback {
+  int bindTheme();
+  int bindLayout();
+  void initView(  BaseDialogFragment dialog,  View contentView);
+  void setWindowStyle(  Window window);
+  void onCancel(  BaseDialogFragment dialog);
+  void onDismiss(  BaseDialogFragment dialog);
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * 支持加密配置文件插件 Created by ZhangShuzheng on 2017/2/4.
+ */
+public class EncryptPropertyPlaceholderConfigurer extends PropertyPlaceholderConfigurer {
+  private String[] propertyNames={""master.jdbc.password"",""slave.jdbc.password"",""generator.jdbc.password"",""master.redis.password""};
+  /** 
+ * 解密指定propertyName的加密属性值
+ * @param propertyName
+ * @param propertyValue
+ * @return
+ */
+  @Override protected String convertProperty(  String propertyName,  String propertyValue){
+    for (    String p : propertyNames) {
+      if (p.equalsIgnoreCase(propertyName)) {
+        return AESUtil.aesDecode(propertyValue);
+      }
+    }
+    return super.convertProperty(propertyName,propertyValue);
+  }
+}",0,0,0,0
+Multifaceted Abstraction,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/11/26 desc  : </pre>
+ */
+public class MvpPresenter extends BasePresenter<MvpView> implements MvpMvp.Presenter {
+  @Override public void onBindView(){
+  }
+  @Override public void updateMsg(){
+    getView().setLoadingVisible(true);
+    getModel(MvpModel.class).requestUpdateMsg(new Utils.Consumer<String>(){
+      @Override public void accept(      String s){
+        if (isAlive()) {
+          getView().showMsg(s);
+          getView().setLoadingVisible(false);
+        }
+ else {
+          LogUtils.iTag(MvpView.TAG,""destroyed"");
+        }
+      }
+    }
+);
+  }
+}",0,1,0,0
+Multifaceted Abstraction,"/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/01/12 desc  : </pre>
+ */
+public class Test3 {
+  public Object n;
+  public MethodType methodType;
+  public void method(){
+    this.n=null;
+    this.methodType=MethodType.NO_ARGS;
+  }
+  public void method(  Integer n1){
+    this.n=n1;
+    this.methodType=MethodType.INTEGER;
+  }
+  public void method(  Number n1){
+    this.n=n1;
+    this.methodType=MethodType.NUMBER;
+  }
+  public void method(  Object n1){
+    this.n=n1;
+    this.methodType=MethodType.OBJECT;
+  }
+  public static enum MethodType {  NO_ARGS,   INTEGER,   NUMBER,   OBJECT}
+}",1,1,0,0
