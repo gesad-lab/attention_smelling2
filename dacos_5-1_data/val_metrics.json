@@ -1,0 +1,53 @@
+{
+    "Long_Method": {
+        "exp1": {
+            "accuracy": 0.84,
+            "f1_score": 0.8333333333333334,
+            "auc": 0.8666666666666667
+        },
+        "exp2": {
+            "accuracy": 0.88,
+            "f1_score": 0.8235294117647058,
+            "auc": 0.85
+        },
+        "exp3": {
+            "accuracy": 0.96,
+            "f1_score": 0.9473684210526315,
+            "auc": 0.95
+        }
+    },
+    "Long_Parameter_List": {
+        "exp1": {
+            "accuracy": 0.9545454545454546,
+            "f1_score": 0.96,
+            "auc": 0.9615384615384616
+        },
+        "exp2": {
+            "accuracy": 1.0,
+            "f1_score": 1.0,
+            "auc": 1.0
+        },
+        "exp3": {
+            "accuracy": 1.0,
+            "f1_score": 1.0,
+            "auc": 1.0
+        }
+    },
+    "Multi_Abstraction": {
+        "exp1": {
+            "accuracy": 0.6666666666666666,
+            "f1_score": 0.15384615384615385,
+            "auc": 0.4930555555555556
+        },
+        "exp2": {
+            "accuracy": 0.7272727272727273,
+            "f1_score": 0.0,
+            "auc": 0.5
+        },
+        "exp3": {
+            "accuracy": 0.7272727272727273,
+            "f1_score": 0.0,
+            "auc": 0.5
+        }
+    }
+}

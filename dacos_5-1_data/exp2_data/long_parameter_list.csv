@@ -1,0 +1,1427 @@
+llm_classification,method_source,llm_user_msg,llm_prompt_messages,llm_raw_response,llm_full_prompt,llm_error,is_long_list,llm_error_type,llm_payload
+True,"@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));
+  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));
+  return true;
+}","
+*** SOURCE CODE: BEGIN ***
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));
+  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));
+  return true;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){\n  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));\n  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));\n  return true;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));
+  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));
+  return true;
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){\n  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));\n  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));\n  return true;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}","
+*** SOURCE CODE: BEGIN ***
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){\n  Paint.Style style=p.getStyle();\n  int color=p.getColor();\n  p.setStyle(Paint.Style.FILL);\n  p.setColor(this.color);\n  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);\n  p.setStyle(style);\n  p.setColor(color);\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){\n  Paint.Style style=p.getStyle();\n  int color=p.getColor();\n  p.setStyle(Paint.Style.FILL);\n  p.setColor(this.color);\n  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);\n  p.setStyle(style);\n  p.setColor(color);\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"public abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);","
+*** SOURCE CODE: BEGIN ***
+public abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"public abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);","
+*** SOURCE CODE: BEGIN ***
+public abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"static void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);
+}","
+*** SOURCE CODE: BEGIN ***
+static void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nstatic void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+static void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nstatic void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new CopyOnWriteArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(tag,className,funName,paramType,paramName,sticky,threadMode,priority));
+}","
+*** SOURCE CODE: BEGIN ***
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new CopyOnWriteArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(tag,className,funName,paramType,paramName,sticky,threadMode,priority));
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){\n  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);\n}\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);\n  if (busInfoList == null) {\n    busInfoList=new CopyOnWriteArrayList<>();\n    mTag_BusInfoListMap.put(tag,busInfoList);\n  }\n  busInfoList.add(new BusInfo(tag,className,funName,paramType,paramName,sticky,threadMode,priority));\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new CopyOnWriteArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(tag,className,funName,paramType,paramName,sticky,threadMode,priority));
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){\n  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);\n}\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);\n  if (busInfoList == null) {\n    busInfoList=new CopyOnWriteArrayList<>();\n    mTag_BusInfoListMap.put(tag,busInfoList);\n  }\n  busInfoList.add(new BusInfo(tag,className,funName,paramType,paramName,sticky,threadMode,priority));\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"BusInfo(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  this.tag=tag;
+  this.className=className;
+  this.funName=funName;
+  this.paramType=paramType;
+  this.paramName=paramName;
+  this.sticky=sticky;
+  this.threadMode=threadMode;
+  this.priority=priority;
+  this.subClassNames=new CopyOnWriteArrayList<>();
+}","
+*** SOURCE CODE: BEGIN ***
+BusInfo(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  this.tag=tag;
+  this.className=className;
+  this.funName=funName;
+  this.paramType=paramType;
+  this.paramName=paramName;
+  this.sticky=sticky;
+  this.threadMode=threadMode;
+  this.priority=priority;
+  this.subClassNames=new CopyOnWriteArrayList<>();
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nBusInfo(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  this.tag=tag;\n  this.className=className;\n  this.funName=funName;\n  this.paramType=paramType;\n  this.paramName=paramName;\n  this.sticky=sticky;\n  this.threadMode=threadMode;\n  this.priority=priority;\n  this.subClassNames=new CopyOnWriteArrayList<>();\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+BusInfo(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  this.tag=tag;
+  this.className=className;
+  this.funName=funName;
+  this.paramType=paramType;
+  this.paramName=paramName;
+  this.sticky=sticky;
+  this.threadMode=threadMode;
+  this.priority=priority;
+  this.subClassNames=new CopyOnWriteArrayList<>();
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nBusInfo(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  this.tag=tag;\n  this.className=className;\n  this.funName=funName;\n  this.paramType=paramType;\n  this.paramName=paramName;\n  this.sticky=sticky;\n  this.threadMode=threadMode;\n  this.priority=priority;\n  this.subClassNames=new CopyOnWriteArrayList<>();\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"public AppInfo(String packageName,String name,Drawable icon,String packagePath,String versionName,int versionCode,int minSdkVersion,int targetSdkVersion,boolean isSystem){
+  this.setName(name);
+  this.setIcon(icon);
+  this.setPackageName(packageName);
+  this.setPackagePath(packagePath);
+  this.setVersionName(versionName);
+  this.setVersionCode(versionCode);
+  this.setMinSdkVersion(minSdkVersion);
+  this.setTargetSdkVersion(targetSdkVersion);
+  this.setSystem(isSystem);
+}","
+*** SOURCE CODE: BEGIN ***
+public AppInfo(String packageName,String name,Drawable icon,String packagePath,String versionName,int versionCode,int minSdkVersion,int targetSdkVersion,boolean isSystem){
+  this.setName(name);
+  this.setIcon(icon);
+  this.setPackageName(packageName);
+  this.setPackagePath(packagePath);
+  this.setVersionName(versionName);
+  this.setVersionCode(versionCode);
+  this.setMinSdkVersion(minSdkVersion);
+  this.setTargetSdkVersion(targetSdkVersion);
+  this.setSystem(isSystem);
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic AppInfo(String packageName,String name,Drawable icon,String packagePath,String versionName,int versionCode,int minSdkVersion,int targetSdkVersion,boolean isSystem){\n  this.setName(name);\n  this.setIcon(icon);\n  this.setPackageName(packageName);\n  this.setPackagePath(packagePath);\n  this.setVersionName(versionName);\n  this.setVersionCode(versionCode);\n  this.setMinSdkVersion(minSdkVersion);\n  this.setTargetSdkVersion(targetSdkVersion);\n  this.setSystem(isSystem);\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public AppInfo(String packageName,String name,Drawable icon,String packagePath,String versionName,int versionCode,int minSdkVersion,int targetSdkVersion,boolean isSystem){
+  this.setName(name);
+  this.setIcon(icon);
+  this.setPackageName(packageName);
+  this.setPackagePath(packagePath);
+  this.setVersionName(versionName);
+  this.setVersionCode(versionCode);
+  this.setMinSdkVersion(minSdkVersion);
+  this.setTargetSdkVersion(targetSdkVersion);
+  this.setSystem(isSystem);
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic AppInfo(String packageName,String name,Drawable icon,String packagePath,String versionName,int versionCode,int minSdkVersion,int targetSdkVersion,boolean isSystem){\n  this.setName(name);\n  this.setIcon(icon);\n  this.setPackageName(packageName);\n  this.setPackagePath(packagePath);\n  this.setVersionName(versionName);\n  this.setVersionCode(versionCode);\n  this.setMinSdkVersion(minSdkVersion);\n  this.setTargetSdkVersion(targetSdkVersion);\n  this.setSystem(isSystem);\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout l){
+  if (((Spanned)text).getSpanStart(this) == start) {
+    Paint.Style style=p.getStyle();
+    int oldColor=0;
+    oldColor=p.getColor();
+    p.setColor(color);
+    p.setStyle(Paint.Style.FILL);
+    if (c.isHardwareAccelerated()) {
+      if (sBulletPath == null) {
+        sBulletPath=new Path();
+        sBulletPath.addCircle(0.0f,0.0f,radius,Path.Direction.CW);
+      }
+      c.save();
+      c.translate(x + dir * radius,(top + bottom) / 2.0f);
+      c.drawPath(sBulletPath,p);
+      c.restore();
+    }
+ else {
+      c.drawCircle(x + dir * radius,(top + bottom) / 2.0f,radius,p);
+    }
+    p.setColor(oldColor);
+    p.setStyle(style);
+  }
+}","
+*** SOURCE CODE: BEGIN ***
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout l){
+  if (((Spanned)text).getSpanStart(this) == start) {
+    Paint.Style style=p.getStyle();
+    int oldColor=0;
+    oldColor=p.getColor();
+    p.setColor(color);
+    p.setStyle(Paint.Style.FILL);
+    if (c.isHardwareAccelerated()) {
+      if (sBulletPath == null) {
+        sBulletPath=new Path();
+        sBulletPath.addCircle(0.0f,0.0f,radius,Path.Direction.CW);
+      }
+      c.save();
+      c.translate(x + dir * radius,(top + bottom) / 2.0f);
+      c.drawPath(sBulletPath,p);
+      c.restore();
+    }
+ else {
+      c.drawCircle(x + dir * radius,(top + bottom) / 2.0f,radius,p);
+    }
+    p.setColor(oldColor);
+    p.setStyle(style);
+  }
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){\n  Paint.Style style=p.getStyle();\n  int color=p.getColor();\n  p.setStyle(Paint.Style.FILL);\n  p.setColor(this.color);\n  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);\n  p.setStyle(style);\n  p.setColor(color);\n}\npublic void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout l){\n  if (((Spanned)text).getSpanStart(this) == start) {\n    Paint.Style style=p.getStyle();\n    int oldColor=0;\n    oldColor=p.getColor();\n    p.setColor(color);\n    p.setStyle(Paint.Style.FILL);\n    if (c.isHardwareAccelerated()) {\n      if (sBulletPath == null) {\n        sBulletPath=new Path();\n        sBulletPath.addCircle(0.0f,0.0f,radius,Path.Direction.CW);\n      }\n      c.save();\n      c.translate(x + dir * radius,(top + bottom) / 2.0f);\n      c.drawPath(sBulletPath,p);\n      c.restore();\n    }\n else {\n      c.drawCircle(x + dir * radius,(top + bottom) / 2.0f,radius,p);\n    }\n    p.setColor(oldColor);\n    p.setStyle(style);\n  }\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout l){
+  if (((Spanned)text).getSpanStart(this) == start) {
+    Paint.Style style=p.getStyle();
+    int oldColor=0;
+    oldColor=p.getColor();
+    p.setColor(color);
+    p.setStyle(Paint.Style.FILL);
+    if (c.isHardwareAccelerated()) {
+      if (sBulletPath == null) {
+        sBulletPath=new Path();
+        sBulletPath.addCircle(0.0f,0.0f,radius,Path.Direction.CW);
+      }
+      c.save();
+      c.translate(x + dir * radius,(top + bottom) / 2.0f);
+      c.drawPath(sBulletPath,p);
+      c.restore();
+    }
+ else {
+      c.drawCircle(x + dir * radius,(top + bottom) / 2.0f,radius,p);
+    }
+    p.setColor(oldColor);
+    p.setStyle(style);
+  }
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){\n  Paint.Style style=p.getStyle();\n  int color=p.getColor();\n  p.setStyle(Paint.Style.FILL);\n  p.setColor(this.color);\n  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);\n  p.setStyle(style);\n  p.setColor(color);\n}\npublic void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout l){\n  if (((Spanned)text).getSpanStart(this) == start) {\n    Paint.Style style=p.getStyle();\n    int oldColor=0;\n    oldColor=p.getColor();\n    p.setColor(color);\n    p.setStyle(Paint.Style.FILL);\n    if (c.isHardwareAccelerated()) {\n      if (sBulletPath == null) {\n        sBulletPath=new Path();\n        sBulletPath.addCircle(0.0f,0.0f,radius,Path.Direction.CW);\n      }\n      c.save();\n      c.translate(x + dir * radius,(top + bottom) / 2.0f);\n      c.drawPath(sBulletPath,p);\n      c.restore();\n    }\n else {\n      c.drawCircle(x + dir * radius,(top + bottom) / 2.0f,radius,p);\n    }\n    p.setColor(oldColor);\n    p.setStyle(style);\n  }\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"@Override public void draw(@NonNull Canvas canvas,CharSequence text,int start,int end,float x,int top,int y,int bottom,@NonNull Paint paint){
+  text=text.subSequence(start,end);
+  Paint.FontMetricsInt fm=paint.getFontMetricsInt();
+  canvas.drawText(text.toString(),x,y - ((y + fm.descent + y+ fm.ascent) / 2 - (bottom + top) / 2),paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,@IntRange(from=0) final int start,@IntRange(from=0) final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  canvas.drawRect(x,top,x + width,bottom,this.paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,final int start,final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  Drawable d=getCachedDrawable();
+  Rect rect=d.getBounds();
+  canvas.save();
+  float transY;
+  int lineHeight=bottom - top;
+  if (rect.height() < lineHeight) {
+    if (mVerticalAlignment == ALIGN_TOP) {
+      transY=top;
+    }
+ else     if (mVerticalAlignment == ALIGN_CENTER) {
+      transY=(bottom + top - rect.height()) / 2;
+    }
+ else     if (mVerticalAlignment == ALIGN_BASELINE) {
+      transY=y - rect.height();
+    }
+ else {
+      transY=bottom - rect.height();
+    }
+    canvas.translate(x,transY);
+  }
+ else {
+    canvas.translate(x,top);
+  }
+  d.draw(canvas);
+  canvas.restore();
+}","
+*** SOURCE CODE: BEGIN ***
+@Override public void draw(@NonNull Canvas canvas,CharSequence text,int start,int end,float x,int top,int y,int bottom,@NonNull Paint paint){
+  text=text.subSequence(start,end);
+  Paint.FontMetricsInt fm=paint.getFontMetricsInt();
+  canvas.drawText(text.toString(),x,y - ((y + fm.descent + y+ fm.ascent) / 2 - (bottom + top) / 2),paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,@IntRange(from=0) final int start,@IntRange(from=0) final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  canvas.drawRect(x,top,x + width,bottom,this.paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,final int start,final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  Drawable d=getCachedDrawable();
+  Rect rect=d.getBounds();
+  canvas.save();
+  float transY;
+  int lineHeight=bottom - top;
+  if (rect.height() < lineHeight) {
+    if (mVerticalAlignment == ALIGN_TOP) {
+      transY=top;
+    }
+ else     if (mVerticalAlignment == ALIGN_CENTER) {
+      transY=(bottom + top - rect.height()) / 2;
+    }
+ else     if (mVerticalAlignment == ALIGN_BASELINE) {
+      transY=y - rect.height();
+    }
+ else {
+      transY=bottom - rect.height();
+    }
+    canvas.translate(x,transY);
+  }
+ else {
+    canvas.translate(x,top);
+  }
+  d.draw(canvas);
+  canvas.restore();
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public void draw(@NonNull Canvas canvas,CharSequence text,int start,int end,float x,int top,int y,int bottom,@NonNull Paint paint){\n  text=text.subSequence(start,end);\n  Paint.FontMetricsInt fm=paint.getFontMetricsInt();\n  canvas.drawText(text.toString(),x,y - ((y + fm.descent + y+ fm.ascent) / 2 - (bottom + top) / 2),paint);\n}\n@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,@IntRange(from=0) final int start,@IntRange(from=0) final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){\n  canvas.drawRect(x,top,x + width,bottom,this.paint);\n}\n@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,final int start,final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){\n  Drawable d=getCachedDrawable();\n  Rect rect=d.getBounds();\n  canvas.save();\n  float transY;\n  int lineHeight=bottom - top;\n  if (rect.height() < lineHeight) {\n    if (mVerticalAlignment == ALIGN_TOP) {\n      transY=top;\n    }\n else     if (mVerticalAlignment == ALIGN_CENTER) {\n      transY=(bottom + top - rect.height()) / 2;\n    }\n else     if (mVerticalAlignment == ALIGN_BASELINE) {\n      transY=y - rect.height();\n    }\n else {\n      transY=bottom - rect.height();\n    }\n    canvas.translate(x,transY);\n  }\n else {\n    canvas.translate(x,top);\n  }\n  d.draw(canvas);\n  canvas.restore();\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+@Override public void draw(@NonNull Canvas canvas,CharSequence text,int start,int end,float x,int top,int y,int bottom,@NonNull Paint paint){
+  text=text.subSequence(start,end);
+  Paint.FontMetricsInt fm=paint.getFontMetricsInt();
+  canvas.drawText(text.toString(),x,y - ((y + fm.descent + y+ fm.ascent) / 2 - (bottom + top) / 2),paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,@IntRange(from=0) final int start,@IntRange(from=0) final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  canvas.drawRect(x,top,x + width,bottom,this.paint);
+}
+@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,final int start,final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){
+  Drawable d=getCachedDrawable();
+  Rect rect=d.getBounds();
+  canvas.save();
+  float transY;
+  int lineHeight=bottom - top;
+  if (rect.height() < lineHeight) {
+    if (mVerticalAlignment == ALIGN_TOP) {
+      transY=top;
+    }
+ else     if (mVerticalAlignment == ALIGN_CENTER) {
+      transY=(bottom + top - rect.height()) / 2;
+    }
+ else     if (mVerticalAlignment == ALIGN_BASELINE) {
+      transY=y - rect.height();
+    }
+ else {
+      transY=bottom - rect.height();
+    }
+    canvas.translate(x,transY);
+  }
+ else {
+    canvas.translate(x,top);
+  }
+  d.draw(canvas);
+  canvas.restore();
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public void draw(@NonNull Canvas canvas,CharSequence text,int start,int end,float x,int top,int y,int bottom,@NonNull Paint paint){\n  text=text.subSequence(start,end);\n  Paint.FontMetricsInt fm=paint.getFontMetricsInt();\n  canvas.drawText(text.toString(),x,y - ((y + fm.descent + y+ fm.ascent) / 2 - (bottom + top) / 2),paint);\n}\n@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,@IntRange(from=0) final int start,@IntRange(from=0) final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){\n  canvas.drawRect(x,top,x + width,bottom,this.paint);\n}\n@Override public void draw(@NonNull final Canvas canvas,final CharSequence text,final int start,final int end,final float x,final int top,final int y,final int bottom,@NonNull final Paint paint){\n  Drawable d=getCachedDrawable();\n  Rect rect=d.getBounds();\n  canvas.save();\n  float transY;\n  int lineHeight=bottom - top;\n  if (rect.height() < lineHeight) {\n    if (mVerticalAlignment == ALIGN_TOP) {\n      transY=top;\n    }\n else     if (mVerticalAlignment == ALIGN_CENTER) {\n      transY=(bottom + top - rect.height()) / 2;\n    }\n else     if (mVerticalAlignment == ALIGN_BASELINE) {\n      transY=y - rect.height();\n    }\n else {\n      transY=bottom - rect.height();\n    }\n    canvas.translate(x,transY);\n  }\n else {\n    canvas.translate(x,top);\n  }\n  d.draw(canvas);\n  canvas.restore();\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new ArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(className,funName,paramType,paramName,sticky,threadMode,priority));
+}","
+*** SOURCE CODE: BEGIN ***
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new ArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(className,funName,paramType,paramName,sticky,threadMode,priority));
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){\n  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);\n}\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);\n  if (busInfoList == null) {\n    busInfoList=new ArrayList<>();\n    mTag_BusInfoListMap.put(tag,busInfoList);\n  }\n  busInfoList.add(new BusInfo(className,funName,paramType,paramName,sticky,threadMode,priority));\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){
+  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);
+}
+private void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);
+  if (busInfoList == null) {
+    busInfoList=new ArrayList<>();
+    mTag_BusInfoListMap.put(tag,busInfoList);
+  }
+  busInfoList.add(new BusInfo(className,funName,paramType,paramName,sticky,threadMode,priority));
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode){\n  registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,0);\n}\nprivate void registerBus(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){\n  List<BusInfo> busInfoList=mTag_BusInfoListMap.get(tag);\n  if (busInfoList == null) {\n    busInfoList=new ArrayList<>();\n    mTag_BusInfoListMap.put(tag,busInfoList);\n  }\n  busInfoList.add(new BusInfo(className,funName,paramType,paramName,sticky,threadMode,priority));\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  mLayoutParams.y=Math.min(Math.max(mLayoutParams.y + dy,0),WindowHelper.getAppWindowHeight() - bcfRootLayout.getHeight());
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  return true;
+}
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,final int dy,int totalX,int totalY,MotionEvent event){
+  ViewGroup.LayoutParams layoutParams=bcfRootLayout.getLayoutParams();
+  layoutParams.height=Math.min(Math.max(bcfRootLayout.getHeight() + dy,minHeight),mLayoutParams.height);
+  bcfRootLayout.setLayoutParams(layoutParams);
+  return true;
+}","
+*** SOURCE CODE: BEGIN ***
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  mLayoutParams.y=Math.min(Math.max(mLayoutParams.y + dy,0),WindowHelper.getAppWindowHeight() - bcfRootLayout.getHeight());
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  return true;
+}
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,final int dy,int totalX,int totalY,MotionEvent event){
+  ViewGroup.LayoutParams layoutParams=bcfRootLayout.getLayoutParams();
+  layoutParams.height=Math.min(Math.max(bcfRootLayout.getHeight() + dy,minHeight),mLayoutParams.height);
+  bcfRootLayout.setLayoutParams(layoutParams);
+  return true;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){\n  mLayoutParams.y=Math.min(Math.max(mLayoutParams.y + dy,0),WindowHelper.getAppWindowHeight() - bcfRootLayout.getHeight());\n  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);\n  return true;\n}\n@Override public boolean onMove(View view,int direction,int x,int y,int dx,final int dy,int totalX,int totalY,MotionEvent event){\n  ViewGroup.LayoutParams layoutParams=bcfRootLayout.getLayoutParams();\n  layoutParams.height=Math.min(Math.max(bcfRootLayout.getHeight() + dy,minHeight),mLayoutParams.height);\n  bcfRootLayout.setLayoutParams(layoutParams);\n  return true;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  mLayoutParams.y=Math.min(Math.max(mLayoutParams.y + dy,0),WindowHelper.getAppWindowHeight() - bcfRootLayout.getHeight());
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  return true;
+}
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,final int dy,int totalX,int totalY,MotionEvent event){
+  ViewGroup.LayoutParams layoutParams=bcfRootLayout.getLayoutParams();
+  layoutParams.height=Math.min(Math.max(bcfRootLayout.getHeight() + dy,minHeight),mLayoutParams.height);
+  bcfRootLayout.setLayoutParams(layoutParams);
+  return true;
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){\n  mLayoutParams.y=Math.min(Math.max(mLayoutParams.y + dy,0),WindowHelper.getAppWindowHeight() - bcfRootLayout.getHeight());\n  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);\n  return true;\n}\n@Override public boolean onMove(View view,int direction,int x,int y,int dx,final int dy,int totalX,int totalY,MotionEvent event){\n  ViewGroup.LayoutParams layoutParams=bcfRootLayout.getLayoutParams();\n  layoutParams.height=Math.min(Math.max(bcfRootLayout.getHeight() + dy,minHeight),mLayoutParams.height);\n  bcfRootLayout.setLayoutParams(layoutParams);\n  return true;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+True,"@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  DebugConfig.saveViewY(BaseContentFloatView.this,mLayoutParams.y);
+  return true;
+}
+@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  mLayoutParams.height=bcfRootLayout.getHeight();
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  DebugConfig.saveViewHeight(BaseContentFloatView.this,mLayoutParams.height);
+  return true;
+}","
+*** SOURCE CODE: BEGIN ***
+@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  DebugConfig.saveViewY(BaseContentFloatView.this,mLayoutParams.y);
+  return true;
+}
+@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  mLayoutParams.height=bcfRootLayout.getHeight();
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  DebugConfig.saveViewHeight(BaseContentFloatView.this,mLayoutParams.height);
+  return true;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){\n  DebugConfig.saveViewY(BaseContentFloatView.this,mLayoutParams.y);\n  return true;\n}\n@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){\n  mLayoutParams.height=bcfRootLayout.getHeight();\n  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);\n  DebugConfig.saveViewHeight(BaseContentFloatView.this,mLayoutParams.height);\n  return true;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""True""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  DebugConfig.saveViewY(BaseContentFloatView.this,mLayoutParams.y);
+  return true;
+}
+@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){
+  mLayoutParams.height=bcfRootLayout.getHeight();
+  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);
+  DebugConfig.saveViewHeight(BaseContentFloatView.this,mLayoutParams.height);
+  return true;
+}
+*** SOURCE CODE: END ***
+",,True,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\n@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){\n  DebugConfig.saveViewY(BaseContentFloatView.this,mLayoutParams.y);\n  return true;\n}\n@Override public boolean onStop(View view,int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event){\n  mLayoutParams.height=bcfRootLayout.getHeight();\n  WindowHelper.updateViewLayout(BaseContentFloatView.this,mLayoutParams);\n  DebugConfig.saveViewHeight(BaseContentFloatView.this,mLayoutParams.height);\n  return true;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,int deleteByExample(SmsCouponExample example);,"
+*** SOURCE CODE: BEGIN ***
+int deleteByExample(SmsCouponExample example);
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nint deleteByExample(SmsCouponExample example);\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+int deleteByExample(SmsCouponExample example);
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nint deleteByExample(SmsCouponExample example);\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,OmsOrder selectByPrimaryKey(Long id);,"
+*** SOURCE CODE: BEGIN ***
+OmsOrder selectByPrimaryKey(Long id);
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nOmsOrder selectByPrimaryKey(Long id);\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+OmsOrder selectByPrimaryKey(Long id);
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\nOmsOrder selectByPrimaryKey(Long id);\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,"public Criteria andNoteNotLike(String value){
+  addCriterion(""note not like"",value,""note"");
+  return (Criteria)this;
+}","
+*** SOURCE CODE: BEGIN ***
+public Criteria andNoteNotLike(String value){
+  addCriterion(""note not like"",value,""note"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andNoteNotLike(String value){\n  addCriterion(\""note not like\"",value,\""note\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public Criteria andNoteNotLike(String value){
+  addCriterion(""note not like"",value,""note"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andNoteNotLike(String value){\n  addCriterion(\""note not like\"",value,\""note\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,"public Criteria andGiftGrowthNotBetween(Integer value1,Integer value2){
+  addCriterion(""gift_growth not between"",value1,value2,""giftGrowth"");
+  return (Criteria)this;
+}","
+*** SOURCE CODE: BEGIN ***
+public Criteria andGiftGrowthNotBetween(Integer value1,Integer value2){
+  addCriterion(""gift_growth not between"",value1,value2,""giftGrowth"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andGiftGrowthNotBetween(Integer value1,Integer value2){\n  addCriterion(\""gift_growth not between\"",value1,value2,\""giftGrowth\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public Criteria andGiftGrowthNotBetween(Integer value1,Integer value2){
+  addCriterion(""gift_growth not between"",value1,value2,""giftGrowth"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andGiftGrowthNotBetween(Integer value1,Integer value2){\n  addCriterion(\""gift_growth not between\"",value1,value2,\""giftGrowth\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,"public Criteria andCommentOvertimeIn(List<Integer> values){
+  addCriterion(""comment_overtime in"",values,""commentOvertime"");
+  return (Criteria)this;
+}","
+*** SOURCE CODE: BEGIN ***
+public Criteria andCommentOvertimeIn(List<Integer> values){
+  addCriterion(""comment_overtime in"",values,""commentOvertime"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andCommentOvertimeIn(List<Integer> values){\n  addCriterion(\""comment_overtime in\"",values,\""commentOvertime\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public Criteria andCommentOvertimeIn(List<Integer> values){
+  addCriterion(""comment_overtime in"",values,""commentOvertime"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andCommentOvertimeIn(List<Integer> values){\n  addCriterion(\""comment_overtime in\"",values,\""commentOvertime\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,"public Criteria andCategoryNameBetween(String value1,String value2){
+  addCriterion(""category_name between"",value1,value2,""categoryName"");
+  return (Criteria)this;
+}","
+*** SOURCE CODE: BEGIN ***
+public Criteria andCategoryNameBetween(String value1,String value2){
+  addCriterion(""category_name between"",value1,value2,""categoryName"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andCategoryNameBetween(String value1,String value2){\n  addCriterion(\""category_name between\"",value1,value2,\""categoryName\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public Criteria andCategoryNameBetween(String value1,String value2){
+  addCriterion(""category_name between"",value1,value2,""categoryName"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andCategoryNameBetween(String value1,String value2){\n  addCriterion(\""category_name between\"",value1,value2,\""categoryName\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,"public Criteria andPayAmountLessThan(BigDecimal value){
+  addCriterion(""pay_amount <"",value,""payAmount"");
+  return (Criteria)this;
+}","
+*** SOURCE CODE: BEGIN ***
+public Criteria andPayAmountLessThan(BigDecimal value){
+  addCriterion(""pay_amount <"",value,""payAmount"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andPayAmountLessThan(BigDecimal value){\n  addCriterion(\""pay_amount <\"",value,\""payAmount\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public Criteria andPayAmountLessThan(BigDecimal value){
+  addCriterion(""pay_amount <"",value,""payAmount"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andPayAmountLessThan(BigDecimal value){\n  addCriterion(\""pay_amount <\"",value,\""payAmount\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,"public Criteria andSourceTypeEqualTo(Integer value){
+  addCriterion(""source_type ="",value,""sourceType"");
+  return (Criteria)this;
+}","
+*** SOURCE CODE: BEGIN ***
+public Criteria andSourceTypeEqualTo(Integer value){
+  addCriterion(""source_type ="",value,""sourceType"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andSourceTypeEqualTo(Integer value){\n  addCriterion(\""source_type =\"",value,\""sourceType\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public Criteria andSourceTypeEqualTo(Integer value){
+  addCriterion(""source_type ="",value,""sourceType"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andSourceTypeEqualTo(Integer value){\n  addCriterion(\""source_type =\"",value,\""sourceType\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"
+False,"public Criteria andReceiverNameNotLike(String value){
+  addCriterion(""receiver_name not like"",value,""receiverName"");
+  return (Criteria)this;
+}","
+*** SOURCE CODE: BEGIN ***
+public Criteria andReceiverNameNotLike(String value){
+  addCriterion(""receiver_name not like"",value,""receiverName"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+","[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andReceiverNameNotLike(String value){\n  addCriterion(\""receiver_name not like\"",value,\""receiverName\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}]","{""classification"":""False""}","
+    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.
+    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.
+
+    A 'long_parameter_list' code smell is characterized by:
+    
+    A Long Parameter List is characterized by:
+    - The method takes many arguments, more than seems necessary.
+    - Parameter lists are hard to read, inconsistent, and confusing to use.
+    - Parameters are often added or modified as new data is needed.
+    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.
+    
+
+    **Instructions:**
+    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `""True""` if it is, otherwise `""False""`.
+    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.
+    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`
+
+    **Your response MUST be in valid JSON format with double quotes:**
+    ```json
+    {
+      ""classification"": ""True""
+    }
+    ```
+    or
+    ```json
+    {
+      ""classification"": ""False""
+    }
+    ```
+    
+    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**
+    
+
+
+*** SOURCE CODE: BEGIN ***
+public Criteria andReceiverNameNotLike(String value){
+  addCriterion(""receiver_name not like"",value,""receiverName"");
+  return (Criteria)this;
+}
+*** SOURCE CODE: END ***
+",,False,,"{""model"": ""gpt-5.1"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""\n    You are an expert Java software engineer specializing in code smells, particularly the 'long_parameter_list' code smell.\n    When provided with a Java method, your task is to analyze it to determine if it exhibits the 'long_parameter_list' code smell.\n\n    A 'long_parameter_list' code smell is characterized by:\n    \n    A Long Parameter List is characterized by:\n    - The method takes many arguments, more than seems necessary.\n    - Parameter lists are hard to read, inconsistent, and confusing to use.\n    - Parameters are often added or modified as new data is needed.\n    - The method relies on unpacked data instead of requesting it from known objects, indicating a possible design issue.\n    \n\n    **Instructions:**\n    1. **Classification**: Determine if the method is a case of 'long_parameter_list'. Use `\""True\""` if it is, otherwise `\""False\""`.\n    2. Classify the method as 'long_parameter_list' only if you are confident in your analysis. That is, be quite strict and restrictive when identifying this Code Smell.\n    3. The method's body is delimited by `***SOURCE CODE: BEGIN***` and `***SOURCE CODE: END***`\n\n    **Your response MUST be in valid JSON format with double quotes:**\n    ```json\n    {\n      \""classification\"": \""True\""\n    }\n    ```\n    or\n    ```json\n    {\n      \""classification\"": \""False\""\n    }\n    ```\n    \n    **IMPORTANT: Use double quotes, not single quotes. Return ONLY the JSON, no other text.**\n    ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""\n*** SOURCE CODE: BEGIN ***\npublic Criteria andReceiverNameNotLike(String value){\n  addCriterion(\""receiver_name not like\"",value,\""receiverName\"");\n  return (Criteria)this;\n}\n*** SOURCE CODE: END ***\n""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low"", ""format"": {""type"": ""json_schema"", ""name"": ""code_smell_classification"", ""strict"": true, ""schema"": {""type"": ""object"", ""properties"": {""classification"": {""type"": ""string"", ""enum"": [""True"", ""False""], ""description"": ""Whether the code smell is present""}}, ""required"": [""classification""], ""additionalProperties"": false}}}}"

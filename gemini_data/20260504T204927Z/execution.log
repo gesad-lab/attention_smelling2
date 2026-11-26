@@ -1,0 +1,978 @@
+Seed global definida para: 42
+Configuração salva em: results\20260504T204927Z\run_config.yaml
+
+############################################################
+📊 STEP 1: DATA LOADING AND PREPARATION
+############################################################
+--- Iniciando a Preparação de Dados ---
+Downloading CSV from Google Drive (Direct URL): https://drive.google.com/uc?id=1M4ZTBWNLBqQgnLTLI5R_-_UXlmjvezlp&export=download
+Dataset mestre carregado. Forma: (691, 17)
+long_method: (25, 5)
+long_parameter_list: (22, 5)
+multifaceted_abstraction: (129, 9)
+--- Preparação de Dados Concluída ---
+
+############################################################
+🔧 STEP 2: INITIALIZING DATA STRUCTURES
+############################################################
+Initializing columns for EXP1...
+Initializing columns for EXP2...
+Initializing columns for EXP3...
+
+
+
+Checking NaN values across all experiments...
+Processing EXP1...
+  long_method: Number of NaN values in 'llm_classification': 25
+  long_parameter_list: Number of NaN values in 'llm_classification': 22
+  multifaceted_abstraction: Number of NaN values in 'llm_classification': 129
+
+
+Processing EXP2...
+  long_method: Number of NaN values in 'llm_classification': 25
+  long_parameter_list: Number of NaN values in 'llm_classification': 22
+  multifaceted_abstraction: Number of NaN values in 'llm_classification': 129
+
+
+Processing EXP3...
+  long_method: Number of NaN values in 'llm_classification': 25
+  long_parameter_list: Number of NaN values in 'llm_classification': 22
+  multifaceted_abstraction: Number of NaN values in 'llm_classification': 129
+
+
+
+############################################################
+🚀 STEP 3: RUNNING EXPERIMENTS
+############################################################
+Loaded DataFrame 'long_method' from 'exp1_data\long_method.csv'.
+Loaded DataFrame 'long_parameter_list' from 'exp1_data\long_parameter_list.csv'.
+Loaded DataFrame 'multifaceted_abstraction' from 'exp1_data\multifaceted_abstraction.csv'.
+--- Atualizando colunas para EXP1 (removendo métricas) ---
+Colunas mantidas para long_method: 11 (Métricas removidas: 0)
+Colunas mantidas para long_parameter_list: 11 (Métricas removidas: 0)
+Colunas mantidas para multifaceted_abstraction: 11 (Métricas removidas: 0)
+
+============================================================
+🔬 PROCESSING EXP1
+============================================================
+
+📋 Code Smell: Long Method
+   Total records: 25 | Already processed: 25 | Pending: 0
+   ✅ All records already processed, skipping...
+
+📋 Code Smell: Long Parameter List
+   Total records: 22 | Already processed: 22 | Pending: 0
+   ✅ All records already processed, skipping...
+
+📋 Code Smell: Multifaceted Abstraction
+   Total records: 129 | Already processed: 129 | Pending: 0
+   ✅ All records already processed, skipping...
+Condition satisfied. Exiting retry loop.
+DataFrame 'long_method' saved to 'exp1_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp1_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp1_data\multifaceted_abstraction.csv'.
+
+
+
+*************************
+
+
+
+
+*************************
+
+
+
+
+*************************
+
+
+
+
+*************************
+
+Summary
+                          accuracy  f1_score  auc_score
+LONG METHOD               0.840000  0.841026   0.866667
+LONG PARAMETER LIST       1.000000  1.000000   1.000000
+MULTIFACETED ABSTRACTION  0.364341  0.277750   0.433192
+ALL                       0.806818  0.770457   0.619332
+
+============================================================
+✅ EXPERIMENT 1 (EXP1) COMPLETED
+============================================================
+
+
+============================================================
+🧪 EXPERIMENT 2 (EXP2): Specialized Prompts
+============================================================
+
+Loaded DataFrame 'long_method' from 'exp2_data\long_method.csv'.
+Loaded DataFrame 'long_parameter_list' from 'exp2_data\long_parameter_list.csv'.
+Loaded DataFrame 'multifaceted_abstraction' from 'exp2_data\multifaceted_abstraction.csv'.
+--- Atualizando colunas para EXP2 (removendo métricas) ---
+Colunas mantidas para long_method: 10 (Métricas removidas: 0)
+Colunas mantidas para long_parameter_list: 10 (Métricas removidas: 0)
+Colunas mantidas para multifaceted_abstraction: 10 (Métricas removidas: 0)
+
+============================================================
+🔬 PROCESSING EXP2
+============================================================
+
+📋 Code Smell: Long Method
+   Total records: 25 | Already processed: 25 | Pending: 0
+   ✅ All records already processed, skipping...
+
+📋 Code Smell: Long Parameter List
+   Total records: 22 | Already processed: 22 | Pending: 0
+   ✅ All records already processed, skipping...
+
+📋 Code Smell: Multifaceted Abstraction
+   Total records: 129 | Already processed: 129 | Pending: 0
+   ✅ All records already processed, skipping...
+Condition satisfied. Exiting retry loop.
+DataFrame 'long_method' saved to 'exp2_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp2_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp2_data\multifaceted_abstraction.csv'.
+No data available for this RQ or columns not found.
+
+
+
+*************************
+
+
+
+
+*************************
+
+
+
+
+*************************
+
+
+
+
+*************************
+
+Summary
+                          accuracy  f1_score  auc_score
+LONG METHOD               0.720000  0.713688   0.766667
+LONG PARAMETER LIST       1.000000  1.000000   1.000000
+MULTIFACETED ABSTRACTION  0.403101  0.257217   0.493756
+ALL                       0.863636  0.848776   0.636821
+
+========================================
+EXECUTANDO EXPERIMENTO 3 (EXP3)
+========================================
+
+Columns in Long Method (EXP3): Index(['method_source', 'is_long_method', 'LOC_method', 'CC_method',
+       'NOP_method', 'llm_user_msg', 'llm_classification', 'llm_error',
+       'llm_error_type', 'llm_full_prompt', 'llm_raw_response',
+       'llm_prompt_messages', 'llm_payload'],
+      dtype='object')
+Directory 'exp3_data' doesn't exist. Nothing to load.
+
+============================================================
+🔬 PROCESSING EXP3
+============================================================
+
+📋 Code Smell: Long Method
+   Total records: 25 | Already processed: 0 | Pending: 25
+   --------------------------------------------------------
+   🔄 Processing record 1/25 (index: 0)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 2/25 (index: 1)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 3/25 (index: 2)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 4/25 (index: 3)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 5/25 (index: 4)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 6/25 (index: 5)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 7/25 (index: 6)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 8/25 (index: 7)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 9/25 (index: 8)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 10/25 (index: 9)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 11/25 (index: 10)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 12/25 (index: 11)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 13/25 (index: 12)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 14/25 (index: 13)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 15/25 (index: 14)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 16/25 (index: 15)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 17/25 (index: 16)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 18/25 (index: 17)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 19/25 (index: 18)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 20/25 (index: 19)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 21/25 (index: 20)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 22/25 (index: 21)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 23/25 (index: 22)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 24/25 (index: 23)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 25/25 (index: 24)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+
+   📊 Summary: 25 succeeded, 0 failed out of 25 processed
+
+📋 Code Smell: Long Parameter List
+   Total records: 22 | Already processed: 0 | Pending: 22
+   --------------------------------------------------------
+   🔄 Processing record 1/22 (index: 0)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 2/22 (index: 1)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 3/22 (index: 2)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 4/22 (index: 3)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 5/22 (index: 4)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 6/22 (index: 5)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 7/22 (index: 6)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 8/22 (index: 7)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 9/22 (index: 8)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 10/22 (index: 9)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 11/22 (index: 10)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 12/22 (index: 11)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 13/22 (index: 12)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 14/22 (index: 13)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 15/22 (index: 14)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 16/22 (index: 15)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 17/22 (index: 16)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 18/22 (index: 17)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 19/22 (index: 18)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 20/22 (index: 19)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 21/22 (index: 20)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 22/22 (index: 21)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+
+   📊 Summary: 22 succeeded, 0 failed out of 22 processed
+
+📋 Code Smell: Multifaceted Abstraction
+   Total records: 129 | Already processed: 0 | Pending: 129
+   --------------------------------------------------------
+   🔄 Processing record 1/129 (index: 0)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 2/129 (index: 1)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 3/129 (index: 2)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 4/129 (index: 3)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 5/129 (index: 4)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 6/129 (index: 5)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 7/129 (index: 6)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 8/129 (index: 7)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 9/129 (index: 8)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 10/129 (index: 9)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 11/129 (index: 10)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 12/129 (index: 11)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 13/129 (index: 12)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 14/129 (index: 13)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 15/129 (index: 14)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 16/129 (index: 15)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 17/129 (index: 16)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 18/129 (index: 17)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 19/129 (index: 18)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 20/129 (index: 19)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 21/129 (index: 20)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 22/129 (index: 21)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 23/129 (index: 22)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 24/129 (index: 23)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 25/129 (index: 24)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 26/129 (index: 25)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 27/129 (index: 26)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 28/129 (index: 27)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 29/129 (index: 28)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 30/129 (index: 29)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 31/129 (index: 30)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 32/129 (index: 31)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 33/129 (index: 32)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 34/129 (index: 33)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 35/129 (index: 34)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 36/129 (index: 35)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 37/129 (index: 36)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 38/129 (index: 37)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 39/129 (index: 38)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 40/129 (index: 39)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 41/129 (index: 40)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 42/129 (index: 41)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 43/129 (index: 42)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 44/129 (index: 43)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 45/129 (index: 44)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 46/129 (index: 45)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 47/129 (index: 46)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 48/129 (index: 47)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 49/129 (index: 48)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 50/129 (index: 49)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 51/129 (index: 50)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 52/129 (index: 51)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 53/129 (index: 52)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 54/129 (index: 53)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 55/129 (index: 54)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 56/129 (index: 55)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 57/129 (index: 56)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 58/129 (index: 57)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 59/129 (index: 58)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 60/129 (index: 59)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 61/129 (index: 60)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 62/129 (index: 61)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 63/129 (index: 62)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 64/129 (index: 63)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 65/129 (index: 64)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 66/129 (index: 65)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 67/129 (index: 66)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 68/129 (index: 67)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 69/129 (index: 68)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 70/129 (index: 69)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 71/129 (index: 70)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 72/129 (index: 71)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 73/129 (index: 72)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 74/129 (index: 73)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 75/129 (index: 74)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 76/129 (index: 75)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 77/129 (index: 76)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 78/129 (index: 77)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 79/129 (index: 78)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 80/129 (index: 79)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 81/129 (index: 80)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 82/129 (index: 81)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 83/129 (index: 82)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 84/129 (index: 83)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 85/129 (index: 84)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 86/129 (index: 85)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 87/129 (index: 86)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 88/129 (index: 87)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 89/129 (index: 88)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 90/129 (index: 89)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 91/129 (index: 90)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 92/129 (index: 91)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 93/129 (index: 92)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 94/129 (index: 93)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 95/129 (index: 94)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 96/129 (index: 95)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 97/129 (index: 96)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 98/129 (index: 97)... ✓ Result: True
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 99/129 (index: 98)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 100/129 (index: 99)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 101/129 (index: 100)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 102/129 (index: 101)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 103/129 (index: 102)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 104/129 (index: 103)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 105/129 (index: 104)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 106/129 (index: 105)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 107/129 (index: 106)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 108/129 (index: 107)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 109/129 (index: 108)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 110/129 (index: 109)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 111/129 (index: 110)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 112/129 (index: 111)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 113/129 (index: 112)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 114/129 (index: 113)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 115/129 (index: 114)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 116/129 (index: 115)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 117/129 (index: 116)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 118/129 (index: 117)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 119/129 (index: 118)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 120/129 (index: 119)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 121/129 (index: 120)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 122/129 (index: 121)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 123/129 (index: 122)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 124/129 (index: 123)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 125/129 (index: 124)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 126/129 (index: 125)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 127/129 (index: 126)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 128/129 (index: 127)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+   🔄 Processing record 129/129 (index: 128)... ✓ Result: False
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+
+   📊 Summary: 129 succeeded, 0 failed out of 129 processed
+Condition satisfied. Exiting retry loop.
+DataFrame 'long_method' saved to 'exp3_data\long_method.csv'.
+DataFrame 'long_parameter_list' saved to 'exp3_data\long_parameter_list.csv'.
+DataFrame 'multifaceted_abstraction' saved to 'exp3_data\multifaceted_abstraction.csv'.
+Random Row:
+Code Smell: long_method
+llm_user_msg: 
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Color-int to color-string.
+ * @param colorInt The color-int.
+ * @return color-string
+ */
+public static String int2ArgbString(@ColorInt final int colorInt){
+  String color=Integer.toHexString(colorInt);
+  while (color.length() < 6) {
+    color="0" + color;
+  }
+  while (color.length() < 8) {
+    color="f" + color;
+  }
+  return "#" + color;
+}
+*** SOURCE CODE: END ***
+
+*** METRICS: BEGIN ***
+LOC_method = 10.0
+CC_method = 3.0
+NOP_method = 1.0
+
+*** METRICS: END ***
+
+llm_classification: False
+
+
+
+*************************
+
+
+
+
+*************************
+
+
+
+
+*************************
+
+
+
+
+*************************
+
+Summary
+                          accuracy  f1_score  auc_score
+LONG METHOD               0.680000  0.667532   0.733333
+LONG PARAMETER LIST       1.000000  1.000000   1.000000
+MULTIFACETED ABSTRACTION  0.403101  0.244811   0.496878
+ALL                       0.869318  0.858408   0.633117
+
+############################################################
+📈 STEP 4: GENERATING FINAL REPORTS
+############################################################
+
+
+
+
+
+
+
+
+
+############################################################
+🎉 ALL EXPERIMENTS COMPLETED SUCCESSFULLY!
+⏱️  Total execution time: 1752.23 seconds (29.20 minutes)
+💾 Results saved to: results\20260504T204927Z
+############################################################
+
